@@ -466,20 +466,140 @@ var state = {
   profile: null, branches: [], chains: [], branchId: localStorage.getItem("bekam_branch")||null,
   product: null, shelfBranch: null, shelfBarcode: null, shelfProduct: null,
   amount: "", photoFile: null, gps: null,
-  list: [], recent: []
+  list: [], recent: [], sessionExpired: false
 };
 try { state.list = JSON.parse(localStorage.getItem("bekam_list")||"[]"); } catch(e){}
 try { state.recent = JSON.parse(localStorage.getItem("bekam_recent")||"[]"); } catch(e){}
 
-function saveSession(s){ session=s; state.user=s&&s.user?s.user:null;
+/* ===== دورة حياة الجلسة: تجديد تلقائي + رجوع للزائر بدل كسر القراءة العامة =====
+   التوكن قصير العمر (~ساعة). قبل الإصلاح كان التطبيق يستخدم التوكن المنتهي كما هو
+   فترد كل القراءات بخطأ انتهاء التوكن حتى البحث العام. دلوقتي: نجدد بالـ refresh_token
+   (مع تدويره) قبل الانتهاء وعند أي 401، ولو التجديد فشل نمسح الجلسة ونكمل كزائر
+   في البيانات العامة، والتنبيه بالعربي يظهر بس حيث تسجيل الدخول مهم. */
+var refreshPromise = null, refreshTimer = null;
+function jwtExp(token){
+  try{
+    var part = String(token||"").split(".")[1]; if(!part) return 0;
+    part = part.replace(/-/g,"+").replace(/_/g,"/");
+    while(part.length % 4) part += "=";
+    var payload = JSON.parse(decodeURIComponent(escape(atob(part))));
+    return Number(payload.exp)||0;
+  }catch(e){ return 0; }
+}
+function sessionExp(sess){
+  if(!sess) return 0;
+  return Number(sess.expires_at)||jwtExp(sess.access_token)||0;
+}
+function sessionStale(sess){
+  if(!sess || !sess.access_token) return false;
+  var exp = sessionExp(sess);
+  return !exp || exp*1000 <= Date.now() + 60000; /* منتهي أو هيخلص خلال دقيقة */
+}
+function scheduleRefresh(){
+  if(refreshTimer){ clearTimeout(refreshTimer); refreshTimer=null; }
+  if(!session || !session.refresh_token) return;
+  var exp = sessionExp(session);
+  if(!exp) return;
+  var delay = exp*1000 - Date.now() - 60000;
+  if(delay < 1000) delay = 1000;
+  if(delay > 2147483647) delay = 2147483647;
+  refreshTimer = setTimeout(function(){ refreshSession().catch(function(){}); }, delay);
+}
+function saveSession(s){
+  if(s && s.access_token){
+    if(!s.expires_at && s.expires_in) s.expires_at = Math.floor(Date.now()/1000) + Number(s.expires_in);
+    if(!s.expires_at) s.expires_at = jwtExp(s.access_token) || undefined;
+    /* رد التجديد ممكن ييجي من غير user: نحتفظ بالمستخدم الحالي */
+    if(!s.user && session && session.user) s.user = session.user;
+    state.sessionExpired = false;
+  }
+  session = s; state.user = s && s.user ? s.user : null;
   if(s) localStorage.setItem("bekam_session", JSON.stringify(s));
-  else localStorage.removeItem("bekam_session"); }
-
-function api(path, opts){
-  opts = opts||{};
+  else localStorage.removeItem("bekam_session");
+  scheduleRefresh();
+}
+function expireSession(){
+  var had = !!session;
+  saveSession(null); state.profile = null;
+  if(had) state.sessionExpired = true;
+  var ab = $("#adminBody"); if(ab) ab.innerHTML = "";
+}
+function refreshSession(){
+  if(refreshPromise) return refreshPromise;
+  if(!session || !session.refresh_token){
+    expireSession();
+    return Promise.reject(sessionExpiredError());
+  }
+  var rt = session.refresh_token;
+  refreshPromise = fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token", {
+    method: "POST",
+    headers: { "apikey": SB_ANON, "Authorization": "Bearer "+SB_ANON, "Content-Type": "application/json" },
+    body: JSON.stringify({ refresh_token: rt })
+  }).then(function(r){
+    return r.text().then(function(txt){
+      var data = null; try{ data = txt ? JSON.parse(txt) : null; }catch(e){}
+      if(!r.ok || !data || !data.access_token) throw sessionExpiredError();
+      saveSession(data); /* التدوير: refresh_token الجديد بيتحفظ مكان القديم */
+      return data;
+    });
+  }).catch(function(e){
+    /* فشل شبكة عابر مش معناه الجلسة ماتت: نسيبها ونرمي خطأ اتصال بالعربي.
+       رفض صريح من الخادم (refresh منتهي/ملغي) = نمسح الجلسة ونرجع زائر. */
+    if(e && e.sessionExpired) expireSession();
+    throw e;
+  }).then(function(d){ refreshPromise=null; return d; },
+          function(e){ refreshPromise=null; throw e; });
+  return refreshPromise;
+}
+function sessionExpiredError(){
+  var err = new Error("انتهت جلستك، سجّل دخولك تاني");
+  err.status = 401; err.sessionExpired = true;
+  return err;
+}
+function ensureFreshSession(){
+  if(!session || !session.access_token) return Promise.resolve(false);
+  if(!sessionStale(session)) return Promise.resolve(true);
+  return refreshSession().then(function(){ return true; },
+                               function(){ return false; });
+}
+/* رسائل عربية بس في الواجهة — ممنوع أي خطأ إنجليزي خام من الخادم */
+function arabicError(e){
+  var m = String((e && e.message) || e || "");
+  if(e && e.sessionExpired) return "انتهت جلستك، سجّل دخولك تاني";
+  if(/jwt|token.*(expired|invalid)|invalid.*token|session.*(expired|missing)|refresh token/i.test(m))
+    return "انتهت جلستك، سجّل دخولك تاني";
+  if(/failed to fetch|networkerror|load failed|network request failed/i.test(m))
+    return "مشكلة في الاتصال بالإنترنت، جرّب تاني";
+  if(/already registered|already exists|user already/i.test(m))
+    return "الإيميل ده مسجل قبل كده، سجّل دخولك بدل إنشاء حساب";
+  if(/invalid login|invalid credentials|email not confirmed/i.test(m))
+    return "الإيميل أو كلمة السر غلط";
+  if(/password.*(weak|short|at least)|weak password/i.test(m))
+    return "كلمة السر ضعيفة، خليها 6 حروف على الأقل";
+  if(/rate limit|too many/i.test(m))
+    return "محاولات كتير في وقت قصير، استنى شوية وجرّب تاني";
+  if(/duplicate key|unique constraint/i.test(m))
+    return "البيان ده موجود قبل كده";
+  if(/row-level security|permission denied|not authorized|unauthorized|forbidden/i.test(m))
+    return "مش مسموح بالعملية دي بحسابك الحالي";
+  if(/[\u0600-\u06FF]/.test(m)) return m; /* رسالة عربية من الخادم كما هي */
+  return "حصلت مشكلة، جرّب تاني";
+}
+/* RPCs قراءة عامة: ترجع كزائر لو الجلسة ماتت. غيرها محتاج حساب. */
+var PUBLIC_RPCS = { biggest_price_gaps:1, branch_price_index:1, last_known_price:1,
+  list_best_pair:1, list_best_pair_items:1, list_branch_totals:1, product_price_comparison:1 };
+function isPublicRead(path, opts){
+  if(opts.public === true) return true;
+  if(opts.public === false) return false;
+  var method = (opts.method||"GET").toUpperCase();
+  if(method === "GET" && path.indexOf("/rest/v1/") === 0) return true;
+  var m = path.match(/^\/rest\/v1\/rpc\/([a-z_]+)/);
+  return !!(m && PUBLIC_RPCS[m[1]]);
+}
+function rawApi(path, opts, token){
   var headers = { "apikey": SB_ANON, "Content-Type": "application/json" };
-  headers["Authorization"] = "Bearer " + (session && session.access_token ? session.access_token : SB_ANON);
-  if(opts.headers) for(var k in opts.headers) headers[k]=opts.headers[k];
+  headers["Authorization"] = "Bearer " + (token || SB_ANON);
+  if(opts.headers) for(var k in opts.headers) headers[k] = opts.headers[k];
   return fetch(SB_URL+path, { method: opts.method||"GET", headers: headers,
     body: opts.body!==undefined ? (typeof opts.body==="string"||opts.body instanceof Blob ? opts.body : JSON.stringify(opts.body)) : undefined
   }).then(function(r){
@@ -490,7 +610,37 @@ function api(path, opts){
         var err=new Error(msg); err.status=r.status; err.data=data; throw err;
       }
       return data;
+    }, function(){ throw new Error("مشكلة في الاتصال بالإنترنت، جرّب تاني"); });
+  }, function(){ throw new Error("مشكلة في الاتصال بالإنترنت، جرّب تاني"); });
+}
+function isAuthError(e){
+  return e && (e.status===401 || /jwt|token.*(expired|invalid)|invalid.*token/i.test(e.message||""));
+}
+function api(path, opts){
+  opts = opts||{};
+  var isAuthCall = path.indexOf("/auth/v1/") === 0;
+  var pub = isPublicRead(path, opts);
+  function attempt(){
+    /* مكالمات الدخول/التسجيل دايماً بمفتاح anon، مش بتوكن مستخدم منتهي */
+    var token = (isAuthCall && path.indexOf("/auth/v1/logout") !== 0)
+      ? null : (session && session.access_token ? session.access_token : null);
+    return rawApi(path, opts, token).catch(function(e){
+      if(!isAuthError(e) || !token) throw e;
+      /* توكن ميت رغم الفحص الاستباقي: نجدد مرة واحدة ونعيد */
+      return refreshSession().then(function(){
+        return rawApi(path, opts, session && session.access_token);
+      }, function(){
+        if(pub) return rawApi(path, opts, null); /* قراءة عامة تكمل كزائر */
+        throw sessionExpiredError();
+      });
     });
+  }
+  if(isAuthCall) return attempt();
+  return ensureFreshSession().then(function(){
+    if(!session && !pub && opts.method && opts.method.toUpperCase()!=="GET" &&
+       path.indexOf("/rest/v1/rpc/")===0 && !PUBLIC_RPCS[(path.match(/rpc\/([a-z_]+)/)||[])[1]])
+      throw sessionExpiredError();
+    return attempt();
   });
 }
 function rpc(name, body){ return api("/rest/v1/rpc/"+name, {method:"POST", body: body||{}}); }
@@ -633,7 +783,10 @@ function emptyHTML(title, sub){
   return '<div class="card empty"><div class="b16">'+esc(title)+'</div><div class="small mut">'+esc(sub)+'</div></div>';
 }
 function loadingHTML(){ return '<div class="card"><div class="small mut">بنحمّل…</div></div>'; }
-function errHTML(e){ return '<div class="card"><div class="small red" style="font-weight:700;">'+esc(e.message||e)+'</div></div>'; }
+function errHTML(e){ return '<div class="card"><div class="small red" style="font-weight:700;">'+esc(arabicError(e))+'</div>'+
+  '<button class="btn" style="margin-top:8px;" onclick="retryScreen()">جرّب تاني</button></div>'; }
+var currentScreen = "home";
+function retryScreen(){ go(currentScreen); }
 
 function branchLabel(b){ return b ? (b.chain_name+" — "+b.name) : "اختار فرعك"; }
 function syncBranchBar(){
@@ -669,6 +822,7 @@ function distM(a,b){
 
 var screens=["home","scan","manual","product","shelf","branches","store","offers","list","account","search","admin"];
 function go(name){
+  currentScreen = name;
   screens.forEach(function(s){ $("#scr-"+s).classList.toggle("on", s===name); });
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     b.classList.toggle("sel", b.dataset.tab===name || (name==="scan"&&b.dataset.tab==="home"));
@@ -1026,7 +1180,7 @@ function reportPrice(row, product){
       body:{price_id:pr[0].id, reporter_id:state.user.id, reason:"بلاغ من التطبيق", status:"open"}});
   }).then(function(){
     $("#reportNote").innerHTML='<div class="ok-note">البلاغ اتسجل وتقدر تتابعه من حسابي.</div>';
-  }).catch(function(e){ $("#reportNote").innerHTML='<div class="err-note">'+esc(e.message)+'</div>'; });
+  }).catch(function(e){ $("#reportNote").innerHTML='<div class="err-note">'+esc(arabicError(e))+'</div>'; });
 }
 
 /* ===== الفروع والمحل ===== */
@@ -1275,7 +1429,7 @@ function renderShelfProduct(){
         if(rows.length && rows[0].status==="approved"){ state.shelfProduct=rows[0]; state.shelfBarcode=v; }
         else { state.shelfProduct=null; state.shelfBarcode=v; }
         renderShelfProduct();
-      }).catch(function(e){ toast(e.message); });
+      }).catch(function(e){ toast(arabicError(e)); });
     });
   }
 }
@@ -1336,7 +1490,7 @@ $("#btnSaveShelf").addEventListener("click", function(){
       '<div class="big24 num">'+fmt(r.price)+' ج</div><div class="small mut">'+statusMsg+'</div></div>';
     state.amount=""; $("#amountDisplay").textContent="0.00";
     state.photoFile=null; $("#photoLabel").textContent="صوّر بطاقة السعر على الرف";
-  }).catch(function(e){ fail(e.message); })
+  }).catch(function(e){ fail(arabicError(e)); })
   .then(function(){ $("#btnSaveShelf").disabled=false; });
 });
 $("#btnShelfAgain").addEventListener("click", function(){ state.shelfProduct=null; state.shelfBarcode=null; renderShelf(); });
@@ -1347,13 +1501,14 @@ function loadProfile(){
   if(!state.user){ state.profile=null; return Promise.resolve(); }
   return rest("profiles?select=*&id=eq."+state.user.id).then(function(rows){
     state.profile=rows[0]||null;
-  }).catch(function(){ state.profile=null; });
+  }).catch(function(){ state.profile=null; if(!state.user) state.profile=null; });
 }
 function trustLabel(t){ return t==="verified"?"موثّق":t==="trusted"?"موثوق":"جديد"; }
 function renderAccount(){
   var el=$("#accountBody");
   if(!state.user){
     el.innerHTML='<div class="card stack">'+
+      (state.sessionExpired ? '<div class="err-note">انتهت جلستك، سجّل دخولك تاني</div>' : '')+
       '<div class="b16">ادخل حسابك أو اعمل حساب</div>'+
       '<div class="small mut">التصفح والمقارنة من غير حساب. المساهمة والتأكيد والبلاغ والقايمة المحفوظة محتاجين حساب.</div>'+
       '<div class="searchbox"><input id="authName" placeholder="اسمك (للحساب الجديد)"></div>'+
@@ -1424,11 +1579,7 @@ function authSubmit(isRegister){
       errEl.innerHTML='<div class="ok-note">حسابك اتعمل. سجّل دخولك دلوقتي.</div>';
     }
   }).catch(function(e){
-    var m=e.message||"";
-    if(/already registered/i.test(m)) m="الإيميل ده مسجل قبل كده، سجّل دخولك أو استخدم نسيت كلمة السر";
-    else if(/invalid login/i.test(m)) m="الإيميل أو كلمة السر غلط";
-    else if(/password/i.test(m)) m="كلمة السر ضعيفة، خليها 6 حروف على الأقل";
-    errEl.innerHTML='<div class="err-note">'+esc(m)+'</div>';
+    errEl.innerHTML='<div class="err-note">'+esc(arabicError(e))+'</div>';
   });
 }
 function renderConfirmable(){
@@ -1451,7 +1602,7 @@ function renderConfirmable(){
           var r=Array.isArray(row)?row[0]:row;
           toast(r.status==="published"?"السعر اتنشر":"اتسجل تأكيدك");
           renderAccount();
-        }).catch(function(e){ toast(e.message); btn.disabled=false; });
+        }).catch(function(e){ toast(arabicError(e)); btn.disabled=false; });
       });
     });
   }).catch(function(e){ el.innerHTML=errHTML(e); });
@@ -1486,7 +1637,7 @@ function renderMyContribs(){
         .then(function(d){
           var url=SB_URL+"/storage/v1"+d.signedURL;
           btn.nextElementSibling.innerHTML='<img src="'+url+'" alt="صورة الرف" style="width:100%;border-radius:12px;margin-top:8px;">';
-        }).catch(function(e){ toast(e.message); });
+        }).catch(function(e){ toast(arabicError(e)); });
       });
     });
   }).catch(function(e){ el.innerHTML=errHTML(e); });
@@ -1529,7 +1680,7 @@ function renderAdminBranch(){
     api("/rest/v1/branches",{method:"POST",headers:{"Prefer":"return=representation"},body:body})
     .then(function(){ toast("الفرع اتضاف"); return loadBranches(); })
     .then(function(){ if(document.querySelector("#scr-admin.on")){ loadAdminBranches(); refreshAdminBadges(); } })
-    .catch(function(e){ $("#abErr").innerHTML='<div class="err-note">'+esc(e.message)+'</div>'; });
+    .catch(function(e){ $("#abErr").innerHTML='<div class="err-note">'+esc(arabicError(e))+'</div>'; });
   });
 }
 
@@ -1538,7 +1689,7 @@ function renderAdminBranch(){
    الزائر والمستخدم العادي لا يريان أي مدخل لها، وكل دوالها على الخادم
    محروسة بـ is_admin() وسياسات admin_all. */
 function isAdminUser(){ return !!(state.user && state.profile && state.profile.role==="admin"); }
-function admErr(e){ toast(e.message||String(e)); }
+function admErr(e){ toast(arabicError(e)); }
 function admBusy(btn, fn){
   if(btn) btn.disabled=true;
   return fn().catch(admErr).then(function(){ if(btn) btn.disabled=false; });
@@ -2248,8 +2399,11 @@ function loadAdminMerge(){
 }
 
 /* ===== بداية ===== */
-loadBranches().then(function(){ syncBranchBar(); }).catch(function(){});
-loadProfile().then(loadServerList).then(function(){ renderHome(); });
+scheduleRefresh();
+ensureFreshSession().then(function(){
+  loadBranches().then(function(){ syncBranchBar(); }).catch(function(){});
+  loadProfile().then(loadServerList).then(function(){ renderHome(); });
+});
 
 /* ===== تثبيت التطبيق (PWA) ===== */
 (function(){
