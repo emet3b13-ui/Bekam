@@ -452,7 +452,7 @@ details.acc .acc-body{padding:0 12px 14px;}
     <p>«بكام» تطبيق لمقارنة أسعار الرف في محلات مصر. التصفح والبحث والمقارنة متاحين من غير حساب.</p>
     <ul>
       <li><b>بيانات الحساب:</b> لو عملت حساب بنحفظ بريدك الإلكتروني واسمك الظاهر عشان تسجيل الدخول والنقاط ومساهماتك.</li>
-      <li><b>الموقع (GPS):</b> بنطلبه بس لحظة مساهمتك بسعر من الرف، عشان نتأكد إنك جوه 100 متر من الفرع. مش بنتتبع موقعك في الخلفية ولا بنستخدمه للإعلانات.</li>
+      <li><b>الموقع (GPS):</b> بنطلبه لحظة مساهمتك بسعر من الرف عشان نتأكد إنك جوه 100 متر من الفرع، أو لما تدوس «فعّل موقعك» في شاشة منتج عشان نوريك أقرب فرع بسعر حالي. مش بنتتبع موقعك في الخلفية ولا بنستخدمه للإعلانات.</li>
       <li><b>صور الرف:</b> لو رفعت صورة مع مساهمتك، بتتحفظ مع السعر وبتظهر للمراجعة والتأكيد. متصوّرش أشخاص أو بيانات شخصية في الصورة.</li>
       <li><b>مساهماتك:</b> الأسعار والتأكيدات والبلاغات اللي بتسجلها بتظهر بمصدرها وتاريخها، وممكن تفضل ظاهرة حتى لو قفلت حسابك عشان سلامة سجل الأسعار، من غير ربطها باسمك بعد الحذف.</li>
       <li>مش بنبيع بياناتك الشخصية، ومش بنشاركها إلا لتشغيل التطبيق (الاستضافة وقاعدة البيانات) أو لو القانون طلب ده.</li>
@@ -702,36 +702,23 @@ function isOnline(p){ return !!p && p.source_type==="chain_online"; }
 function ageHours(iso){ return (Date.now()-new Date(iso).getTime())/3600000; }
 /* أونلاين أقدم من 72 ساعة = آخر سعر معروف: باهت وبرّه الأرخص والقايمة والمؤشر */
 function onlineStale(p){ return isOnline(p) && ageHours(p.observed_at)>72; }
-/* صلاحية سعر الرف (قرار محمود 2026-12-14): 7 أيام، و3 أيام لفئات الأساسيات.
-   نفس قائمة الخادم is_basic_category بالظبط — الخادم هو الحكم، ودي مراية للعرض. */
-var BASIC_CATS = {"Dairy":1,"ألبان وأجبان":1,
-"cheese-dairy-eggs-cold-cuts/cheese":1,"cheese-dairy-eggs-cold-cuts/butter":1,
-"cheese-dairy-eggs-cold-cuts/milk":1,"cheese-dairy-eggs-cold-cuts/yogurt":1,
-"cheese-dairy-eggs-cold-cuts/eggs":1,"cheese-dairy-eggs-cold-cuts/cream":1,
-"cheese-dairy-eggs-cold-cuts/fresh-cheese":1,
-"Bakery":1,"bakery-bread/bread":1,"bakery-bread/toast":1,"bakery-bread/other-bakeries":1,
-"بقالة أساسية":1,"بقالة":1,"grocery/rice-pasta-noodles":1,"grocery/pulse-grains":1,
-"grocery/butter-oil-ghee":1,"grocery/suger-baking-essentials":1,"grocery/canned-food":1,
-"زيوت ودهون":1,"beverages/tea":1,"قهوة وشاي":1,"beverages/water":1,
-"meat-poultry/meat":1,"meat-poultry/poultry-chicken":1,"لحوم ودواجن وأسماك":1,
-"seafood-fish/wet-fish":1,"seafood-fish/shell-fish":1,
-"frozen-food/frozen-beef":1,"frozen-food/frozen-chicken":1,"frozen-food/frozen-seafood":1,
-"frozen-food/frozen-vegetables":1,"frozen-food/potatoes":1,"مجمدات":1,
-"fruits-vegetables/fruits":1,"fruits-vegetables/vegetables":1,"fruits-vegetables/organic":1,
-"fruits-vegetables/dates":1,"خضار وفاكهة ومعلبات":1};
-function isBasicCategory(c){ return !!BASIC_CATS[c||""]; }
-function shelfValidityDays(p){ return isBasicCategory(p&&p.category)?3:7; }
-/* هل السعر حالي ويدخل الأرخص والمقارنة؟ مراية price_is_current على الخادم */
+/* صلاحية السعر 14/30 يوم (قرار محمود النهائي 2026-12-14 22:02):
+   طازج أول 14 يوم، بيقدم من 14 لحد 30 يوم بعلامة ولسه داخل المقارنة،
+   وأكبر من 30 يوم آخر سعر معروف برّه المقارنة والأرخص والقايمة.
+   الأونلاين 72 ساعة، والنشرة لحد valid_until. مراية price_is_current
+   على الخادم — الخادم هو الحكم، ودي للعرض. */
 function priceCurrent(p){
   if(!p || !p.observed_at) return false;
-  if(p.source_type==="chain_online") return ageHours(p.observed_at)<=72;
-  if(p.source_type==="flyer")
-    return p.valid_until ? new Date(p.valid_until)>new Date()
-                         : ageHours(p.observed_at)<=30*24;
-  if(p.source_type==="shelf" || p.source_type==="admin")
-    return ageHours(p.observed_at)<=shelfValidityDays(p)*24;
   if(p.source_type==="offer") return true; /* الخادم بيرجع العرض الساري بس */
-  return ageHours(p.observed_at)<=30*24;
+  if(ageHours(p.observed_at)>30*24) return false;
+  if(p.source_type==="chain_online") return ageHours(p.observed_at)<=72;
+  if(p.source_type==="flyer" && p.valid_until)
+    return new Date(p.valid_until)>new Date();
+  return true;
+}
+function priceAging(p){
+  return !!p && priceCurrent(p) && !isOnline(p) &&
+         p.source_type!=="offer" && ageHours(p.observed_at)>14*24;
 }
 function ageLabel(iso){
   var h=ageHours(iso);
@@ -826,7 +813,7 @@ function priceComplete(p){
   if(isOnline(p) || p.source_type==="offer") return true;
   return !!p.branch_name && !isPseudoBranchName(p.branch_name);
 }
-/* مؤهل للأرخص؟ حالي بقاعدة مصدره: رف 7/3 أيام، أونلاين 72 ساعة، نشرة قبل انتهائها */
+/* مؤهل للأرخص؟ حالي بقاعدة مصدره: رف لحد 30 يوم، أونلاين 72 ساعة، نشرة قبل انتهائها */
 function priceEligible(p){
   return priceComplete(p) && priceCurrent(p);
 }
@@ -841,6 +828,7 @@ function priceCardHTML(p, opts){
   var chips = srcChip(p.source_type);
   if(p.is_cheapest && priceEligible(p)) chips += ' <span class="chip best">الأرخص</span>';
   if(stale) chips += ' <span class="chip st-last">آخر سعر معروف</span>';
+  else if(priceAging(p)) chips += ' <span class="chip st-old">بيقدم</span>';
   if(p.has_photo) chips += ' <span class="chip neutral">بصورة رف</span>';
   var style = stale ? ' style="opacity:.55;"' : '';
   var dateLine = (online
@@ -854,7 +842,8 @@ function priceCardHTML(p, opts){
     '<div class="date-line">'+dateLine+ev+'</div>'+
     '<div class="unit-line">سعر الوحدة: <span class="num">'+fmt(p.unit_price)+'</span> ج / '+unitLabel(p.unit_basis)+'</div>'+
     (oStale?'<div class="small mut">سعر أونلاين أقدم من 3 أيام — برّه المقارنة والأرخص والقايمة.</div>':"")+
-    (shelfExpired?'<div class="small mut">سعر رف انتهت صلاحيته ('+(isBasicCategory(p.category)?"3 أيام للأساسيات":"7 أيام")+') — آخر سعر معروف، برّه المقارنة والأرخص والقايمة.</div>':"")+
+    (shelfExpired?'<div class="small mut">سعر رف أقدم من 30 يوم — آخر سعر معروف، برّه المقارنة والأرخص والقايمة.</div>':"")+
+    (opts.distM!=null?'<div class="small mut">على بعد <span class="num">'+fmtDist(opts.distM)+'</span> منك</div>':"")+
     (opts.extra||'')+
     '</div><div class="pricebox"><div class="big24 num">'+fmt(p.price)+'</div><div class="small mut">جنيه</div></div></div>';
 }
@@ -1192,39 +1181,126 @@ function sizeLabel(p){
   return '<span class="num">'+p.size_value+'</span> '+u;
 }
 
+
+/* ===== السعر المرشح + الأقرب ليك (شاشة المنتج) ===== */
+function fmtDist(m){
+  if(m<1000) return m+" متر";
+  var km=(m/1000).toFixed(1).replace(/\.0$/,"");
+  return km+" كم";
+}
+function branchById(id){
+  return state.branches.filter(function(b){return b.id===id;})[0]||null;
+}
+function rowDistM(row){
+  if(!state.gps || !row.branch_id) return null;
+  var b=branchById(row.branch_id);
+  if(!b || b.lat==null || b.lng==null) return null;
+  return distM(state.gps, b);
+}
+/* المرشح: مع الموقع = الأوفر سعراً وقرباً (السعر + ٢ جنيه لكل كيلو مشوار
+   تقريباً، والأونلاين من غير مشوار)، ومن غير موقع = أرخص سعر ساري.
+   المنتهي/آخر سعر معروف ما يترشحش أبداً. */
+function recommendedRow(elig){
+  if(!elig.length) return null;
+  var scored=elig.map(function(r){
+    var d=rowDistM(r);
+    return {row:r, distM:d, score:Number(r.price)+(d==null?0:2*d/1000)};
+  }).sort(function(a,b){ return a.score-b.score || Number(a.row.price)-Number(b.row.price); });
+  return scored[0];
+}
+function nearestRow(elig){
+  var withDist=elig.map(function(r){ return {row:r, distM:rowDistM(r)}; })
+    .filter(function(x){ return x.distM!=null; })
+    .sort(function(a,b){ return a.distM-b.distM || Number(a.row.price)-Number(b.row.price); });
+  return withDist.length?withDist[0]:null;
+}
+function prodTopHTML(elig){
+  if(!elig.length)
+    return '<div class="note-card" style="margin-bottom:12px;">مفيش سعر ساري للمنتج ده دلوقتي، فمفيش سعر مرشح ولا أقرب فرع.</div>';
+  var rec=recommendedRow(elig), near=nearestRow(elig);
+  var html='<h3 class="sec" style="margin-top:0;">السعر المرشح</h3>';
+  html+=priceCardHTML(rec.row,{distM:rec.distM});
+  html+='<div class="small mut" style="margin:6px 0 12px;">'+(state.gps
+    ? 'المرشح هو الأوفر سعراً وقرباً: بنحسب السعر + ٢ جنيه لكل كيلو مشوار تقريباً، والسعر الأونلاين من غير مشوار.'
+    : 'المرشح هو أرخص سعر ساري. فعّل موقعك عشان الترشيح يحسب القرب كمان.')+'</div>';
+  html+='<h3 class="sec">الأقرب ليك</h3>';
+  if(near){
+    html+=priceCardHTML(near.row,{distM:near.distM});
+    if(rec.row===near.row)
+      html+='<div class="small mut" style="margin-top:6px;">وهو نفسه السعر المرشح.</div>';
+  } else if(state.gps){
+    html+='<div class="note-card">مفيش سعر فرع ساري للمنتج ده — الأسعار السارية المتاحة أونلاين أو نشرة بس، ومش هنمثلها كفرع قريب منك.</div>';
+  } else {
+    html+='<div class="card"><div class="small mut" style="margin-bottom:8px;">فعّل موقعك عشان نوريك أقرب فرع عنده سعر ساري للمنتج ده ومسافته منك.</div>'+
+      '<button class="btn primary" id="enableGps">فعّل موقعك</button></div>';
+  }
+  return html;
+}
+function wireProdTop(elig){
+  var btn=$("#enableGps");
+  if(btn) btn.addEventListener("click", function(){
+    btn.disabled=true; btn.textContent="بنحدد موقعك…";
+    getGPS().then(function(g){
+      if(!g) toast("الموقع مش متاح، فعّله من إعدادات المتصفح وجرّب تاني");
+      var el=$("#prodTop"); if(el){ el.innerHTML=prodTopHTML(elig); wireProdTop(elig); }
+      var list=$("#prodPriceList");
+      if(list) list.innerHTML=prodListHTML(elig, state.prodRestRows||[]);
+    });
+  });
+}
+function prodListHTML(elig, rest){
+  var html=elig.map(function(x){ return priceCardHTML(x,{distM:rowDistM(x)}); }).join("");
+  if(rest.length){
+    html+='<div class="small mut" style="margin:4px 0;">اللي تحت برّه الترتيب: آخر سعر معروف أو بيانات ناقصة.</div>'+
+      rest.map(function(x){ return priceCardHTML(x); }).join("");
+  }
+  return html;
+}
+
 /* ===== المنتج ===== */
 function openProduct(pid){
   go("product");
   $("#productBody").innerHTML=loadingHTML();
   Promise.all([
+    loadBranches().catch(function(){}),
+    (state.gps||window.__BEKAM_TEST_GPS) ? getGPS()
+      : (navigator.permissions&&navigator.permissions.query
+          ? navigator.permissions.query({name:"geolocation"}).then(function(st){
+              return st.state==="granted" ? getGPS() : null;
+            }).catch(function(){ return null; })
+          : Promise.resolve(null)),
     restImg("products?select=id,name,brand,size_value,size_unit,barcode,category,image_url&id=eq."+pid,
             "products?select=id,name,brand,size_value,size_unit,barcode,category&id=eq."+pid),
     rpc("product_price_comparison",{p_product_id:pid}),
     rpc("last_known_price",{p_product_id:pid})
   ]).then(function(r){
-    var p=r[0][0]; if(!p){ $("#productBody").innerHTML=emptyHTML("المنتج مش موجود",""); return; }
+    var p=r[2][0]; if(!p){ $("#productBody").innerHTML=emptyHTML("المنتج مش موجود",""); return; }
     state.product=p;
-    var rows=r[1]||[], last=r[2]&&r[2][0];
+    var rows=r[3]||[], last=r[4]&&r[4][0];
     if(last && !last.category) last.category=p.category;
     /* الأرخص يتحسب هنا: الأونلاين الأقدم من 72 ساعة برّه، مهما قال الخادم */
     var elig=rows.filter(priceEligible);
     var minP=elig.length?Math.min.apply(null,elig.map(function(x){return Number(x.price);})):null;
     rows.forEach(function(x){ x.is_cheapest = minP!=null && priceEligible(x) && Number(x.price)===minP; });
-    rows=rows.slice().sort(function(a,b){
-      var ea=priceEligible(a)?0:1, eb=priceEligible(b)?0:1;
-      return ea-eb || Number(a.price)-Number(b.price);
+    elig=elig.slice().sort(function(a,b){
+      return Number(a.price)-Number(b.price) ||
+             Number(a.unit_price||0)-Number(b.unit_price||0);
     });
+    var restRows=rows.filter(function(x){ return !priceEligible(x); });
+    if(last && last.is_stale && !rows.some(function(x){
+         return x.branch_id===last.branch_id && x.observed_at===last.observed_at; }))
+      restRows.push(last);
+    state.prodRestRows=restRows;
     var hasOnline=rows.some(isOnline);
     var html='<div class="row" style="align-items:flex-start;margin-bottom:12px;">'+prodImgHTML(p,"lg")+
       '<div class="grow" style="min-width:0;"><h2 class="stitle" style="margin:0 0 4px;">'+esc(p.name)+'</h2>'+
       '<div class="small mut">'+esc(p.brand||"")+' '+sizeLabel(p)+' · باركود <span class="num">'+esc(p.barcode)+'</span></div></div></div>';
-    if(rows.length){
-      html+='<div class="stack">'+rows.map(function(x){ return priceCardHTML(x); }).join("")+'</div>';
-      html+='<div class="small mut" style="margin-top:8px;">كل سعر من مصدره لوحده — الأسعار المتعارضة مش بتتدمج ولا بتتوسط. سعر الرف حالي 7 أيام (3 أيام للأساسيات)، وبعدها يبقى آخر سعر معروف برّه المقارنة.</div>';
+    html+='<div id="prodTop">'+prodTopHTML(elig)+'</div>';
+    if(elig.length || restRows.length){
+      html+='<h3 class="sec">كل الأسعار من الأرخص للأغلى</h3>'+
+        '<div class="stack" id="prodPriceList">'+prodListHTML(elig,restRows)+'</div>';
+      html+='<div class="small mut" style="margin-top:8px;">كل سعر من مصدره لوحده — الأسعار المتعارضة مش بتتدمج ولا بتتوسط. سعر الرف طازج أول 14 يوم، وبيقدم لحد 30 يوم بعلامة «بيقدم»، وبعدها يبقى آخر سعر معروف برّه المقارنة.</div>';
       if(hasOnline) html+='<div class="note-card" style="margin-top:8px;">السعر <b>الأونلاين</b> من موقع السلسلة وقت قراءته، وممكن يختلف عن <b>سعر الرف</b> جوه الفرع. كل واحد معروض لوحده بمصدره وتاريخه.</div>';
-    } else if(last && last.is_stale){
-      html+='<div class="note-card" style="margin-bottom:12px;">مفيش سعر طازج للمنتج ده. اللي تحت آخر سعر معروف، برّه المقارنة والمؤشر والقايمة.</div>';
-      html+=priceCardHTML(last);
     } else {
       html+=emptyHTML("لسه مفيش سعر منشور للمنتج ده","أول سعر يتأكد مرتين هيظهر هنا بمصدره وتاريخه.");
     }
@@ -1238,6 +1314,7 @@ function openProduct(pid){
     }
     html+=relatedHTML("prod");
     $("#productBody").innerHTML=html;
+    wireProdTop(elig);
     fillRelated([p],[p.id],"prod");
     $("#addToList").addEventListener("click", function(){ addToList(p); toast("اتضاف للقايمة"); });
     $("#shelfFromProd").addEventListener("click", function(){
