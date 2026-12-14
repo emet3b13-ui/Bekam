@@ -205,6 +205,12 @@ nav.bottom button.sel{color:var(--green);}
 .store-hero-num{font-size:24px; font-weight:900;}
 .store-row{min-height:64px; align-items:center;}
 .searchbox input[type=email],.searchbox input[type=password]{direction:ltr;text-align:left;}
+.modetabs{display:flex;gap:8px;margin-bottom:12px;}
+.modetabs button{flex:1;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;}
+.modetabs button.sel{border-color:var(--green);background:var(--chip);color:var(--green);}
+.res-price{font-size:13px;font-weight:800;color:var(--green);margin-top:2px;}
+.res-price .src{font-weight:700;color:var(--mut);}
+.res-noprice{font-size:13px;color:var(--mut);margin-top:2px;}
 button.mini-row{cursor:pointer;}
 main{padding-bottom:170px;}
 .price-row{display:flex;}
@@ -302,6 +308,7 @@ details.acc .acc-body{padding:0 12px 14px;}
     </div>
     <div class="stack" style="margin-top:12px;">
       <button class="btn primary" id="btnStartCam">شغّل الكاميرا</button>
+      <button class="btn" id="btnNameFromScan">ابحث باسم المنتج</button>
       <button class="btn" id="btnManualFromScan">اكتب الباركود</button>
       <button class="btn" id="btnShelfCard">سجّل سعر من الرف</button>
     </div>
@@ -316,16 +323,29 @@ details.acc .acc-body{padding:0 12px 14px;}
 </section>
 
 <section class="screen" id="scr-manual">
-  <h2 class="stitle">اكتب الباركود</h2>
-  <div class="card">
-    <div class="small mut" style="margin-bottom:8px;">الرقم موجود تحت الخطوط السودا على العبوة.</div>
-    <div class="searchbox"><input id="manualInput" inputmode="numeric" placeholder="مثال: 6223000410015" aria-label="رقم الباركود"></div>
-    <div class="stack" style="margin-top:12px;">
-      <button class="btn primary" id="btnManualGo">دور على المنتج</button>
-      <button class="btn" id="btnManualShelf">معنديش باركود — سجّل سعر من الرف</button>
-    </div>
+  <h2 class="stitle">دور على منتج</h2>
+  <div class="modetabs" role="tablist">
+    <button id="modeName" class="sel" role="tab">ابحث بالاسم</button>
+    <button id="modeBarcode" role="tab">اكتب الباركود</button>
   </div>
-  <div id="manualResult" style="margin-top:12px;"></div>
+  <div id="panelName">
+    <div class="card">
+      <div class="searchbox"><input id="nameInput" placeholder="اكتب اسم المنتج… مثال: حليب، مكرونة، برسيل" aria-label="بحث باسم المنتج" autocomplete="off"></div>
+      <div class="small mut" style="margin-top:8px;">اكتب كلمة واحدة وهتظهر النتايج بالصور والأسعار، ومعاها منتجات قريبة.</div>
+    </div>
+    <div class="stack" id="nameResults" style="margin-top:12px;"></div>
+  </div>
+  <div id="panelBarcode" style="display:none;">
+    <div class="card">
+      <div class="small mut" style="margin-bottom:8px;">الرقم موجود تحت الخطوط السودا على العبوة.</div>
+      <div class="searchbox"><input id="manualInput" inputmode="numeric" placeholder="مثال: 6223000410015" aria-label="رقم الباركود"></div>
+      <div class="stack" style="margin-top:12px;">
+        <button class="btn primary" id="btnManualGo">دور على المنتج</button>
+        <button class="btn" id="btnManualShelf">معنديش باركود — سجّل سعر من الرف</button>
+      </div>
+    </div>
+    <div id="manualResult" style="margin-top:12px;"></div>
+  </div>
 </section>
 
 <section class="screen" id="scr-product"><div id="productBody"></div></section>
@@ -412,7 +432,7 @@ details.acc .acc-body{padding:0 12px 14px;}
 <section class="screen" id="scr-search">
   <h2 class="stitle">بحث</h2>
   <div class="searchbox">
-    <input id="searchInput" placeholder="دور باسم المنتج… مثال: زيت، سكر، لبن" aria-label="بحث باسم المنتج">
+    <input id="searchInput" placeholder="اكتب اسم المنتج… مثال: حليب، مكرونة، برسيل" aria-label="بحث باسم المنتج" autocomplete="off">
     <button class="btn primary" id="btnDoSearch" style="width:auto;">دور</button>
   </div>
   <div class="stack" id="searchResults" style="margin-top:12px;"></div>
@@ -666,11 +686,11 @@ document.querySelectorAll("#bottomNav button").forEach(function(b){
   b.addEventListener("click", function(){ go(b.dataset.tab==="home"?"home":b.dataset.tab); });
 });
 document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ go(b.dataset.go); }); });
-$("#btnSearch").addEventListener("click", function(){ go("search"); });
+$("#btnSearch").addEventListener("click", function(){ openFind("name"); });
 $("#btnAccount").addEventListener("click", function(){ go("account"); });
 $("#branchBar").addEventListener("click", function(){ go("branches"); });
 $("#bigScan").addEventListener("click", function(){ go("scan"); });
-$("#homeManual").addEventListener("click", function(){ go("manual"); });
+$("#homeManual").addEventListener("click", function(){ openFind("name"); });
 $("#homeShelf").addEventListener("click", function(){ state.shelfBarcode=null; state.shelfProduct=null; go("shelf"); });
 
 /* ===== البداية ===== */
@@ -736,7 +756,8 @@ $("#btnStartCam").addEventListener("click", function(){
     },400);
   }).catch(function(){ $("#camArea").style.display="none"; $("#camDenied").style.display="block"; });
 });
-$("#btnManualFromScan").addEventListener("click", function(){ stopCam(); go("manual"); });
+$("#btnManualFromScan").addEventListener("click", function(){ stopCam(); openFind("barcode"); });
+$("#btnNameFromScan").addEventListener("click", function(){ stopCam(); openFind("name"); });
 $("#btnDeniedManual").addEventListener("click", function(){ go("manual"); });
 $("#btnShelfCard").addEventListener("click", function(){ stopCam(); state.shelfBarcode=null; state.shelfProduct=null; go("shelf"); });
 $("#btnManualShelf").addEventListener("click", function(){ state.shelfBarcode=null; state.shelfProduct=null; go("shelf"); });
@@ -768,25 +789,168 @@ function lookupBarcode(barcode, resultEl){
     }
   }).catch(function(e){ target.innerHTML=errHTML(e); });
 }
-$("#btnDoSearch").addEventListener("click", doSearch);
-$("#searchInput").addEventListener("keydown", function(e){ if(e.key==="Enter") doSearch(); });
-function doSearch(){
-  var q=$("#searchInput").value.trim();
-  if(!q) return;
-  $("#searchResults").innerHTML=loadingHTML();
-  restImg("products?select=id,name,brand,size_value,size_unit,barcode,image_url&status=eq.approved&name=ilike.*"+encodeURIComponent(q)+"*&limit=30",
-          "products?select=id,name,brand,size_value,size_unit,barcode&status=eq.approved&name=ilike.*"+encodeURIComponent(q)+"*&limit=30")
+/* ===== البحث بالاسم + المنتجات القريبة ===== */
+function setFindMode(mode){
+  var name = mode!=="barcode";
+  $("#modeName").classList.toggle("sel", name);
+  $("#modeBarcode").classList.toggle("sel", !name);
+  $("#panelName").style.display = name ? "" : "none";
+  $("#panelBarcode").style.display = name ? "none" : "";
+}
+function openFind(mode){ go("manual"); setFindMode(mode||"name");
+  var inp = (mode==="barcode") ? $("#manualInput") : $("#nameInput");
+  if(inp) setTimeout(function(){ inp.focus(); }, 60);
+}
+$("#modeName").addEventListener("click", function(){ setFindMode("name"); $("#nameInput").focus(); });
+$("#modeBarcode").addEventListener("click", function(){ setFindMode("barcode"); $("#manualInput").focus(); });
+
+/* تطبيع عربي: ة/ه، ي/ى، همزات، تشكيل وتطويل — عشان «حليب» تلاقي «حليب» بأي كتابة */
+function normAr(t){
+  return String(t||"").toLowerCase()
+    .replace(/[ً-ٰٟ]/g,"").replace(/ـ/g,"")
+    .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+    .replace(/\s+/g," ").trim();
+}
+function queryVariants(q){
+  var seen={}, out=[];
+  [q, normAr(q),
+   q.replace(/ه/g,"ة"), q.replace(/ة/g,"ه"),
+   q.replace(/ي/g,"ى"), q.replace(/ى/g,"ي"),
+   q.replace(/ا/g,"أ"), q.replace(/أ/g,"ا")
+  ].forEach(function(v){ v=String(v||"").trim().replace(/[,()*]/g," ");
+    if(v && !seen[v]){ seen[v]=1; out.push(v); } });
+  return out.slice(0,6);
+}
+function prodSelect(){ return "id,name,brand,size_value,size_unit,barcode,category,image_url"; }
+function searchProducts(q, limit){
+  var ors=[];
+  queryVariants(q).forEach(function(v){
+    var e=encodeURIComponent(v);
+    ors.push("name.ilike.*"+e+"*","brand.ilike.*"+e+"*");
+  });
+  return rest("products?select="+prodSelect()+"&status=eq.approved&or=("+ors.join(",")+")&limit="+(limit||30));
+}
+/* أرخص سعر منشور مؤهل لكل منتج — بنفس قواعد المقارنة (مصدر/تاريخ/وحدة، أونلاين ≤72س، نشرة قبل انتهائها) */
+function cheapestPrices(ids){
+  if(!ids.length) return Promise.resolve({});
+  return rest("prices?select=product_id,price,unit_price,unit_basis,source_type,observed_at,valid_until,branch_id,branches(name,chains(name))"+
+    "&status=eq.published&product_id=in.("+ids.join(",")+")&order=price.asc&limit=600")
   .then(function(rows){
-    if(!rows.length){ $("#searchResults").innerHTML=emptyHTML("مفيش منتج بالاسم ده","جرّب كلمة أقصر، أو امسح الباركود."); return; }
-    $("#searchResults").innerHTML=rows.map(function(p){
-      return '<button class="mini-row" data-pid="'+p.id+'">'+prodImgHTML(p,"sm")+'<span class="grow"><span class="nm">'+esc(p.name)+'</span><span class="small mut">'+esc(p.brand||"")+' '+sizeLabel(p)+'</span></span></button>';
-    }).join("");
-    $("#searchResults").querySelectorAll("[data-pid]").forEach(function(b){
+    var best={};
+    (rows||[]).forEach(function(r){
+      var b=r.branches||{};
+      var cand={price:r.price,unit_price:r.unit_price,unit_basis:r.unit_basis,source_type:r.source_type,
+        observed_at:r.observed_at,branch_name:b.name||"",chain_name:(b.chains&&b.chains.name)||""};
+      if(r.source_type==="flyer" && r.valid_until && new Date(r.valid_until)<new Date()) return;
+      if(!priceEligible(cand)) return;
+      if(!best[r.product_id] || Number(cand.price)<Number(best[r.product_id].price)) best[r.product_id]=cand;
+    });
+    return best;
+  }).catch(function(){ return {}; });
+}
+function resultRowHTML(p, best){
+  var priceLine;
+  if(best){
+    var src = isOnline(best) ? "أونلاين — "+best.chain_name
+      : best.source_type==="flyer" ? "نشرة عروض — "+best.chain_name
+      : "سعر الرف — "+best.chain_name+(best.branch_name?" "+best.branch_name:"");
+    priceLine='<span class="res-price">أرخص سعر: <span class="num">'+fmt(best.price)+'</span> ج '+
+      '<span class="src">· '+esc(src)+' · '+dateAr(best.observed_at)+'</span></span>';
+  } else {
+    priceLine='<span class="res-noprice">لا أسعار بعد</span>';
+  }
+  return '<button class="mini-row" data-pid="'+p.id+'">'+prodImgHTML(p,"sm")+
+    '<span class="grow"><span class="nm">'+esc(p.name)+'</span>'+
+    '<span class="small mut">'+esc(p.brand||"")+' '+sizeLabel(p)+'</span>'+priceLine+'</span></button>';
+}
+function renderResultRows(el, rows){
+  return cheapestPrices(rows.map(function(p){return p.id;})).then(function(best){
+    el.innerHTML=rows.map(function(p){ return resultRowHTML(p, best[p.id]); }).join("");
+    el.querySelectorAll("[data-pid]").forEach(function(b){
       b.addEventListener("click", function(){ openProduct(b.dataset.pid); });
     });
-    hydrateImages($("#searchResults"));
-  }).catch(function(e){ $("#searchResults").innerHTML=errHTML(e); });
+    hydrateImages(el);
+  });
 }
+/* منتجات قريبة: نفس الفئة، ثم نفس العلامة (أحجام/أنواع)، ثم كلمات مشتركة في الاسم */
+function fetchRelated(baseList, excludeIds, limit){
+  limit=limit||8;
+  var exclude={}; (excludeIds||[]).forEach(function(id){ exclude[id]=1; });
+  var cats=[], brands=[], tokens=[];
+  (baseList||[]).forEach(function(p){
+    if(p.category && cats.indexOf(p.category)<0) cats.push(p.category);
+    if(p.brand && brands.indexOf(p.brand)<0) brands.push(p.brand);
+    normAr(p.name).split(" ").forEach(function(w){
+      if(w.length>=3 && tokens.indexOf(w)<0) tokens.push(w);
+    });
+  });
+  var jobs=[];
+  if(cats.length) jobs.push(rest("products?select="+prodSelect()+"&status=eq.approved&category=in.("+
+    cats.map(function(c){return '"'+String(c).replace(/"/g,"")+'"';}).join(",")+")&limit=40")
+    .then(function(r){return {rank:0,rows:r||[]};}).catch(function(){return {rank:0,rows:[]};}));
+  brands.slice(0,3).forEach(function(br){
+    jobs.push(rest("products?select="+prodSelect()+"&status=eq.approved&brand=ilike.*"+encodeURIComponent(br)+"*&limit=30")
+      .then(function(r){return {rank:1,rows:r||[]};}).catch(function(){return {rank:1,rows:[]};}));
+  });
+  tokens.slice(0,4).forEach(function(t){
+    jobs.push(searchProducts(t,30).then(function(r){return {rank:2,rows:r||[]};})
+      .catch(function(){return {rank:2,rows:[]};}));
+  });
+  if(!jobs.length) return Promise.resolve([]);
+  return Promise.all(jobs).then(function(parts){
+    var byId={};
+    parts.forEach(function(part){ part.rows.forEach(function(p){
+      if(exclude[p.id]) return;
+      if(!byId[p.id] || part.rank<byId[p.id].rank) byId[p.id]={rank:part.rank,p:p};
+    });});
+    return Object.keys(byId).map(function(k){return byId[k];})
+      .sort(function(a,b){ return a.rank-b.rank; })
+      .slice(0,limit).map(function(x){return x.p;});
+  });
+}
+function relatedHTML(uid){
+  return '<h3 class="sec">منتجات قريبة</h3><div class="stack" id="relatedList-'+uid+'">'+loadingHTML()+'</div>';
+}
+function fillRelated(baseList, excludeIds, uid){
+  var el=document.getElementById("relatedList-"+uid); if(!el) return;
+  fetchRelated(baseList, excludeIds, 8).then(function(rows){
+    if(!rows.length){ el.innerHTML=emptyHTML("مفيش منتجات قريبة لسه",""); return; }
+    return renderResultRows(el, rows);
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+function bindNameSearch(input, resultsEl){
+  var timer=null, seq=0;
+  function run(){
+    var q=input.value.trim(), my=++seq;
+    if(q.length<2){ resultsEl.innerHTML = q
+      ? '<div class="card"><div class="small mut">اكتب حرفين على الأقل…</div></div>' : "";
+      return; }
+    resultsEl.innerHTML=loadingHTML();
+    searchProducts(q,30).then(function(rows){
+      if(my!==seq) return;
+      if(!rows.length){
+        resultsEl.innerHTML=emptyHTML("مفيش منتج بالاسم ده","جرّب كلمة أقصر أو اسم العلامة، أو امسح الباركود.");
+        return;
+      }
+      var main=document.createElement("div"); main.className="stack";
+      resultsEl.innerHTML=""; resultsEl.appendChild(main);
+      renderResultRows(main, rows).then(function(){
+        if(my!==seq) return;
+        var rel=document.createElement("div");
+        rel.innerHTML=relatedHTML("search");
+        resultsEl.appendChild(rel);
+        fillRelated(rows.slice(0,5), rows.map(function(p){return p.id;}), "search");
+      });
+    }).catch(function(e){ if(my===seq) resultsEl.innerHTML=errHTML(e); });
+  }
+  input.addEventListener("input", function(){ clearTimeout(timer); timer=setTimeout(run,300); });
+  input.addEventListener("keydown", function(e){ if(e.key==="Enter"){ clearTimeout(timer); run(); } });
+  return run;
+}
+var runNameSearch=bindNameSearch($("#nameInput"), $("#nameResults"));
+var runSearchScreen=bindNameSearch($("#searchInput"), $("#searchResults"));
+$("#btnDoSearch").addEventListener("click", function(){ runSearchScreen(); });
+function doSearch(){ runSearchScreen(); }
 function sizeLabel(p){
   if(p.size_value==null) return "";
   var u=p.size_unit==="g"?"جم":p.size_unit==="kg"?"كجم":p.size_unit==="ml"?"مل":p.size_unit==="l"?"لتر":"قطعة";
@@ -836,7 +1000,9 @@ function openProduct(pid){
         return '<button class="btn" data-report="'+i+'">بلّغ: '+esc(priceTitle(x))+' (<span class="num">'+fmt(x.price)+'</span> ج)</button>';
       }).join("")+'</div><div id="reportNote"></div>';
     }
+    html+=relatedHTML("prod");
     $("#productBody").innerHTML=html;
+    fillRelated([p],[p.id],"prod");
     $("#addToList").addEventListener("click", function(){ addToList(p); toast("اتضاف للقايمة"); });
     $("#shelfFromProd").addEventListener("click", function(){
       state.shelfProduct=p; state.shelfBarcode=p.barcode; go("shelf");
