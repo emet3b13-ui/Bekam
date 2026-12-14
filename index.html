@@ -12,7 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="بكام" />
-<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" />
 <title>بكام</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,6 +112,12 @@ h3.sec{font-size:16px; font-weight:800; margin:20px 0 8px;}
 .pimg.lg{width:96px;height:96px; border-radius:16px;} .pimg.lg .ph .ini{font-size:34px;} .pimg.lg .ph svg{width:26px;height:26px;}
 .attrib{padding:20px 16px 8px; text-align:center; font-size:12px; color:var(--mut); line-height:1.8;}
 .attrib a{color:var(--mut);}
+.attrib button{background:none;border:none;color:var(--mut);font-size:12px;font-weight:700;text-decoration:underline;padding:4px 6px;min-height:44px;}
+.legal{color:var(--ink);font-size:14px;line-height:1.9;}
+.legal h3{font-size:16px;margin:18px 0 6px;color:var(--ink);}
+.legal p,.legal li{color:var(--ink);}
+.legal ul{margin:4px 0;padding-inline-start:20px;}
+.legal .mut{color:var(--mut);}
 .oldprice{font-size:12px; color:var(--mut); text-decoration:line-through;}
 .date-line{font-size:12px; color:var(--mut);}
 .unit-line{font-size:12px; color:var(--mut);}
@@ -437,8 +444,35 @@ details.acc .acc-body{padding:0 12px 14px;}
   </div>
   <div class="stack" id="searchResults" style="margin-top:12px;"></div>
 </section>
+
+<section class="screen" id="scr-legal">
+  <h2 class="stitle">الخصوصية والشروط</h2>
+  <div class="card legal">
+    <h3 style="margin-top:0;">سياسة الخصوصية</h3>
+    <p>«بكام» تطبيق لمقارنة أسعار الرف في محلات مصر. التصفح والبحث والمقارنة متاحين من غير حساب.</p>
+    <ul>
+      <li><b>بيانات الحساب:</b> لو عملت حساب بنحفظ بريدك الإلكتروني واسمك الظاهر عشان تسجيل الدخول والنقاط ومساهماتك.</li>
+      <li><b>الموقع (GPS):</b> بنطلبه بس لحظة مساهمتك بسعر من الرف، عشان نتأكد إنك جوه 100 متر من الفرع. مش بنتتبع موقعك في الخلفية ولا بنستخدمه للإعلانات.</li>
+      <li><b>صور الرف:</b> لو رفعت صورة مع مساهمتك، بتتحفظ مع السعر وبتظهر للمراجعة والتأكيد. متصوّرش أشخاص أو بيانات شخصية في الصورة.</li>
+      <li><b>مساهماتك:</b> الأسعار والتأكيدات والبلاغات اللي بتسجلها بتظهر بمصدرها وتاريخها، وممكن تفضل ظاهرة حتى لو قفلت حسابك عشان سلامة سجل الأسعار، من غير ربطها باسمك بعد الحذف.</li>
+      <li>مش بنبيع بياناتك الشخصية، ومش بنشاركها إلا لتشغيل التطبيق (الاستضافة وقاعدة البيانات) أو لو القانون طلب ده.</li>
+    </ul>
+    <h3>شروط الاستخدام</h3>
+    <ul>
+      <li><b>الأسعار للاسترشاد:</b> كل سعر معاه مصدره وتاريخه وسعر وحدته، لكنه ممكن يتغير في أي وقت. السعر النهائي هو سعر الفرع وقت الشراء، والتطبيق مش طرف في البيع.</li>
+      <li><b>الأونلاين غير الرف:</b> الأسعار المكتوب عليها «أونلاين» جاية من مواقع السلاسل وممكن تختلف عن سعر الرف في الفرع، ومش بتتخلط مع أسعار الرف.</li>
+      <li><b>النقاط:</b> النقاط شارات ثقة وتقدير للمساهمات المؤكدة بس، ملهاش أي قيمة نقدية ومش بتتصرف فلوس ولا بتستبدل بمنتجات.</li>
+      <li><b>مساهمتك مسؤوليتك:</b> سجّل السعر اللي شفته فعلاً في الفرع. المساهمات الغلط أو المضللة ممكن تترفض أو تتمسح، والحساب ممكن يتوقف لو اتكرر ده.</li>
+      <li>ممكن نعدّل الشروط دي، والتعديل بيظهر هنا في التطبيق.</li>
+    </ul>
+    <h3>حذف حسابك أو بياناتك والتواصل</h3>
+    <p>لو عايز تحذف حسابك أو بياناتك، أو تبلّغ عن سعر أو صورة، أو عندك أي سؤال عن الخصوصية، ابعتلنا على بريد الدعم: <b>[بريد الدعم — هيتضاف قبل النشر العام]</b> وهنرد عليك وننفذ طلب الحذف.</p>
+    <p class="mut small">آخر تحديث: ديسمبر 2026</p>
+  </div>
+  <button class="btn" data-go="account" style="margin-top:12px;">رجوع لحسابي</button>
+</section>
 </main>
-<footer class="attrib">بيانات وصور المنتجات من <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL)<br>الأسعار الأونلاين من مواقع السلاسل وممكن تختلف عن سعر الرف في الفرع.</footer>
+<footer class="attrib"><button data-go="legal">الخصوصية والشروط</button><br>بيانات وصور المنتجات من <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL)<br>الأسعار الأونلاين من مواقع السلاسل وممكن تختلف عن سعر الرف في الفرع.</footer>
 </div>
 
 <nav class="bottom" id="bottomNav">
@@ -572,7 +606,13 @@ function arabicError(e){
     return "مشكلة في الاتصال بالإنترنت، جرّب تاني";
   if(/already registered|already exists|user already/i.test(m))
     return "الإيميل ده مسجل قبل كده، سجّل دخولك بدل إنشاء حساب";
-  if(/invalid login|invalid credentials|email not confirmed/i.test(m))
+  if(/email not confirmed|confirm your email/i.test(m))
+    return "لسه مأكدتش بريدك. افتح الرسالة اللي بعتّناها على إيميلك ودوس رابط التأكيد، وبعدين سجّل دخولك";
+  if(/email address not authorized|not authorized to send/i.test(m))
+    return "مش قادرين نبعت رسالة التأكيد للإيميل ده دلوقتي، جرّب تاني بعد شوية";
+  if(/over_email_send_rate_limit|email rate limit/i.test(m))
+    return "بعتنا رسايل تأكيد كتير في وقت قصير، استنى شوية وجرّب تاني";
+  if(/invalid login|invalid credentials/i.test(m))
     return "الإيميل أو كلمة السر غلط";
   if(/password.*(weak|short|at least)|weak password/i.test(m))
     return "كلمة السر ضعيفة، خليها 6 حروف على الأقل";
@@ -820,7 +860,7 @@ function distM(a,b){
   return Math.round(2*R*Math.asin(Math.sqrt(s)));
 }
 
-var screens=["home","scan","manual","product","shelf","branches","store","offers","list","account","search","admin"];
+var screens=["home","scan","manual","product","shelf","branches","store","offers","list","account","search","admin","legal"];
 function go(name){
   currentScreen = name;
   screens.forEach(function(s){ $("#scr-"+s).classList.toggle("on", s===name); });
@@ -1516,7 +1556,9 @@ function renderAccount(){
       '<div class="searchbox"><input id="authPass" type="password" placeholder="كلمة السر" autocomplete="current-password"></div>'+
       '<div id="authErr"></div>'+
       '<button class="btn primary" id="btnLogin">تسجيل الدخول</button>'+
-      '<button class="btn" id="btnRegister">إنشاء حساب</button></div>';
+      '<button class="btn" id="btnRegister">إنشاء حساب</button>'+
+      '<div class="small mut" style="text-align:center;">بإنشاء حسابك انت موافق على <button data-go="legal" style="background:none;border:none;color:var(--green);font-weight:800;text-decoration:underline;padding:4px;min-height:44px;">الخصوصية والشروط</button></div></div>';
+    el.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ go(b.dataset.go); }); });
     $("#btnLogin").addEventListener("click", function(){ authSubmit(false); });
     $("#btnRegister").addEventListener("click", function(){ authSubmit(true); });
     return;
@@ -1541,10 +1583,12 @@ function renderAccount(){
       (p.role==="admin" ? '<button class="admin-entry" id="btnAdminEntry">🛡️ <span class="grow">الأدمن — تحكم ومراقبة</span><span class="cnt" id="adminEntryCnt" hidden></span><span>‹</span></button>' : "")+
       '<div class="stack" style="margin-top:16px;">'+
       '<button class="mini-row" id="accBranch"><span class="grow"><span class="nm">الفرع الحالي</span><div class="small mut" id="accBranchName"></div></span></button>'+
+      '<button class="mini-row" id="accLegal"><span class="grow"><span class="nm">الخصوصية والشروط</span><div class="small mut">بياناتك، النقاط، وحذف الحساب</div></span></button>'+
       '<button class="btn" id="btnLogout">تسجيل الخروج</button></div>';
     var b=state.branches.filter(function(x){return x.id===state.branchId;})[0];
     $("#accBranchName").textContent=b?branchLabel(b):"لسه مخترتش فرع";
     $("#accBranch").addEventListener("click", function(){ go("branches"); });
+    $("#accLegal").addEventListener("click", function(){ go("legal"); });
     $("#btnLogout").addEventListener("click", function(){
       api("/auth/v1/logout",{method:"POST"}).catch(function(){}).then(function(){
         saveSession(null); state.profile=null; var ab=$("#adminBody"); if(ab) ab.innerHTML=""; renderAccount(); toast("خرجت من حسابك");
@@ -1559,6 +1603,24 @@ function renderAccount(){
       }).catch(function(){});
     }
   });
+}
+function showConfirmState(email){
+  var errEl=$("#authErr"); if(!errEl) return;
+  errEl.innerHTML='<div class="note-card" style="text-align:right;">'+
+    '<div class="b16" style="margin-bottom:4px;">أكد بريدك 📩</div>'+
+    '<div>بعتنا رسالة تأكيد على <b dir="ltr">'+esc(email)+'</b>. افتحها ودوس رابط التأكيد، وبعدين ارجع سجّل دخولك. لو مش لاقيها شوف مجلد الرسايل غير المرغوبة (Spam).</div>'+
+    '<button class="btn ghost" id="btnResendConfirm" style="margin-top:10px;">ابعت رسالة التأكيد تاني</button>'+
+    '<div id="resendNote"></div></div>';
+  $("#btnResendConfirm").addEventListener("click", function(){ resendConfirm(email); });
+}
+function resendConfirm(email){
+  var btn=$("#btnResendConfirm"), note=$("#resendNote");
+  if(btn) btn.disabled=true;
+  api("/auth/v1/resend",{method:"POST",body:{type:"signup",email:email}}).then(function(){
+    if(note) note.innerHTML='<div class="ok-note">بعتنا رسالة تأكيد جديدة، شوف إيميلك.</div>';
+  }).catch(function(e){
+    if(note) note.innerHTML='<div class="err-note">'+esc(arabicError(e))+'</div>';
+  }).then(function(){ if(btn) btn.disabled=false; });
 }
 function authSubmit(isRegister){
   var email=$("#authEmail").value.trim(), pass=$("#authPass").value;
@@ -1576,10 +1638,17 @@ function authSubmit(isRegister){
       });
     }
     if(isRegister){
-      errEl.innerHTML='<div class="ok-note">حسابك اتعمل. سجّل دخولك دلوقتي.</div>';
+      /* تأكيد البريد مفعّل: مفيش جلسة لحد ما يدوس رابط التأكيد */
+      if(data && data.user && data.user.identities && !data.user.identities.length){
+        errEl.innerHTML='<div class="err-note">الإيميل ده مسجل قبل كده، سجّل دخولك بدل إنشاء حساب</div>';
+        return;
+      }
+      showConfirmState(email);
     }
   }).catch(function(e){
-    errEl.innerHTML='<div class="err-note">'+esc(arabicError(e))+'</div>';
+    var msg=arabicError(e);
+    errEl.innerHTML='<div class="err-note">'+esc(msg)+'</div>';
+    if(/مأكدتش بريدك/.test(msg)) showConfirmState(email);
   });
 }
 function renderConfirmable(){
@@ -2397,6 +2466,27 @@ function loadAdminMerge(){
     });
   });
 }
+
+/* ===== رجوع من رابط تأكيد البريد: الجلسة بتيجي في الـ hash ===== */
+(function(){
+  if(!location.hash || location.hash.indexOf("access_token=")<0) return;
+  var q={};
+  location.hash.slice(1).split("&").forEach(function(kv){
+    var i=kv.indexOf("="); if(i>0) q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));
+  });
+  history.replaceState(null,"",location.pathname+location.search);
+  if(!q.access_token) return;
+  fetch(SB_URL+"/auth/v1/user",{headers:{"apikey":SB_ANON,"Authorization":"Bearer "+q.access_token}})
+  .then(function(r){ return r.ok?r.json():null; })
+  .then(function(user){
+    if(!user) return;
+    saveSession({access_token:q.access_token,refresh_token:q.refresh_token,
+      expires_in:Number(q.expires_in)||3600,user:user});
+    loadProfile().then(loadServerList).then(function(){
+      toast("تم تأكيد بريدك، أهلاً بيك 🎉"); go("account");
+    });
+  }).catch(function(){});
+})();
 
 /* ===== بداية ===== */
 scheduleRefresh();
