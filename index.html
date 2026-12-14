@@ -1426,6 +1426,7 @@ function renderAdmin(){
       admSection("refprices","🏛️ أسعار مرجعية رسمية")+
       admSection("users","👥 مستخدمين")+
       admSection("prices","💰 كل الأسعار")+
+      admSection("merge","🔀 دمج منتجات مكررة")+
       '<button class="btn" id="admBack">رجوع لحسابي</button>';
     $("#admBack").addEventListener("click", function(){ go("account"); });
     $("#admRefresh").addEventListener("click", function(){ renderAdmin(); });
@@ -1438,6 +1439,7 @@ function renderAdmin(){
     loadAdminRefPrices();
     loadAdminUsers();
     loadAdminPrices();
+    loadAdminMerge();
   });
 }
 function admSection(id, title, open){
@@ -2017,6 +2019,66 @@ function loadAdminPrices(){
   }
   $("#apGo").addEventListener("click", run);
   run();
+}
+
+/* --- دمج منتجات مكررة --- */
+function loadAdminMerge(){
+  var el=$("#adm-merge"); if(!el) return;
+  el.innerHTML=
+    '<div class="small mut" style="margin-bottom:10px;">منتجات الكتالوج من غير باركود ممكن تتكرر بين السلاسل. اختار المنتج الباقي والمكرر، والأسعار والقوائم والعروض والباركود هتتنقل للباقي والمكرر هيترفض.</div>'+
+    '<div class="fld"><label>المنتج الباقي (اللي هيفضل)</label>'+
+    '<input id="mgKeepQ" placeholder="دور بالاسم"></div>'+
+    '<div id="mgKeepRes"></div>'+
+    '<div class="fld"><label>المنتج المكرر (اللي هيندمج ويختفي)</label>'+
+    '<input id="mgDropQ" placeholder="دور بالاسم"></div>'+
+    '<div id="mgDropRes"></div>'+
+    '<button class="btn primary" id="mgGo" disabled>ادمج المكرر في الباقي</button>';
+  var keep=null, drop=null;
+  function picker(inputId, resId, set){
+    var inp=$(inputId), res=$(resId), timer=null;
+    inp.addEventListener("input", function(){
+      clearTimeout(timer);
+      var q=inp.value.trim();
+      if(q.length<2){ res.innerHTML=""; return; }
+      timer=setTimeout(function(){
+        rest("products?select=id,name,brand,size_value,size_unit,barcode,image_url,created_source&status=eq.approved&name=ilike.*"+encodeURIComponent(q)+"*&limit=10")
+        .then(function(rows){
+          if(!rows.length){ res.innerHTML=emptyHTML("مفيش منتجات مطابقة",""); return; }
+          res.innerHTML=rows.map(function(r){
+            return '<div class="adm-item"><div class="row">'+prodImgHTML(r,"sm")+
+              '<div class="grow"><div class="b14">'+esc(r.name)+'</div>'+
+              '<div class="meta">'+esc(r.brand||"")+(r.size_value?" · "+r.size_value+" "+esc(r.size_unit||""):"")+
+              (r.barcode?" · باركود "+esc(r.barcode):" · من غير باركود")+
+              (r.created_source?" · "+esc(r.created_source):"")+'</div></div>'+
+              '<button class="btn sm" data-mg-pick="'+r.id+'" data-mg-name="'+esc(r.name)+'">اختيار</button></div></div>';
+          }).join("");
+          hydrateImages(res);
+          res.querySelectorAll("[data-mg-pick]").forEach(function(btn){
+            btn.addEventListener("click", function(){
+              set(btn.dataset.mgPick, btn.dataset.mgName);
+              res.innerHTML='<div class="chip neutral">اتختار: '+esc(btn.dataset.mgName)+'</div>';
+              sync();
+            });
+          });
+        }).catch(function(e){ res.innerHTML=errHTML(e); });
+      }, 350);
+    });
+  }
+  function sync(){ $("#mgGo").disabled = !(keep && drop && keep!==drop); }
+  picker("#mgKeepQ","#mgKeepRes",function(id){ keep=id; });
+  picker("#mgDropQ","#mgDropRes",function(id){ drop=id; });
+  $("#mgGo").addEventListener("click", function(){
+    if(!keep || !drop || keep===drop) return;
+    if(!confirm("تدمج المنتج المكرر في الباقي؟ الأسعار هتتنقل والمكرر هيختفي.")) return;
+    var btn=$("#mgGo");
+    admBusy(btn, function(){
+      return rpc("admin_merge_products",{p_keep:keep,p_drop:drop})
+      .then(function(r){
+        toast("الدمج تم: "+(r.prices_moved||0)+" سعر اتنقل"+(r.barcode_moved?" والباركود اتنقل":""));
+        renderAdmin();
+      });
+    });
+  });
 }
 
 /* ===== بداية ===== */
