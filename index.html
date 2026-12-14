@@ -205,6 +205,36 @@ main{padding-bottom:170px;}
 .install-card .btn{width:100%;}
 .ios-steps{font-size:13px; color:var(--ink); margin-top:10px; line-height:1.9;}
 .ios-steps[hidden]{display:none;}
+
+/* ===== شاشة الأدمن (تظهر للمشرف فقط) ===== */
+.admin-entry{width:100%;height:56px;border-radius:14px;border:2px solid var(--green);background:var(--chip);color:var(--ink);font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px;padding:0 16px;margin-top:16px;text-align:right;}
+.admin-entry .grow{flex:1;}
+.admin-entry .cnt{background:var(--red);color:#fff;border-radius:999px;font-size:12px;font-weight:800;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px;}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;}
+details.acc>summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:16px;font-weight:800;color:var(--ink);}
+details.acc>summary::-webkit-details-marker{display:none;}
+details.acc>summary .grow{flex:1;}
+details.acc>summary .cnt{background:var(--chip-orange-bg);color:var(--orange);border:1px solid var(--orange);border-radius:999px;font-size:12px;font-weight:800;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px;}
+details.acc>summary .cnt[hidden],.admin-entry .cnt[hidden]{display:none;}
+details.acc>summary .cnt.hot{background:var(--red);border-color:var(--red);color:#fff;}
+details.acc .acc-body{padding:0 12px 14px;}
+.statgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.statgrid .card{text-align:center;padding:10px 6px;}
+.statgrid .v{font-size:20px;font-weight:900;}
+.statgrid .l{font-size:12px;color:var(--mut);line-height:1.4;}
+.btn.sm{height:44px;font-size:14px;padding:0 12px;width:auto;flex:1;}
+.btn.danger{border-color:var(--red);color:var(--red);background:var(--chip-red-bg);}
+.adm-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.fld{margin-bottom:10px;}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px;}
+.fld input,.fld select,.fld textarea{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;padding:0 12px;font-family:inherit;}
+.fld textarea{height:auto;min-height:64px;padding:10px 12px;}
+.fld .row2{display:flex;gap:8px;}
+.fld .row2>*{flex:1;min-width:0;}
+.adm-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--card);}
+.adm-item .meta{font-size:12px;color:var(--mut);line-height:1.8;}
+.pick-res{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.pick-res button{text-align:right;}
 </style>
 </head>
 <body>
@@ -364,6 +394,8 @@ main{padding-bottom:170px;}
   <div id="accountBody"></div>
 </section>
 
+<section class="screen" id="scr-admin"><div id="adminBody"></div></section>
+
 <section class="screen" id="scr-search">
   <h2 class="stitle">بحث</h2>
   <div class="searchbox">
@@ -509,7 +541,7 @@ function distM(a,b){
   return Math.round(2*R*Math.asin(Math.sqrt(s)));
 }
 
-var screens=["home","scan","manual","product","shelf","branches","store","offers","list","account","search"];
+var screens=["home","scan","manual","product","shelf","branches","store","offers","list","account","search","admin"];
 function go(name){
   screens.forEach(function(s){ $("#scr-"+s).classList.toggle("on", s===name); });
   document.querySelectorAll("#bottomNav button").forEach(function(b){
@@ -522,6 +554,7 @@ function go(name){
   if(name==="account") renderAccount();
   if(name==="branches") renderBranches();
   if(name==="shelf") renderShelf();
+  if(name==="admin") renderAdmin();
 }
 document.querySelectorAll("#bottomNav button").forEach(function(b){
   b.addEventListener("click", function(){ go(b.dataset.tab==="home"?"home":b.dataset.tab); });
@@ -1044,7 +1077,7 @@ function renderAccount(){
       '<h3 class="sec">أسعار مستنية تأكيدك</h3><div class="stack" id="confirmable"></div>'+
       '<h3 class="sec">آخر مساهماتي</h3><div class="stack" id="myContribs"></div>'+
       '<h3 class="sec">بلاغاتي</h3><div class="stack" id="myReports"></div>'+
-      (p.role==="admin" ? '<h3 class="sec">المشرف: إضافة فرع</h3><div class="card stack" id="adminBranch"></div>' : "")+
+      (p.role==="admin" ? '<button class="admin-entry" id="btnAdminEntry">🛡️ <span class="grow">الأدمن — تحكم ومراقبة</span><span class="cnt" id="adminEntryCnt" hidden></span><span>‹</span></button>' : "")+
       '<div class="stack" style="margin-top:16px;">'+
       '<button class="mini-row" id="accBranch"><span class="grow"><span class="nm">الفرع الحالي</span><div class="small mut" id="accBranchName"></div></span></button>'+
       '<button class="btn" id="btnLogout">تسجيل الخروج</button></div>';
@@ -1053,11 +1086,17 @@ function renderAccount(){
     $("#accBranch").addEventListener("click", function(){ go("branches"); });
     $("#btnLogout").addEventListener("click", function(){
       api("/auth/v1/logout",{method:"POST"}).catch(function(){}).then(function(){
-        saveSession(null); state.profile=null; renderAccount(); toast("خرجت من حسابك");
+        saveSession(null); state.profile=null; var ab=$("#adminBody"); if(ab) ab.innerHTML=""; renderAccount(); toast("خرجت من حسابك");
       });
     });
     renderConfirmable(); renderMyContribs(); renderMyReports();
-    if(p.role==="admin") renderAdminBranch();
+    if(p.role==="admin"){
+      $("#btnAdminEntry").addEventListener("click", function(){ go("admin"); });
+      rpc("admin_stats",{}).then(function(st){
+        var n=(st.under_review||0)+(st.pending_products||0)+(st.open_reports||0)+(st.pending_branches||0);
+        var c=$("#adminEntryCnt"); if(c&&n){ c.textContent=n; c.hidden=false; }
+      }).catch(function(){});
+    }
   });
 }
 function authSubmit(isRegister){
@@ -1179,8 +1218,644 @@ function renderAdminBranch(){
     if(!body.name||!body.lat||!body.lng){ $("#abErr").innerHTML='<div class="err-note">اكتب اسم الفرع وإحداثياته</div>'; return; }
     api("/rest/v1/branches",{method:"POST",headers:{"Prefer":"return=representation"},body:body})
     .then(function(){ toast("الفرع اتضاف"); return loadBranches(); })
+    .then(function(){ if(document.querySelector("#scr-admin.on")){ loadAdminBranches(); refreshAdminBadges(); } })
     .catch(function(e){ $("#abErr").innerHTML='<div class="err-note">'+esc(e.message)+'</div>'; });
   });
+}
+
+
+/* ===== شاشة الأدمن — تظهر فقط لمن دوره admin، والخادم يفرض الصلاحية =====
+   الزائر والمستخدم العادي لا يريان أي مدخل لها، وكل دوالها على الخادم
+   محروسة بـ is_admin() وسياسات admin_all. */
+function isAdminUser(){ return !!(state.user && state.profile && state.profile.role==="admin"); }
+function admErr(e){ toast(e.message||String(e)); }
+function admBusy(btn, fn){
+  if(btn) btn.disabled=true;
+  return fn().catch(admErr).then(function(){ if(btn) btn.disabled=false; });
+}
+function photoBtnHTML(path){
+  return path ? '<button class="btn sm" data-adm-photo="'+esc(path)+'">شوف صورة الرف</button><div class="photo-view"></div>' : "";
+}
+function bindPhotoBtns(root){
+  root.querySelectorAll("[data-adm-photo]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      api("/storage/v1/object/sign/contribution-photos/"+btn.dataset.admPhoto,
+          {method:"POST",body:{expiresIn:300}})
+      .then(function(d){
+        btn.nextElementSibling.innerHTML='<img src="'+SB_URL+"/storage/v1"+d.signedURL+
+          '" alt="صورة الرف" style="width:100%;border-radius:12px;margin-top:8px;">';
+      }).catch(admErr);
+    });
+  });
+}
+function admPriceMeta(p){
+  return '<div class="meta">'+srcChip(p.source_type)+' '+
+    esc(p.chain_name||"")+" — "+esc(p.branch_name||"")+"<br>"+
+    dateAr(p.observed_at)+
+    (p.unit_price!=null ? ' · سعر الوحدة: <span class="num">'+fmt(p.unit_price)+"</span> ج / "+unitLabel(p.unit_basis) : "")+
+    '</div>';
+}
+function renderAdmin(){
+  var el=$("#adminBody"); if(!el) return;
+  el.innerHTML=loadingHTML();
+  loadProfile().then(function(){
+    if(!isAdminUser()){
+      el.innerHTML="";
+      toast("شاشة الأدمن للمشرف بس");
+      go("account");
+      return;
+    }
+    el.innerHTML=
+      '<div class="row" style="margin-bottom:12px;">'+
+      '<h2 class="stitle" style="flex:1;margin:0;">🛡️ الأدمن</h2>'+
+      '<button class="btn sm" id="admRefresh" style="flex:none;">🔄 تحديث</button></div>'+
+      '<div class="small mut" style="margin-bottom:12px;">تحكم ومراقبة كاملة — الشاشة دي بتظهر لحسابك المشرف بس.</div>'+
+      admSection("stats","📊 لوحة المراقبة",true)+
+      admSection("review","⚖️ قيد المراجعة")+
+      admSection("products","🧾 منتجات مقترحة")+
+      admSection("reports","🚩 بلاغات الأسعار")+
+      admSection("branches","🏬 فروع وسلاسل")+
+      admSection("offers","🏷️ عروض")+
+      admSection("refprices","🏛️ أسعار مرجعية رسمية")+
+      admSection("users","👥 مستخدمين")+
+      admSection("prices","💰 كل الأسعار")+
+      '<button class="btn" id="admBack">رجوع لحسابي</button>';
+    $("#admBack").addEventListener("click", function(){ go("account"); });
+    $("#admRefresh").addEventListener("click", function(){ renderAdmin(); });
+    loadAdminStats();
+    loadAdminReview();
+    loadAdminProducts();
+    loadAdminReports();
+    loadAdminBranches();
+    loadAdminOffers();
+    loadAdminRefPrices();
+    loadAdminUsers();
+    loadAdminPrices();
+  });
+}
+function admSection(id, title, open){
+  return '<details class="acc" id="acc-'+id+'"'+(open?" open":"")+'>'+
+    '<summary><span class="grow">'+title+'</span>'+
+    '<span class="cnt" id="badge-'+id+'" hidden></span></summary>'+
+    '<div class="acc-body" id="adm-'+id+'">'+loadingHTML()+'</div></details>';
+}
+function admBadge(id, n, hot){
+  var b=$("#badge-"+id); if(!b) return;
+  b.hidden = !n;
+  b.textContent = n||"";
+  b.classList.toggle("hot", !!hot && !!n);
+}
+function loadAdminStats(){
+  var el=$("#adm-stats"); if(!el) return;
+  rpc("admin_stats",{}).then(function(s){
+    var cards=[
+      ["users","مستخدم"],["contributions_today","مساهمة النهاردة"],
+      ["contributions_total","مساهمة إجمالاً"],["published_prices","سعر منشور"],
+      ["awaiting_confirmation","مستني تأكيدين"],["under_review","قيد المراجعة"],
+      ["pending_products","منتج مقترح"],["pending_branches","فرع مقترح"],
+      ["open_reports","بلاغ مفتوح"],["branches","فرع معتمد"],
+      ["chains","سلسلة"],["products","منتج معتمد"],
+      ["active_offers","عرض ساري"],["points_issued","نقطة اتوزعت"],
+      ["suspended_users","حساب موقوف"]
+    ];
+    el.innerHTML='<div class="statgrid">'+cards.map(function(c){
+      return '<div class="card"><div class="v num">'+(s[c[0]]||0)+
+        '</div><div class="l">'+c[1]+'</div></div>';
+    }).join("")+"</div>";
+    admBadge("review", s.under_review, true);
+    admBadge("products", s.pending_products, true);
+    admBadge("reports", s.open_reports, true);
+    admBadge("branches", s.pending_branches, true);
+    admBadge("users", s.users, false);
+    admBadge("prices", s.published_prices, false);
+    admBadge("offers", s.active_offers, false);
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+function refreshAdminBadges(){ loadAdminStats(); }
+
+/* --- قيد المراجعة --- */
+function loadAdminReview(){
+  var el=$("#adm-review"); if(!el) return;
+  rpc("admin_review_queue",{}).then(function(rows){
+    if(!rows.length){ el.innerHTML=emptyHTML("مفيش أسعار قيد المراجعة","الأسعار المنحرفة أو المرتبطة بمنتج مقترح هتظهر هنا."); return; }
+    el.innerHTML=rows.map(function(r){
+      var dev="";
+      if(r.reference_median!=null && Number(r.reference_count)>0){
+        var pct=Math.round((Number(r.price)-Number(r.reference_median))/Number(r.reference_median)*100);
+        dev='<div class="meta">وسيط المنشور الطازج: <span class="num">'+fmt(r.reference_median)+
+          '</span> ج ('+r.reference_count+' سعر) · الفرق: <span class="num">'+(pct>0?"+":"")+pct+'%</span></div>';
+      } else {
+        dev='<div class="meta">مفيش سعر منشور طازج للمقارنة.</div>';
+      }
+      var reason=r.review_reason==="deviation"?"انحراف كبير عن الأسعار المنشورة":
+                 r.review_reason==="pending_product"?"منتج لسه مقترح":"قيد المراجعة";
+      var pendProd=r.product_status!=="approved";
+      return '<div class="adm-item"><div class="row"><div class="grow b14">'+esc(r.product_name)+
+        '</div><div class="pricebox"><div class="big24 num">'+fmt(r.price)+'</div>'+
+        '<div class="small mut">جنيه</div></div></div>'+
+        '<div class="chipsrow"><span class="chip st-review">'+reason+'</span>'+
+        (r.photo_path?'<span class="chip neutral">بصورة رف</span>':"")+'</div>'+
+        admPriceMeta(r)+dev+
+        '<div class="meta">باركود: <span class="num">'+esc(r.barcode)+'</span>'+
+        (r.contributor_name?" · المساهم: "+esc(r.contributor_name):"")+'</div>'+
+        (pendProd?'<div class="note-card" style="margin-top:8px;">المنتج نفسه لسه مقترح — اعتمده من «منتجات مقترحة» الأول، وبعدها السعر هيستنى تأكيدين.</div>':"")+
+        '<div class="adm-actions">'+photoBtnHTML(r.photo_path)+
+        '<button class="btn sm primary" data-rev-ok="'+r.price_id+'"'+(pendProd?" disabled":"")+'>اعتماد ونشر</button>'+
+        '<button class="btn sm danger" data-rev-no="'+r.price_id+'">رفض</button></div></div>';
+    }).join("");
+    bindPhotoBtns(el);
+    el.querySelectorAll("[data-rev-ok]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        admBusy(btn, function(){
+          return rpc("admin_review_price",{p_price_id:btn.dataset.revOk,p_approve:true})
+          .then(function(){ toast("السعر اتنشر"); loadAdminReview(); refreshAdminBadges(); });
+        });
+      });
+    });
+    el.querySelectorAll("[data-rev-no]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if(!confirm("ترفض السعر ده نهائياً؟")) return;
+        admBusy(btn, function(){
+          return rpc("admin_review_price",{p_price_id:btn.dataset.revNo,p_approve:false})
+          .then(function(){ toast("السعر اترفض"); loadAdminReview(); refreshAdminBadges(); });
+        });
+      });
+    });
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+
+/* --- منتجات مقترحة --- */
+function loadAdminProducts(){
+  var el=$("#adm-products"); if(!el) return;
+  rest("products?status=eq.pending&select=id,barcode,name,brand,size_value,size_unit,category,created_at,profiles:created_by(display_name)&order=created_at.desc&limit=100")
+  .then(function(rows){
+    if(!rows.length){ el.innerHTML=emptyHTML("مفيش منتجات مقترحة","الباركودات الجديدة اللي المستخدمين يقترحوها هتظهر هنا."); return; }
+    el.innerHTML=rows.map(function(p){
+      var units=[["g","جرام"],["kg","كجم"],["ml","مللي"],["l","لتر"],["piece","قطعة"]];
+      return '<div class="adm-item" data-prod="'+p.id+'">'+
+        '<div class="meta">باركود: <span class="num">'+esc(p.barcode)+'</span> · '+dateAr(p.created_at)+
+        (p.profiles&&p.profiles.display_name?" · اقترحه: "+esc(p.profiles.display_name):"")+'</div>'+
+        '<div class="fld"><label>اسم المنتج</label><input data-f="name" value="'+esc(p.name)+'"></div>'+
+        '<div class="fld"><label>العلامة</label><input data-f="brand" value="'+esc(p.brand||"")+'"></div>'+
+        '<div class="fld"><div class="row2"><div><label>الحجم</label>'+
+        '<input data-f="size_value" inputmode="decimal" value="'+(p.size_value!=null?p.size_value:"")+'"></div>'+
+        '<div><label>الوحدة</label><select data-f="size_unit"><option value="">—</option>'+
+        units.map(function(u){return '<option value="'+u[0]+'"'+(p.size_unit===u[0]?" selected":"")+">"+u[1]+"</option>";}).join("")+
+        '</select></div></div></div>'+
+        '<div class="fld"><label>الفئة</label><input data-f="category" value="'+esc(p.category||"")+'"></div>'+
+        '<div class="adm-actions">'+
+        '<button class="btn sm primary" data-prod-ok="'+p.id+'">حفظ واعتماد</button>'+
+        '<button class="btn sm danger" data-prod-no="'+p.id+'">رفض</button></div></div>';
+    }).join("");
+    el.querySelectorAll("[data-prod-ok]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var box=btn.closest("[data-prod]");
+        function val(f){ var i=box.querySelector('[data-f="'+f+'"]'); return i?i.value.trim():""; }
+        var body={name:val("name"),brand:val("brand")||null,category:val("category")||null,
+          size_value:val("size_value")?Number(val("size_value")):null,
+          size_unit:val("size_unit")||null};
+        if(!body.name){ toast("اكتب اسم المنتج"); return; }
+        if((body.size_value==null)!==(body.size_unit==null)){ toast("الحجم والوحدة لازم يكونوا مع بعض أو فاضيين مع بعض"); return; }
+        admBusy(btn, function(){
+          return api("/rest/v1/products?id=eq."+btn.dataset.prodOk,
+            {method:"PATCH",headers:{"Prefer":"return=representation"},body:body})
+          .then(function(){ return rpc("admin_approve_product",{p_product_id:btn.dataset.prodOk}); })
+          .then(function(){ toast("المنتج اتعتمد"); loadAdminProducts(); loadAdminReview(); refreshAdminBadges(); });
+        });
+      });
+    });
+    el.querySelectorAll("[data-prod-no]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if(!confirm("ترفض المنتج المقترح ده؟ أسعاره المحتجزة هتترفض معاه.")) return;
+        admBusy(btn, function(){
+          return rpc("admin_reject_product",{p_product_id:btn.dataset.prodNo})
+          .then(function(){ toast("المنتج اترفض"); loadAdminProducts(); loadAdminReview(); refreshAdminBadges(); });
+        });
+      });
+    });
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+
+/* --- بلاغات --- */
+function loadAdminReports(){
+  var el=$("#adm-reports"); if(!el) return;
+  rest("price_reports?status=eq.open&select=id,reason,created_at,profiles:reporter_id(display_name),prices(id,price,unit_price,unit_basis,source_type,observed_at,status,photo_path,products(name,barcode),branches(name,chains(name)))&order=created_at.desc&limit=100")
+  .then(function(rows){
+    if(!rows.length){ el.innerHTML=emptyHTML("مفيش بلاغات مفتوحة","بلاغات «السعر غلط» هتظهر هنا لحسمها."); return; }
+    el.innerHTML=rows.map(function(r){
+      var p=r.prices||{};
+      var meta={source_type:p.source_type,observed_at:p.observed_at,
+        unit_price:p.unit_price,unit_basis:p.unit_basis,
+        branch_name:p.branches?p.branches.name:null,
+        chain_name:p.branches&&p.branches.chains?p.branches.chains.name:null};
+      return '<div class="adm-item"><div class="row"><div class="grow b14">'+
+        esc(p.products?p.products.name:"منتج")+'</div>'+
+        '<div class="pricebox"><div class="big24 num">'+fmt(p.price||0)+'</div>'+
+        '<div class="small mut">جنيه</div></div></div>'+
+        admPriceMeta(meta)+
+        '<div class="meta">حالة السعر: '+statusLabel(p.status||"")+
+        ' · البلاغ: '+dateAr(r.created_at)+
+        (r.profiles&&r.profiles.display_name?" · المُبلِّغ: "+esc(r.profiles.display_name):"")+
+        (r.reason?"<br>السبب: "+esc(r.reason):"")+'</div>'+
+        '<div class="adm-actions">'+photoBtnHTML(p.photo_path)+
+        '<button class="btn sm primary" data-rep-ok="'+r.id+'">قبول البلاغ ورفض السعر</button>'+
+        '<button class="btn sm" data-rep-no="'+r.id+'">رفض البلاغ</button></div></div>';
+    }).join("");
+    bindPhotoBtns(el);
+    function resolve(btn, accept){
+      admBusy(btn, function(){
+        return rpc("resolve_price_report",{p_report_id:btn.dataset.repOk||btn.dataset.repNo,p_accept:accept})
+        .then(function(){ toast(accept?"البلاغ اتقبل والسعر اترفض":"البلاغ اترفض");
+          loadAdminReports(); refreshAdminBadges(); });
+      });
+    }
+    el.querySelectorAll("[data-rep-ok]").forEach(function(b){ b.addEventListener("click",function(){resolve(b,true);}); });
+    el.querySelectorAll("[data-rep-no]").forEach(function(b){ b.addEventListener("click",function(){resolve(b,false);}); });
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+
+/* --- فروع وسلاسل --- */
+function loadAdminBranches(){
+  var el=$("#adm-branches"); if(!el) return;
+  Promise.all([
+    rest("branches?select=id,name,city,address,lat,lng,status,chain_id,chains(name),profiles:proposed_by(display_name)&order=name&limit=200"),
+    rest("chains?select=id,name&order=name")
+  ]).then(function(r){
+    var branches=r[0], chains=r[1];
+    state.chains=chains;
+    var stAr={approved:"معتمد",pending:"مقترح",inactive:"موقوف"};
+    el.innerHTML=
+      '<h3 class="sec" style="margin-top:0;">إضافة فرع</h3>'+
+      '<div class="card stack" id="adminBranch" style="margin-bottom:14px;"></div>'+
+      '<h3 class="sec">الفروع ('+branches.length+')</h3>'+
+      (branches.length? branches.map(function(b){
+        return '<div class="adm-item" data-branch="'+b.id+'">'+
+          '<div class="row"><div class="grow b14">'+esc(b.chains?b.chains.name:"")+" — "+esc(b.name)+'</div>'+
+          '<span class="chip '+(b.status==="approved"?"st-ok":b.status==="pending"?"st-pend":"st-last")+'">'+stAr[b.status]+'</span></div>'+
+          '<div class="meta">'+esc(b.city||"")+(b.address?" · "+esc(b.address):"")+
+          '<br>إحداثيات: <span class="num">'+b.lat+", "+b.lng+"</span>"+
+          (b.profiles&&b.profiles.display_name?" · اقترحه: "+esc(b.profiles.display_name):"")+'</div>'+
+          '<div class="fld"><label>اسم الفرع</label><input data-f="name" value="'+esc(b.name)+'"></div>'+
+          '<div class="fld"><div class="row2"><div><label>المدينة</label><input data-f="city" value="'+esc(b.city||"")+'"></div>'+
+          '<div><label>السلسلة</label><select data-f="chain_id">'+
+          chains.map(function(c){return '<option value="'+c.id+'"'+(c.id===b.chain_id?" selected":"")+">"+esc(c.name)+"</option>";}).join("")+
+          '</select></div></div></div>'+
+          '<div class="fld"><label>العنوان</label><input data-f="address" value="'+esc(b.address||"")+'"></div>'+
+          '<div class="fld"><div class="row2"><div><label>خط العرض</label><input data-f="lat" inputmode="decimal" value="'+b.lat+'"></div>'+
+          '<div><label>خط الطول</label><input data-f="lng" inputmode="decimal" value="'+b.lng+'"></div></div></div>'+
+          '<div class="adm-actions">'+
+          '<button class="btn sm primary" data-br-save="'+b.id+'">حفظ</button>'+
+          (b.status!=="approved"?'<button class="btn sm" data-br-status="'+b.id+'" data-st="approved">اعتماد</button>':"")+
+          (b.status!=="inactive"?'<button class="btn sm danger" data-br-status="'+b.id+'" data-st="inactive">إيقاف</button>':"")+
+          '</div></div>';
+      }).join("") : emptyHTML("لسه مفيش فروع","ضيف أول فرع بإحداثيات موثقة من النموذج اللي فوق."))+
+      '<h3 class="sec">السلاسل ('+chains.length+')</h3>'+
+      chains.map(function(c){
+        return '<div class="adm-item"><div class="fld" style="margin:0;"><label>اسم السلسلة</label>'+
+          '<div class="row2"><input data-chain-name="'+c.id+'" value="'+esc(c.name)+'">'+
+          '<button class="btn sm" data-chain-save="'+c.id+'" style="flex:none;">حفظ</button></div></div></div>';
+      }).join("")+
+      '<div class="fld"><label>سلسلة جديدة</label><div class="row2">'+
+      '<input id="newChainName" placeholder="اسم السلسلة">'+
+      '<button class="btn sm primary" id="newChainSave" style="flex:none;">ضيف</button></div></div>';
+    renderAdminBranch();
+    function patchBranch(btn, body, msg){
+      admBusy(btn, function(){
+        return api("/rest/v1/branches?id=eq."+(btn.dataset.brSave||btn.dataset.brStatus),
+          {method:"PATCH",headers:{"Prefer":"return=representation"},body:body})
+        .then(function(){ toast(msg); return loadBranches(); })
+        .then(function(){ loadAdminBranches(); refreshAdminBadges(); });
+      });
+    }
+    el.querySelectorAll("[data-br-save]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var box=btn.closest("[data-branch]");
+        function val(f){ var i=box.querySelector('[data-f="'+f+'"]'); return i?i.value.trim():""; }
+        var body={name:val("name"),city:val("city")||null,address:val("address")||null,
+          chain_id:val("chain_id"),lat:Number(val("lat")),lng:Number(val("lng"))};
+        if(!body.name||!body.lat||!body.lng){ toast("اكتب اسم الفرع وإحداثياته"); return; }
+        patchBranch(btn, body, "الفرع اتحفظ");
+      });
+    });
+    el.querySelectorAll("[data-br-status]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var st=btn.dataset.st;
+        if(st==="inactive" && !confirm("توقف الفرع ده؟ هيختفي من المستخدمين ومش هيتقبل عليه مساهمات.")) return;
+        patchBranch(btn, {status:st}, st==="approved"?"الفرع اتعتمد":"الفرع اتوقف");
+      });
+    });
+    el.querySelectorAll("[data-chain-save]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var name=el.querySelector('[data-chain-name="'+btn.dataset.chainSave+'"]').value.trim();
+        if(!name){ toast("اكتب اسم السلسلة"); return; }
+        admBusy(btn, function(){
+          return api("/rest/v1/chains?id=eq."+btn.dataset.chainSave,
+            {method:"PATCH",headers:{"Prefer":"return=representation"},body:{name:name}})
+          .then(function(){ toast("السلسلة اتحفظت"); return loadBranches(); })
+          .then(function(){ loadAdminBranches(); });
+        });
+      });
+    });
+    $("#newChainSave").addEventListener("click", function(){
+      var name=$("#newChainName").value.trim();
+      if(!name){ toast("اكتب اسم السلسلة"); return; }
+      admBusy(this, function(){
+        return api("/rest/v1/chains",{method:"POST",headers:{"Prefer":"return=representation"},body:{name:name}})
+        .then(function(){ toast("السلسلة اتضافت"); return loadBranches(); })
+        .then(function(){ loadAdminBranches(); refreshAdminBadges(); });
+      });
+    });
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+
+/* --- عروض --- */
+var admOfferProduct=null;
+function loadAdminOffers(){
+  var el=$("#adm-offers"); if(!el) return;
+  Promise.all([
+    rest("offers?select=id,offer_price,starts_at,ends_at,source_note,is_active,chain_id,product_id,products(name,barcode),chains(name)&order=starts_at.desc&limit=100"),
+    rest("chains?select=id,name&order=name")
+  ]).then(function(r){
+    var offers=r[0], chains=r[1];
+    function dtLocal(iso){ if(!iso) return ""; var d=new Date(iso);
+      function p(n){return (n<10?"0":"")+n;}
+      return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes()); }
+    el.innerHTML=
+      '<h3 class="sec" style="margin-top:0;">عرض جديد</h3><div class="adm-item">'+
+      '<div class="fld"><label>المنتج (دور بالاسم أو الباركود)</label>'+
+      '<div class="row2"><input id="ofSearch" placeholder="اسم أو باركود">'+
+      '<button class="btn sm" id="ofSearchBtn" style="flex:none;">دور</button></div>'+
+      '<div class="pick-res" id="ofPick"></div>'+
+      '<div class="meta" id="ofPicked">لسه مخترتش منتج</div></div>'+
+      '<div class="fld"><label>السلسلة</label><select id="ofChain">'+
+      chains.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+"</option>";}).join("")+'</select></div>'+
+      '<div class="fld"><label>سعر العرض (جنيه)</label><input id="ofPrice" inputmode="decimal"></div>'+
+      '<div class="fld"><div class="row2"><div><label>يبدأ</label><input id="ofStart" type="datetime-local"></div>'+
+      '<div><label>ينتهي</label><input id="ofEnd" type="datetime-local"></div></div></div>'+
+      '<div class="fld"><label>مصدر العرض (نشرة/إعلان)</label><input id="ofNote"></div>'+
+      '<button class="btn primary" id="ofSave">ضيف العرض</button></div>'+
+      '<h3 class="sec">العروض ('+offers.length+')</h3>'+
+      (offers.length? offers.map(function(o){
+        var live=o.is_active && new Date(o.starts_at)<=new Date() && new Date(o.ends_at)>=new Date();
+        return '<div class="adm-item" data-offer="'+o.id+'">'+
+          '<div class="row"><div class="grow b14">'+esc(o.products?o.products.name:"منتج")+'</div>'+
+          '<span class="chip '+(live?"st-ok":o.is_active?"st-pend":"st-last")+'">'+
+          (live?"ساري":o.is_active?"مش ساري دلوقتي":"موقوف")+'</span></div>'+
+          '<div class="meta">'+esc(o.chains?o.chains.name:"")+
+          ' · <span class="num">'+fmt(o.offer_price)+'</span> ج<br>'+
+          dateAr(o.starts_at)+" ← "+dateAr(o.ends_at)+
+          (o.source_note?"<br>المصدر: "+esc(o.source_note):"")+'</div>'+
+          '<div class="fld"><div class="row2"><div><label>سعر العرض</label>'+
+          '<input data-f="offer_price" inputmode="decimal" value="'+o.offer_price+'"></div>'+
+          '<div><label>المصدر</label><input data-f="source_note" value="'+esc(o.source_note||"")+'"></div></div></div>'+
+          '<div class="fld"><div class="row2"><div><label>يبدأ</label>'+
+          '<input data-f="starts_at" type="datetime-local" value="'+dtLocal(o.starts_at)+'"></div>'+
+          '<div><label>ينتهي</label><input data-f="ends_at" type="datetime-local" value="'+dtLocal(o.ends_at)+'"></div></div></div>'+
+          '<div class="adm-actions">'+
+          '<button class="btn sm primary" data-of-save="'+o.id+'">حفظ</button>'+
+          '<button class="btn sm" data-of-toggle="'+o.id+'" data-on="'+(o.is_active?"0":"1")+'">'+
+          (o.is_active?"إيقاف":"تفعيل")+'</button>'+
+          '<button class="btn sm danger" data-of-del="'+o.id+'">حذف</button></div></div>';
+      }).join("") : emptyHTML("مفيش عروض","ضيف أول عرض من النموذج اللي فوق."));
+    $("#ofSearchBtn").addEventListener("click", function(){
+      var q=$("#ofSearch").value.trim(); if(!q){ toast("اكتب اسم أو باركود"); return; }
+      var path=/^\d{6,}$/.test(q)
+        ? "products?status=eq.approved&barcode=eq."+encodeURIComponent(q)+"&select=id,name,barcode&limit=10"
+        : "products?status=eq.approved&name=ilike.*"+encodeURIComponent(q)+"*&select=id,name,barcode&limit=10";
+      rest(path).then(function(rows){
+        $("#ofPick").innerHTML=rows.length? rows.map(function(p){
+          return '<button class="mini-row" data-pick="'+p.id+'" data-nm="'+esc(p.name)+'">'+
+            '<span class="grow"><span class="nm">'+esc(p.name)+'</span>'+
+            '<span class="small mut num">'+esc(p.barcode)+'</span></span></button>';
+        }).join("") : '<div class="small mut">مفيش منتج معتمد مطابق — المنتج لازم يتعتمد الأول.</div>';
+        $("#ofPick").querySelectorAll("[data-pick]").forEach(function(b){
+          b.addEventListener("click", function(){
+            admOfferProduct={id:b.dataset.pick,name:b.dataset.nm};
+            $("#ofPicked").textContent="المنتج: "+b.dataset.nm;
+            $("#ofPick").innerHTML="";
+          });
+        });
+      }).catch(admErr);
+    });
+    $("#ofSave").addEventListener("click", function(){
+      var body={product_id:admOfferProduct?admOfferProduct.id:null,
+        chain_id:$("#ofChain").value,offer_price:Number($("#ofPrice").value),
+        starts_at:$("#ofStart").value?new Date($("#ofStart").value).toISOString():null,
+        ends_at:$("#ofEnd").value?new Date($("#ofEnd").value).toISOString():null,
+        source_note:$("#ofNote").value.trim()||null,is_active:true};
+      if(!body.product_id){ toast("اختار منتج الأول"); return; }
+      if(!body.offer_price||body.offer_price<=0){ toast("اكتب سعر عرض صحيح"); return; }
+      if(!body.starts_at||!body.ends_at||body.ends_at<=body.starts_at){ toast("راجع تاريخ بداية ونهاية العرض"); return; }
+      admBusy(this, function(){
+        return api("/rest/v1/offers",{method:"POST",headers:{"Prefer":"return=representation"},body:body})
+        .then(function(){ toast("العرض اتضاف"); admOfferProduct=null; loadAdminOffers(); refreshAdminBadges(); });
+      });
+    });
+    el.querySelectorAll("[data-of-save]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var box=btn.closest("[data-offer]");
+        function val(f){ var i=box.querySelector('[data-f="'+f+'"]'); return i?i.value.trim():""; }
+        var body={offer_price:Number(val("offer_price")),
+          source_note:val("source_note")||null,
+          starts_at:val("starts_at")?new Date(val("starts_at")).toISOString():null,
+          ends_at:val("ends_at")?new Date(val("ends_at")).toISOString():null};
+        if(!body.offer_price||body.offer_price<=0||!body.starts_at||!body.ends_at||body.ends_at<=body.starts_at){
+          toast("راجع سعر وتواريخ العرض"); return; }
+        admBusy(btn, function(){
+          return api("/rest/v1/offers?id=eq."+btn.dataset.ofSave,
+            {method:"PATCH",headers:{"Prefer":"return=representation"},body:body})
+          .then(function(){ toast("العرض اتحفظ"); loadAdminOffers(); refreshAdminBadges(); });
+        });
+      });
+    });
+    el.querySelectorAll("[data-of-toggle]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        admBusy(btn, function(){
+          return api("/rest/v1/offers?id=eq."+btn.dataset.ofToggle,
+            {method:"PATCH",headers:{"Prefer":"return=representation"},
+             body:{is_active:btn.dataset.on==="1"}})
+          .then(function(){ toast(btn.dataset.on==="1"?"العرض اتفعّل":"العرض اتوقف");
+            loadAdminOffers(); refreshAdminBadges(); });
+        });
+      });
+    });
+    el.querySelectorAll("[data-of-del]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if(!confirm("تحذف العرض ده نهائياً؟")) return;
+        admBusy(btn, function(){
+          return api("/rest/v1/offers?id=eq."+btn.dataset.ofDel,{method:"DELETE"})
+          .then(function(){ toast("العرض اتحذف"); loadAdminOffers(); refreshAdminBadges(); });
+        });
+      });
+    });
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+
+/* --- أسعار مرجعية رسمية --- */
+function loadAdminRefPrices(){
+  var el=$("#adm-refprices"); if(!el) return;
+  rest("official_reference_prices?select=*&order=price_date.desc,commodity&limit=100")
+  .then(function(rows){
+    el.innerHTML=
+      '<div class="small mut" style="margin-bottom:10px;">مرجع سلامة يومي للسلع الأساسية (بوابة وزارة الزراعة) — إدخال يدوي بس، مش سعر شراء.</div>'+
+      '<div class="adm-item">'+
+      '<div class="fld"><div class="row2"><div><label>السلعة</label><input id="rpCommodity" placeholder="مثال: أرز معبأ"></div>'+
+      '<div><label>الوحدة</label><input id="rpUnit" placeholder="كجم"></div></div></div>'+
+      '<div class="fld"><div class="row2"><div><label>متوسط</label><input id="rpAvg" inputmode="decimal"></div>'+
+      '<div><label>أدنى</label><input id="rpMin" inputmode="decimal"></div>'+
+      '<div><label>أقصى</label><input id="rpMax" inputmode="decimal"></div></div></div>'+
+      '<div class="fld"><div class="row2"><div><label>التاريخ</label><input id="rpDate" type="date"></div>'+
+      '<div><label>المصدر</label><input id="rpSource" value="بوابة أسعار وزارة الزراعة"></div></div></div>'+
+      '<button class="btn primary" id="rpSave">ضيف السعر المرجعي</button></div>'+
+      (rows.length? rows.map(function(r){
+        return '<div class="adm-item"><div class="row"><div class="grow b14">'+esc(r.commodity)+
+          ' <span class="small mut">/ '+esc(r.unit)+'</span></div>'+
+          '<div class="pricebox"><div class="big24 num">'+(r.avg_price!=null?fmt(r.avg_price):"—")+'</div>'+
+          '<div class="small mut">متوسط جنيه</div></div></div>'+
+          '<div class="meta">'+dateAr(r.price_date)+
+          (r.min_price!=null&&r.max_price!=null?' · النطاق: <span class="num">'+fmt(r.min_price)+" – "+fmt(r.max_price)+"</span>":"")+
+          '<br>'+esc(r.source_name)+'</div>'+
+          '<div class="adm-actions"><button class="btn sm danger" data-rp-del="'+r.id+'">حذف</button></div></div>';
+      }).join("") : emptyHTML("مفيش أسعار مرجعية","ضيف أول سعر مرجعي من النموذج اللي فوق."));
+    $("#rpSave").addEventListener("click", function(){
+      function num(id){ var v=$(id).value.trim(); return v?Number(v):null; }
+      var body={commodity:$("#rpCommodity").value.trim(),unit:$("#rpUnit").value.trim(),
+        avg_price:num("#rpAvg"),min_price:num("#rpMin"),max_price:num("#rpMax"),
+        price_date:$("#rpDate").value,source_name:$("#rpSource").value.trim()||"بوابة أسعار وزارة الزراعة"};
+      if(!body.commodity||!body.unit||!body.price_date){ toast("اكتب السلعة والوحدة والتاريخ"); return; }
+      admBusy(this, function(){
+        return api("/rest/v1/official_reference_prices",
+          {method:"POST",headers:{"Prefer":"return=representation"},body:body})
+        .then(function(){ toast("السعر المرجعي اتضاف"); loadAdminRefPrices(); });
+      });
+    });
+    el.querySelectorAll("[data-rp-del]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if(!confirm("تحذف السعر المرجعي ده؟")) return;
+        admBusy(btn, function(){
+          return api("/rest/v1/official_reference_prices?id=eq."+btn.dataset.rpDel,{method:"DELETE"})
+          .then(function(){ toast("اتحذف"); loadAdminRefPrices(); });
+        });
+      });
+    });
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+
+/* --- مستخدمين --- */
+function loadAdminUsers(){
+  var el=$("#adm-users"); if(!el) return;
+  rpc("admin_users",{}).then(function(rows){
+    el.innerHTML=rows.map(function(u){
+      var self=state.user&&u.id===state.user.id;
+      return '<div class="adm-item"><div class="row"><div class="grow b14">'+
+        esc(u.display_name||u.email)+(self?' <span class="chip neutral">انت</span>':"")+'</div>'+
+        '<span class="chip '+(u.role==="admin"?"st-ok":"neutral")+'">'+
+        (u.role==="admin"?"مشرف":"مستخدم")+'</span>'+
+        (u.is_suspended?' <span class="chip st-last">موقوف</span>':"")+'</div>'+
+        '<div class="meta"><span dir="ltr">'+esc(u.email)+'</span><br>'+
+        'نقاط: <span class="num">'+u.points+'</span> · ثقة: '+trustLabel(u.trust_level)+
+        ' · مساهمات منشورة: <span class="num">'+u.contributions_count+'</span>'+
+        ' · أسعار سجلها: <span class="num">'+u.prices_submitted+'</span>'+
+        ' · تأكيدات: <span class="num">'+u.confirmed_count+'</span><br>'+
+        'انضم: '+dateAr(u.joined_at)+'</div>'+
+        (self?'<div class="meta">حسابك — ما تقدرش تنزّل دورك أو توقف نفسك.</div>':
+        '<div class="adm-actions">'+
+        '<button class="btn sm" data-u-role="'+u.id+'" data-role="'+(u.role==="admin"?"user":"admin")+'">'+
+        (u.role==="admin"?"تنزيل لمستخدم":"ترقية لمشرف")+'</button>'+
+        '<button class="btn sm '+(u.is_suspended?"":"danger")+'" data-u-susp="'+u.id+'" data-on="'+(u.is_suspended?"0":"1")+'">'+
+        (u.is_suspended?"تفعيل الحساب":"إيقاف الحساب")+'</button></div>')+
+        '</div>';
+    }).join("");
+    el.querySelectorAll("[data-u-role]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var toAdmin=btn.dataset.role==="admin";
+        if(!confirm(toAdmin?"ترقّي المستخدم ده لمشرف بصلاحيات كاملة؟":"تنزّل المشرف ده لمستخدم عادي؟")) return;
+        admBusy(btn, function(){
+          return rpc("admin_set_role",{p_user:btn.dataset.uRole,p_role:btn.dataset.role})
+          .then(function(){ toast(toAdmin?"بقى مشرف":"بقى مستخدم عادي"); loadAdminUsers(); });
+        });
+      });
+    });
+    el.querySelectorAll("[data-u-susp]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var susp=btn.dataset.on==="1";
+        if(susp && !confirm("توقف الحساب ده؟ مش هيقدر يساهم ولا يأكد ولا يبلّغ.")) return;
+        admBusy(btn, function(){
+          return rpc("admin_set_suspended",{p_user:btn.dataset.uSusp,p_suspended:susp})
+          .then(function(){ toast(susp?"الحساب اتوقف":"الحساب اتفعّل");
+            loadAdminUsers(); refreshAdminBadges(); });
+        });
+      });
+    });
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+
+/* --- كل الأسعار --- */
+function loadAdminPrices(){
+  var el=$("#adm-prices"); if(!el) return;
+  el.innerHTML=
+    '<div class="fld"><div class="row2">'+
+    '<input id="apSearch" placeholder="دور باسم المنتج أو الباركود">'+
+    '<select id="apStatus" style="flex:none;width:150px;">'+
+    '<option value="">كل الحالات</option>'+
+    '<option value="published">منشور</option>'+
+    '<option value="awaiting_confirmation">مستني تأكيدين</option>'+
+    '<option value="under_review">قيد المراجعة</option>'+
+    '<option value="rejected">مرفوض</option></select></div></div>'+
+    '<button class="btn primary" id="apGo" style="margin-bottom:12px;">دور</button>'+
+    '<div id="apResults">'+loadingHTML()+'</div>';
+  function run(){
+    var q=$("#apSearch").value.trim(), st=$("#apStatus").value;
+    var path="prices?select=id,price,unit_price,unit_basis,source_type,observed_at,status,confirmations_count,photo_path,products!inner(name,barcode),branches(name,chains(name)),profiles:contributor_id(display_name)&order=observed_at.desc&limit=50";
+    if(st) path+="&status=eq."+st;
+    if(q) path+=/^\d{6,}$/.test(q)
+      ? "&products.barcode=eq."+encodeURIComponent(q)
+      : "&products.name=ilike.*"+encodeURIComponent(q)+"*";
+    var res=$("#apResults"); res.innerHTML=loadingHTML();
+    rest(path).then(function(rows){
+      if(!rows.length){ res.innerHTML=emptyHTML("مفيش أسعار مطابقة","جرّب اسم تاني أو غيّر الحالة."); return; }
+      res.innerHTML=rows.map(function(r){
+        var meta={source_type:r.source_type,observed_at:r.observed_at,
+          unit_price:r.unit_price,unit_basis:r.unit_basis,
+          branch_name:r.branches?r.branches.name:null,
+          chain_name:r.branches&&r.branches.chains?r.branches.chains.name:null};
+        return '<div class="adm-item"><div class="row"><div class="grow b14">'+
+          esc(r.products?r.products.name:"منتج")+'</div>'+
+          '<div class="pricebox"><div class="big24 num">'+fmt(r.price)+'</div>'+
+          '<div class="small mut">جنيه</div></div></div>'+
+          '<div class="chipsrow"><span class="chip neutral">'+statusLabel(r.status)+'</span></div>'+
+          admPriceMeta(meta)+
+          '<div class="meta">باركود: <span class="num">'+esc(r.products?r.products.barcode:"")+'</span>'+
+          ' · تأكيدات: '+r.confirmations_count+
+          (r.profiles&&r.profiles.display_name?" · المساهم: "+esc(r.profiles.display_name):"")+'</div>'+
+          '<div class="adm-actions">'+photoBtnHTML(r.photo_path)+
+          (r.status!=="rejected"?'<button class="btn sm" data-ap-hide="'+r.id+'">إخفاء (رفض)</button>':"")+
+          '<button class="btn sm danger" data-ap-del="'+r.id+'">حذف نهائي</button></div></div>';
+      }).join("");
+      bindPhotoBtns(res);
+      res.querySelectorAll("[data-ap-hide]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if(!confirm("تخفي السعر ده (يترفض ويختفي من المقارنة)؟")) return;
+          admBusy(btn, function(){
+            return api("/rest/v1/prices?id=eq."+btn.dataset.apHide,
+              {method:"PATCH",headers:{"Prefer":"return=representation"},body:{status:"rejected"}})
+            .then(function(){ toast("السعر اتخفى"); run(); refreshAdminBadges(); });
+          });
+        });
+      });
+      res.querySelectorAll("[data-ap-del]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if(!confirm("تحذف السعر ده نهائياً من قاعدة البيانات؟")) return;
+          admBusy(btn, function(){
+            return api("/rest/v1/prices?id=eq."+btn.dataset.apDel,{method:"DELETE"})
+            .then(function(){ toast("السعر اتحذف"); run(); refreshAdminBadges(); });
+          });
+        });
+      });
+    }).catch(function(e){ res.innerHTML=errHTML(e); });
+  }
+  $("#apGo").addEventListener("click", run);
+  run();
 }
 
 /* ===== بداية ===== */
