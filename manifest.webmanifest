@@ -1,0 +1,16 @@
+{
+  "name": "بكام — أسعار محلاتك، بمصدرها وتاريخها",
+  "short_name": "بكام",
+  "description": "قارن أسعار الرف في محلات مصر، كل سعر بمصدره وفرعه وتاريخه وسعر وحدته.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#0B6B57",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
