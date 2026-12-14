@@ -212,6 +212,17 @@ nav.bottom button.sel{color:var(--green);}
 .store-hero-num{font-size:24px; font-weight:900;}
 .store-row{min-height:64px; align-items:center;}
 .searchbox input[type=email],.searchbox input[type=password]{direction:ltr;text-align:left;}
+.radius-row{display:flex;gap:8px;margin-bottom:12px;}
+.radius-row button{flex:1;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;}
+.radius-row button.sel{border-color:var(--green);background:var(--chip);color:var(--green);}
+.nearby-map{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--chip);margin-bottom:12px;}
+.nearby-map svg{display:block;width:100%;height:320px;}
+.nearby-map .map-attr{position:absolute;inset-inline-end:6px;bottom:6px;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:11px;}
+.nearby-map .map-zoom{position:absolute;inset-inline-start:8px;top:8px;display:flex;flex-direction:column;gap:6px;}
+.nearby-map .map-zoom button{width:44px;height:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:800;}
+.store-row{width:100%;text-align:right;}
+.store-row.sel{border:2px solid var(--green);background:var(--chip);}
+.pin-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;border-radius:50%;background:var(--fill);color:#fff;font-weight:800;font-size:13px;}
 .modetabs{display:flex;gap:8px;margin-bottom:12px;}
 .modetabs button{flex:1;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;}
 .modetabs button.sel{border-color:var(--green);background:var(--chip);color:var(--green);}
@@ -292,6 +303,7 @@ details.acc .acc-body{padding:0 12px 14px;}
   <div class="stack" style="margin-bottom:12px;">
     <button class="btn" id="homeManual">اكتب الباركود أو دور بالاسم</button>
     <button class="btn" id="homeShelf">سجّل سعر من الرف</button>
+    <button class="btn" id="homeNearby">🛒 سوبر ماركت قريبة منك على الخريطة</button>
   </div>
   <h3 class="sec">آخر مسحاتك</h3>
   <div class="stack" id="recentScans"></div>
@@ -400,6 +412,8 @@ details.acc .acc-body{padding:0 12px 14px;}
   <div class="stack" id="branchList"></div>
 </section>
 
+<section class="screen" id="scr-nearby"><div id="nearbyBody"></div></section>
+
 <section class="screen" id="scr-store"><div id="storeBody"></div></section>
 
 <section class="screen" id="scr-offers">
@@ -452,7 +466,7 @@ details.acc .acc-body{padding:0 12px 14px;}
     <p>«بكام» تطبيق لمقارنة أسعار الرف في محلات مصر. التصفح والبحث والمقارنة متاحين من غير حساب.</p>
     <ul>
       <li><b>بيانات الحساب:</b> لو عملت حساب بنحفظ بريدك الإلكتروني واسمك الظاهر عشان تسجيل الدخول والنقاط ومساهماتك.</li>
-      <li><b>الموقع (GPS):</b> بنطلبه لحظة مساهمتك بسعر من الرف عشان نتأكد إنك جوه 100 متر من الفرع، أو لما تدوس «فعّل موقعك» في شاشة منتج عشان نوريك أقرب فرع بسعر حالي. مش بنتتبع موقعك في الخلفية ولا بنستخدمه للإعلانات.</li>
+      <li><b>الموقع (GPS):</b> بنطلبه لحظة مساهمتك بسعر من الرف عشان نتأكد إنك جوه 100 متر من الفرع، أو لما تدوس «فعّل موقعك» في شاشة منتج عشان نوريك أقرب فرع بسعر حالي، أو في شاشة «سوبر ماركت قريبة» عشان نجيب المحلات اللي حواليك من خريطة OpenStreetMap (بنبعت إحداثياتك لخدمة الخريطة وقت الطلب بس عشان ترجع المحلات القريبة). مش بنتتبع موقعك في الخلفية ولا بنستخدمه للإعلانات.</li>
       <li><b>صور الرف:</b> لو رفعت صورة مع مساهمتك، بتتحفظ مع السعر وبتظهر للمراجعة والتأكيد. متصوّرش أشخاص أو بيانات شخصية في الصورة.</li>
       <li><b>مساهماتك:</b> الأسعار والتأكيدات والبلاغات اللي بتسجلها بتظهر بمصدرها وتاريخها، وممكن تفضل ظاهرة حتى لو قفلت حسابك عشان سلامة سجل الأسعار، من غير ربطها باسمك بعد الحذف.</li>
       <li>مش بنبيع بياناتك الشخصية، ومش بنشاركها إلا لتشغيل التطبيق (الاستضافة وقاعدة البيانات) أو لو القانون طلب ده.</li>
@@ -472,7 +486,7 @@ details.acc .acc-body{padding:0 12px 14px;}
   <button class="btn" data-go="account" style="margin-top:12px;">رجوع لحسابي</button>
 </section>
 </main>
-<footer class="attrib"><button data-go="legal">الخصوصية والشروط</button><br>بيانات وصور المنتجات من <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL)<br>الأسعار الأونلاين من مواقع السلاسل وممكن تختلف عن سعر الرف في الفرع.</footer>
+<footer class="attrib"><button data-go="legal">الخصوصية والشروط</button><br>بيانات المحلات والخريطة © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL)<br>بيانات وصور المنتجات من <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL)<br>الأسعار الأونلاين من مواقع السلاسل وممكن تختلف عن سعر الرف في الفرع.</footer>
 </div>
 
 <nav class="bottom" id="bottomNav">
@@ -888,7 +902,7 @@ function distM(a,b){
   return Math.round(2*R*Math.asin(Math.sqrt(s)));
 }
 
-var screens=["home","scan","manual","product","shelf","branches","store","offers","list","account","search","admin","legal"];
+var screens=["home","scan","manual","product","shelf","branches","nearby","store","offers","list","account","search","admin","legal"];
 function go(name){
   currentScreen = name;
   screens.forEach(function(s){ $("#scr-"+s).classList.toggle("on", s===name); });
@@ -901,6 +915,7 @@ function go(name){
   if(name==="list") renderList();
   if(name==="account") renderAccount();
   if(name==="branches") renderBranches();
+  if(name==="nearby") renderNearby();
   if(name==="shelf") renderShelf();
   if(name==="admin") renderAdmin();
 }
@@ -914,6 +929,7 @@ $("#branchBar").addEventListener("click", function(){ go("branches"); });
 $("#bigScan").addEventListener("click", function(){ go("scan"); });
 $("#homeManual").addEventListener("click", function(){ openFind("name"); });
 $("#homeShelf").addEventListener("click", function(){ state.shelfBarcode=null; state.shelfProduct=null; go("shelf"); });
+$("#homeNearby").addEventListener("click", function(){ go("nearby"); });
 
 /* ===== البداية ===== */
 function renderHome(){
@@ -1395,6 +1411,333 @@ function openStore(branchId){
     hydrateImages($("#storeBody"));
   }).catch(function(e){ $("#storeBody").innerHTML=errHTML(e); });
 }
+
+/* ===== سوبر ماركت قريبة (OpenStreetMap) =====
+   محمود طلب «كل السوبر ماركت اللي على جوجل ماب». بيانات جوجل ما ينفعش
+   تتسحب وتتخزن عندنا (شروط جوجل، وPlaces API محتاج مفتاحه وفوترة)،
+   فالمصدر هنا OpenStreetMap عبر Overpass: مجاني وقابل للكاش مع النسبة
+   © OpenStreetMap contributors. كل محل معاه زرار «افتح في خرائط جوجل»
+   (الربط مسموح). الخريطة مرسومة من بيانات OSM نفسها (شوارع رئيسية +
+   دبابيس) من غير مكتبة خرائط خارجية ولا بلاطات. اقتراح الفرع بيروح
+   pending لاعتماد الأدمن، عمره ما بيبقى معتمد لوحده. */
+var nearby = { radiusKm: 3, stores: [], roads: [], sel: -1, zoom: 1, loadedFor: "" };
+var OVERPASS_ENDPOINTS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter"
+];
+function normNameAr(s){
+  return String(s||"").toLowerCase()
+    .replace(/[ً-ٰٟ]/g,"").replace(/[إأآا]/g,"ا").replace(/ة/g,"ه")
+    .replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+    .replace(/[^a-z0-9\u0600-\u06FF]+/g," ").trim();
+}
+/* مطابقة سلسلة معروفة عندنا بالاسم (عربي/إنجليزي) أو فرع معتمد قريب */
+var CHAIN_ALIASES = [
+  ["سبينيس","spinneys"],["مترو","metro"],["كارفور","carrefour"],["فتح الله","fathalla"],
+  ["كازيون","kazyon"],["بيم","bim","bİm"],["خير زمان","kheir zaman"],
+  ["أولاد رجب","awlad ragab","ragab"],["سعودي","seoudi"],["المحمل","mahmal"],
+  ["الراية","el raya","al raya"],["العثيم","othaim"],["الفرجاني","fergany","fargany"],
+  ["المحلاوي","mahallawy"],["جملة ماركت","gomla"],["بريدفاست","breadfast"]
+];
+function matchChain(store){
+  var hay = normNameAr((store.name||"")+" "+(store.brand||"")+" "+(store.operator||""));
+  for(var i=0;i<state.chains.length;i++){
+    var cn = normNameAr(state.chains[i].name);
+    if(cn && hay.indexOf(cn)>=0) return state.chains[i];
+    for(var j=0;j<CHAIN_ALIASES.length;j++){
+      if(normNameAr(CHAIN_ALIASES[j][0])===cn){
+        for(var k=1;k<CHAIN_ALIASES[j].length;k++)
+          if(hay.indexOf(normNameAr(CHAIN_ALIASES[j][k]))>=0) return state.chains[i];
+      }
+    }
+  }
+  return null;
+}
+function nearbyBranchMatch(store){
+  var best=null, bestD=1e12;
+  state.branches.forEach(function(b){
+    if(b.lat==null||b.lng==null) return;
+    var d=distM(store,b);
+    if(d<bestD){ bestD=d; best=b; }
+  });
+  return bestD<=150 ? {branch:best, dist:bestD} : null;
+}
+function overpassQuery(lat,lng,radiusM){
+  var roadR = Math.min(radiusM,3000);
+  return "[out:json][timeout:25];("+
+    'node["shop"~"^(supermarket|convenience)$"](around:'+radiusM+","+lat+","+lng+");"+
+    'way["shop"~"^(supermarket|convenience)$"](around:'+radiusM+","+lat+","+lng+");"+
+    'relation["shop"~"^(supermarket|convenience)$"](around:'+radiusM+","+lat+","+lng+");"+
+    ");out center tags;"+
+    'way["highway"~"^(motorway|trunk|primary|secondary|tertiary)$"](around:'+roadR+","+lat+","+lng+");out geom;";
+}
+function fetchOverpass(lat,lng,radiusM){
+  var key = "bekam_nearby_"+lat.toFixed(3)+"_"+lng.toFixed(3)+"_"+radiusM;
+  try{
+    var cached = sessionStorage.getItem(key);
+    if(cached) return Promise.resolve(JSON.parse(cached));
+  }catch(e){}
+  var q = overpassQuery(lat,lng,radiusM);
+  function attempt(i){
+    if(i>=OVERPASS_ENDPOINTS.length)
+      return Promise.reject(new Error("خدمة الخريطة مش بترد دلوقتي"));
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
+    return fetch(OVERPASS_ENDPOINTS[i], {
+      method:"POST",
+      headers:{ "Content-Type":"application/x-www-form-urlencoded;charset=UTF-8" },
+      body:"data="+encodeURIComponent(q),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){
+      if(timer) clearTimeout(timer);
+      if(!r.ok) throw new Error("overpass "+r.status);
+      return r.json();
+    }).then(function(data){
+      try{ sessionStorage.setItem(key, JSON.stringify(data)); }catch(e){}
+      return data;
+    }).catch(function(e){
+      if(timer) clearTimeout(timer);
+      return attempt(i+1);
+    });
+  }
+  return attempt(0);
+}
+function parseNearby(data, gps){
+  var stores=[], roads=[], seen={};
+  (data.elements||[]).forEach(function(el){
+    var t = el.tags||{};
+    if(el.type==="way" && t.highway && el.geometry){
+      roads.push({major:/motorway|trunk|primary/.test(t.highway),
+        pts:el.geometry.map(function(g){ return {lat:g.lat,lng:g.lon}; })});
+      return;
+    }
+    if(!t.shop) return;
+    var lat = el.lat!=null?el.lat:(el.center?el.center.lat:null);
+    var lng = el.lon!=null?el.lon:(el.center?el.center.lon:null);
+    if(lat==null||lng==null) return;
+    var ref = el.type+"/"+el.id;
+    if(seen[ref]) return; seen[ref]=1;
+    var name = t["name:ar"]||t.name||t["name:en"]||"";
+    var addr = [t["addr:street"],t["addr:suburb"]||t["addr:district"],t["addr:city"]]
+      .filter(Boolean).join("، ");
+    var st = { ref:ref, name:name, unnamed:!name, shop:t.shop,
+      brand:t.brand||"", operator:t.operator||"", address:addr,
+      lat:lat, lng:lng };
+    st.dist = distM(gps, st);
+    st.chain = matchChain(st);
+    st.branchMatch = nearbyBranchMatch(st);
+    stores.push(st);
+  });
+  stores.sort(function(a,b){ return a.dist-b.dist; });
+  return {stores:stores, roads:roads};
+}
+function gmapsSearchUrl(st){
+  var q = (st.name?st.name+" ":"")+st.lat+","+st.lng;
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q).replace(/%2C/g,",");
+}
+function gmapsDirUrl(st){
+  return "https://www.google.com/maps/dir/?api=1&destination="+st.lat+","+st.lng;
+}
+function nearbyMapSVG(){
+  var gps = state.gps, R = nearby.radiusKm*1000;
+  var W=400,H=320, cx=W/2, cy=H/2;
+  var scale = (Math.min(W,H)/2-14)/(R/nearby.zoom);
+  function proj(pt){
+    var dx = (pt.lng-gps.lng)*111320*Math.cos(gps.lat*Math.PI/180);
+    var dy = (pt.lat-gps.lat)*110540;
+    return [cx+dx*scale, cy-dy*scale];
+  }
+  var out = '<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="خريطة السوبر ماركت القريبة">';
+  out += '<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="var(--chip)"/>';
+  [0.5,1].forEach(function(f){
+    out += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(R*f*scale)+'" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 5"/>';
+  });
+  nearby.roads.forEach(function(rd){
+    var pts = rd.pts.map(function(pt){ var p=proj(pt); return p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" ");
+    out += '<polyline points="'+pts+'" fill="none" stroke="'+(rd.major?"var(--mut)":"var(--line)")+
+      '" stroke-width="'+(rd.major?3:1.6)+'" stroke-linejoin="round" opacity="'+(rd.major?0.55:0.9)+'"/>';
+  });
+  nearby.stores.slice(0,60).forEach(function(st,i){
+    var p=proj(st), sel=i===nearby.sel;
+    out += '<g data-pin="'+i+'" style="cursor:pointer;">'+
+      '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(sel?15:11)+'" fill="'+(sel?"var(--orange)":"var(--fill)")+'" stroke="#fff" stroke-width="2"/>'+
+      '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">'+(i+1)+"</text></g>";
+  });
+  out += '<circle cx="'+cx+'" cy="'+cy+'" r="9" fill="#1D4E7E" stroke="#fff" stroke-width="3"/>';
+  out += '<text x="'+cx+'" y="'+(cy-15)+'" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">انت هنا</text>';
+  out += "</svg>";
+  return out;
+}
+function storeCardHTML(st,i){
+  var sel = i===nearby.sel;
+  var title = st.unnamed ? "سوبر ماركت (من غير اسم على الخريطة)" : st.name;
+  var badges = '<span class="chip neutral">'+(st.shop==="supermarket"?"سوبر ماركت":"محل بقالة")+"</span>";
+  if(st.branchMatch) badges += ' <span class="chip st-ok">فرع معتمد في بكام: '+esc(st.branchMatch.branch.chain_name)+" — "+esc(st.branchMatch.branch.name)+"</span>";
+  else if(st.chain) badges += ' <span class="chip src-shelf">سلسلة معروفة عندنا: '+esc(st.chain.name)+"</span>";
+  var html = '<div class="card store-row'+(sel?" sel":"")+'" data-store="'+i+'">'+
+    '<div class="row"><span class="pin-num num">'+(i+1)+'</span><span class="grow">'+
+    '<span class="b14">'+esc(title)+'</span>'+
+    '<div class="small mut">على بعد <span class="num">'+fmtDist(st.dist)+"</span> منك"+
+    (st.address?" · "+esc(st.address):"")+"</div>"+
+    '<div class="chipsrow">'+badges+"</div></span></div>";
+  if(sel){
+    html += '<div class="stack" style="margin-top:12px;">'+
+      '<a class="btn primary" style="text-decoration:none;" target="_blank" rel="noopener" href="'+gmapsSearchUrl(st)+'">افتح في خرائط جوجل</a>'+
+      '<a class="btn" style="text-decoration:none;" target="_blank" rel="noopener" href="'+gmapsDirUrl(st)+'">الاتجاهات لحد المحل</a>';
+    if(st.branchMatch){
+      html += '<div class="small mut">الفرع ده معتمد في بكام خلاص، تقدر تسجل سعر من الرف وانت هناك.</div>';
+    } else if(state.user){
+      html += '<button class="btn" data-propose="'+i+'">اقترح كفرع في بكام</button>'+
+        '<div class="small mut">الاقتراح بيروح للمشرف يعتمده، مش بيتنشر لوحده.</div>';
+    } else {
+      html += '<button class="btn" data-propose-login="1">اقترح كفرع في بكام</button>'+
+        '<div class="small mut">اقتراح فرع جديد محتاج حساب، سجّل دخولك الأول.</div>';
+    }
+    html += '<div data-propose-note></div></div>';
+  }
+  return html+"</div>";
+}
+function renderNearbyBody(html){
+  var el=$("#nearbyBody"); if(el) el.innerHTML=html;
+}
+function nearbyShell(inner){
+  return '<h2 class="stitle">سوبر ماركت قريبة منك</h2>'+
+    '<div class="small mut" style="margin-bottom:12px;">كل السوبر ماركت ومحلات البقالة اللي حوالينك من خريطة OpenStreetMap، مرتبة بالأقرب. دوس على أي محل عشان تفتحه في خرائط جوجل أو تقترحه كفرع.</div>'+
+    '<div class="radius-row" role="tablist" aria-label="نطاق البحث">'+
+    [1,3,5,10].map(function(r){
+      return '<button data-radius="'+r+'" class="'+(r===nearby.radiusKm?"sel":"")+'">'+r+" كم</button>";
+    }).join("")+"</div>"+inner;
+}
+function bindNearbyShell(){
+  document.querySelectorAll("[data-radius]").forEach(function(b){
+    b.addEventListener("click", function(){
+      nearby.radiusKm=Number(b.dataset.radius); nearby.sel=-1; nearby.zoom=1;
+      loadNearby();
+    });
+  });
+}
+function renderNearby(){
+  if(state.gps && nearby.loadedFor){
+    drawNearby(); return;
+  }
+  renderNearbyBody(nearbyShell(
+    '<div class="card empty"><div class="b16">فعّل موقعك</div>'+
+    '<div class="small mut">عشان نوريك السوبر ماركت اللي حواليك ومسافة كل واحد منك. موقعك بيتبعت لخدمة الخريطة وقت الطلب بس.</div>'+
+    '<button class="btn primary" id="nearbyGps">فعّل موقعي وشوف اللي حواليا</button></div>'));
+  bindNearbyShell();
+  var btn=$("#nearbyGps");
+  if(btn) btn.addEventListener("click", function(){
+    btn.disabled=true; btn.textContent="بنحدد موقعك…";
+    getGPS().then(function(g){
+      if(!g){
+        renderNearbyBody(nearbyShell(
+          '<div class="card empty"><div class="b16">الموقع مش متاح</div>'+
+          '<div class="small mut">المتصفح رفض إذن الموقع أو مش قادر يحدده. فعّل إذن الموقع لبكام من إعدادات المتصفح وجرّب تاني.</div>'+
+          '<button class="btn primary" onclick="renderNearby()">جرّب تاني</button></div>'));
+        bindNearbyShell(); return;
+      }
+      loadNearby();
+    });
+  });
+  /* إذن ممنوح قبل كده: نجيب الموقع من غير دوسة */
+  if(navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({name:"geolocation"}).then(function(st){
+      if(st.state==="granted" && currentScreen==="nearby" && !nearby.loadedFor){
+        getGPS().then(function(g){ if(g && currentScreen==="nearby") loadNearby(); });
+      }
+    }).catch(function(){});
+  }
+}
+function loadNearby(){
+  if(!state.gps){ renderNearby(); return; }
+  renderNearbyBody(nearbyShell(loadingHTML().replace("بنحمّل…","بندور على السوبر ماركت اللي حواليك…")));
+  bindNearbyShell();
+  Promise.all([loadBranches().catch(function(){}),
+               fetchOverpass(state.gps.lat,state.gps.lng,nearby.radiusKm*1000)])
+  .then(function(r){
+    var parsed=parseNearby(r[1], state.gps);
+    nearby.stores=parsed.stores; nearby.roads=parsed.roads;
+    nearby.loadedFor=state.gps.lat.toFixed(3)+","+state.gps.lng.toFixed(3)+","+nearby.radiusKm;
+    drawNearby();
+  }).catch(function(){
+    renderNearbyBody(nearbyShell(
+      '<div class="card empty"><div class="b16">خدمة الخريطة مش بترد</div>'+
+      '<div class="small mut">مقدرناش نجيب المحلات القريبة دلوقتي. جرّب تاني بعد شوية أو قلّل نطاق البحث.</div>'+
+      '<button class="btn primary" id="nearbyRetry">جرّب تاني</button></div>'));
+    bindNearbyShell();
+    var rb=$("#nearbyRetry"); if(rb) rb.addEventListener("click", loadNearby);
+  });
+}
+function drawNearby(){
+  var inner;
+  if(!nearby.stores.length){
+    inner='<div class="card empty"><div class="b16">مفيش سوبر ماركت متسجل حوالينك في '+nearby.radiusKm+' كم</div>'+
+      '<div class="small mut">خريطة OpenStreetMap مفيهاش محلات في النطاق ده. كبّر النطاق من فوق وجرّب تاني.</div></div>';
+  } else {
+    inner='<div class="small mut" style="margin-bottom:8px;">لقينا <b>'+nearby.stores.length+"</b> سوبر ماركت ومحل بقالة في "+nearby.radiusKm+" كم، مرتبين بالأقرب ليك.</div>"+
+      '<div class="nearby-map" id="nearbyMap">'+nearbyMapSVG()+
+      '<div class="map-zoom"><button id="mapZoomIn" aria-label="كبّر الخريطة">+</button>'+
+      '<button id="mapZoomOut" aria-label="صغّر الخريطة">−</button></div>'+
+      '<div class="map-attr">© OpenStreetMap contributors</div></div>'+
+      '<div class="stack" id="nearbyList">'+
+      nearby.stores.map(storeCardHTML).join("")+"</div>";
+  }
+  renderNearbyBody(nearbyShell(inner));
+  bindNearbyShell();
+  var zi=$("#mapZoomIn"), zo=$("#mapZoomOut");
+  if(zi) zi.addEventListener("click", function(){ nearby.zoom=Math.min(4,nearby.zoom*1.6); drawNearby(); });
+  if(zo) zo.addEventListener("click", function(){ nearby.zoom=Math.max(1,nearby.zoom/1.6); drawNearby(); });
+  document.querySelectorAll("[data-pin]").forEach(function(g){
+    g.addEventListener("click", function(){ selectStore(Number(g.dataset.pin), true); });
+  });
+  document.querySelectorAll("[data-store]").forEach(function(card){
+    card.addEventListener("click", function(e){
+      if(e.target.closest("a,button")) return;
+      selectStore(Number(card.dataset.store), false);
+    });
+  });
+  bindPropose();
+}
+function selectStore(i, scroll){
+  nearby.sel = nearby.sel===i ? -1 : i;
+  drawNearby();
+  if(scroll && nearby.sel>=0){
+    var card=document.querySelector('[data-store="'+i+'"]');
+    if(card) card.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+function bindPropose(){
+  document.querySelectorAll("[data-propose-login]").forEach(function(b){
+    b.addEventListener("click", function(){ go("account"); });
+  });
+  document.querySelectorAll("[data-propose]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var st=nearby.stores[Number(b.dataset.propose)];
+      var note=b.closest("[data-store]").querySelector("[data-propose-note]");
+      b.disabled=true; b.textContent="بنبعت الاقتراح…";
+      rpc("propose_osm_branch",{
+        p_name: st.unnamed ? "سوبر ماركت (من غير اسم على الخريطة)" : st.name,
+        p_chain_id: st.chain ? st.chain.id : null,
+        p_proposed_chain_name: st.chain ? null : (st.brand||st.operator||st.name||null),
+        p_address: st.address||null, p_city: null,
+        p_lat: st.lat, p_lng: st.lng, p_osm_ref: st.ref
+      }).then(function(res){
+        var msg = res && res.result==="exists"
+          ? (res.status==="approved"
+              ? "الفرع ده معتمد في بكام خلاص."
+              : "الفرع ده مقترح قبل كده ومستني اعتماد المشرف.")
+          : "اتسجل اقتراحك ✅ الفرع هيظهر بعد اعتماد المشرف.";
+        if(note) note.innerHTML='<div class="ok-note">'+esc(msg)+"</div>";
+        b.textContent="اقترح كفرع في بكام"; b.disabled=true;
+      }).catch(function(e){
+        if(note) note.innerHTML='<div class="err-note">'+esc(arabicError(e))+"</div>";
+        b.textContent="اقترح كفرع في بكام"; b.disabled=false;
+      });
+    });
+  });
+}
+
 
 /* ===== العروض ===== */
 function renderOffers(){
@@ -2145,7 +2488,7 @@ function loadAdminReports(){
 function loadAdminBranches(){
   var el=$("#adm-branches"); if(!el) return;
   Promise.all([
-    rest("branches?select=id,name,city,address,lat,lng,status,chain_id,chains(name),profiles:proposed_by(display_name)&order=name&limit=200"),
+    rest("branches?select=id,name,city,address,lat,lng,status,chain_id,source,source_ref,proposed_chain_name,chains(name),profiles:proposed_by(display_name)&order=name&limit=200"),
     rest("chains?select=id,name&order=name")
   ]).then(function(r){
     var branches=r[0], chains=r[1];
@@ -2157,15 +2500,17 @@ function loadAdminBranches(){
       '<h3 class="sec">الفروع ('+branches.length+')</h3>'+
       (branches.length? branches.map(function(b){
         return '<div class="adm-item" data-branch="'+b.id+'">'+
-          '<div class="row"><div class="grow b14">'+esc(b.chains?b.chains.name:"")+" — "+esc(b.name)+'</div>'+
+          '<div class="row"><div class="grow b14">'+esc(b.chains?b.chains.name:(b.proposed_chain_name||"سلسلة غير معروفة"))+" — "+esc(b.name)+'</div>'+
           (isPseudoBranchName(b.name)?'<span class="chip src-online">'+GLOBE_SVG+'فرع أونلاين وهمي</span> ':"")+
           '<span class="chip '+(b.status==="approved"?"st-ok":b.status==="pending"?"st-pend":"st-last")+'">'+stAr[b.status]+'</span></div>'+
           '<div class="meta">'+esc(b.city||"")+(b.address?" · "+esc(b.address):"")+
           '<br>إحداثيات: <span class="num">'+b.lat+", "+b.lng+"</span>"+
-          (b.profiles&&b.profiles.display_name?" · اقترحه: "+esc(b.profiles.display_name):"")+'</div>'+
+          (b.profiles&&b.profiles.display_name?" · اقترحه: "+esc(b.profiles.display_name):"")+
+          (b.source==="osm"?'<br>مصدره: خريطة OpenStreetMap'+(b.source_ref?" ("+esc(b.source_ref)+")":"")+" — اتأكد من مكانه قبل الاعتماد":"")+'</div>'+
           '<div class="fld"><label>اسم الفرع</label><input data-f="name" value="'+esc(b.name)+'"></div>'+
           '<div class="fld"><div class="row2"><div><label>المدينة</label><input data-f="city" value="'+esc(b.city||"")+'"></div>'+
           '<div><label>السلسلة</label><select data-f="chain_id">'+
+          (b.chain_id?"":'<option value="" selected>اختار السلسلة قبل الاعتماد</option>')+
           chains.map(function(c){return '<option value="'+c.id+'"'+(c.id===b.chain_id?" selected":"")+">"+esc(c.name)+"</option>";}).join("")+
           '</select></div></div></div>'+
           '<div class="fld"><label>العنوان</label><input data-f="address" value="'+esc(b.address||"")+'"></div>'+
@@ -2209,7 +2554,14 @@ function loadAdminBranches(){
       btn.addEventListener("click", function(){
         var st=btn.dataset.st;
         if(st==="inactive" && !confirm("توقف الفرع ده؟ هيختفي من المستخدمين ومش هيتقبل عليه مساهمات.")) return;
-        patchBranch(btn, {status:st}, st==="approved"?"الفرع اتعتمد":"الفرع اتوقف");
+        var body={status:st};
+        if(st==="approved"){
+          var box=btn.closest("[data-branch]");
+          var sel=box?box.querySelector('[data-f="chain_id"]'):null;
+          if(!sel||!sel.value){ toast("اختار سلسلة الفرع الأول قبل الاعتماد"); return; }
+          body.chain_id=sel.value;
+        }
+        patchBranch(btn, body, st==="approved"?"الفرع اتعتمد":"الفرع اتوقف");
       });
     });
     el.querySelectorAll("[data-chain-save]").forEach(function(btn){
