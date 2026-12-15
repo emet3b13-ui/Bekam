@@ -14,20 +14,32 @@
 <meta name="apple-mobile-web-app-title" content="بكام" />
 <link rel="icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" />
-<title>بكام</title>
+<title>بكام — قارن الأسعار بمصدرها وتاريخها</title>
+<meta name="description" content="بكام: قارن أسعار السوبر ماركت في مصر — أونلاين ونشرة عروض وسعر رف، كل سعر بمصدره وتاريخه وسعر وحدته." />
+<meta property="og:title" content="بكام — قارن الأسعار بمصدرها وتاريخها" />
+<meta property="og:description" content="قارن أسعار السوبر ماركت في مصر، كل سعر بمصدره وتاريخه وسعر وحدته." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ar_EG" />
+<script>try{var __t=localStorage.getItem("bekam_theme");if(__t==="dark"||__t==="light")document.documentElement.dataset.theme=__t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F7F6F2; --card:#FFFFFF; --line:#E5E2DA; --ink:#14211F; --mut:#5B6B68;
-  --green:#0B6B57; --fill:#0B6B57; --orange:#B45309; --red:#B3261E; --chip:#E8F0ED;
+  --green:#0B6B57; --fill:#0B6B57; --orange:#A34A08; --red:#B3261E; --chip:#E8F0ED;
   --chip-orange-bg:#FBF0E1; --chip-blue-bg:#EAF0F7; --chip-blue:#1D4E7E; --chip-red-bg:#F9E8E6;
   --online:#3B2E8F; --online-bg:#E9E7F7; --online-line:#6C5CE7;
   --bottom-padding:0px;
 }
+html[data-theme="dark"]{
+    --bg:#0E1513; --card:#16211E; --line:#24322E; --ink:#E3EAE7; --mut:#A9BDB5;
+    --green:#2E9E82; --fill:#0B6B57; --orange:#E8A356; --red:#E88A7E; --chip:#1C2E28;
+    --chip-orange-bg:#3A2A10; --chip-blue-bg:#1A2E44; --chip-blue:#A9C8E8; --chip-red-bg:#3D2320;
+    --online:#CFC8F7; --online-bg:#26214A; --online-line:#8B7CF0;
+}
 @media (prefers-color-scheme: dark){
-  :root{
+  html:not([data-theme="light"]){
     --bg:#0E1513; --card:#16211E; --line:#24322E; --ink:#E3EAE7; --mut:#A9BDB5;
     --green:#2E9E82; --fill:#0B6B57; --orange:#E8A356; --red:#E88A7E; --chip:#1C2E28;
     --chip-orange-bg:#3A2A10; --chip-blue-bg:#1A2E44; --chip-blue:#A9C8E8; --chip-red-bg:#3D2320;
@@ -35,7 +47,7 @@
   }
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-html,body{margin:0;padding:0;}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%;}
 body{
   font-family:"Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif;
   background:var(--bg); color:var(--ink); font-size:14px; line-height:1.55;
@@ -47,14 +59,14 @@ input,select{font-family:inherit;}
 .wrap{max-width:480px; margin:0 auto;}
 
 /* ===== الهيدر ===== */
-header.top{ position:sticky; top:0; z-index:40; background:var(--bg); }
-.hbar{height:56px; display:flex; align-items:center; gap:8px; padding:0 16px; border-bottom:1px solid var(--line);}
+header.top{ position:sticky; top:0; z-index:40; background:var(--bg); box-shadow:0 1px 0 var(--line); }
+.hbar{min-height:56px; display:flex; align-items:center; gap:8px; padding:0 16px; border-bottom:1px solid var(--line);}
 .hbar .titles{flex:1; min-width:0;}
 .hbar .appname{font-size:17px; font-weight:800; line-height:1.15;}
-.hbar .appsub{font-size:12px; color:var(--mut); line-height:1.25;}
+.hbar .appsub{font-size:12px; color:var(--mut); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .iconbtn{width:44px; height:44px; min-height:44px; border:1px solid var(--line); background:var(--card); border-radius:12px; display:flex; align-items:center; justify-content:center; color:var(--ink); padding:0;}
 .iconbtn svg{width:22px;height:22px;}
-.branchbar{min-height:40px; display:flex; align-items:center; gap:8px; padding:6px 16px; background:var(--card); border-bottom:1px solid var(--line); width:100%; border-top:none; border-right:none; border-left:none; text-align:right; color:var(--ink);}
+.branchbar{min-height:44px; display:flex; align-items:center; gap:8px; padding:6px 16px; background:var(--card); border-bottom:1px solid var(--line); width:100%; border-top:none; border-right:none; border-left:none; text-align:right; color:var(--ink);}
 .branchbar .q{font-size:12px; color:var(--mut);}
 .branchbar .bname{font-size:14px; font-weight:700; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .branchbar svg{width:18px;height:18px; color:var(--mut); flex:none;}
@@ -177,7 +189,7 @@ h3.sec{font-size:16px; font-weight:800; margin:20px 0 8px;}
 .qty .n{min-width:22px; text-align:center; font-size:16px; font-weight:800;}
 .total-row{display:flex; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--line);}
 .total-row:last-child{border-bottom:none;}
-.total-row .grow{flex:1;}
+.total-row .grow{flex:1; min-width:0;}
 .note-card{border:1px dashed var(--orange); background:var(--chip-orange-bg); border-radius:12px; padding:10px 12px; font-size:12px; color:var(--ink);}
 
 /* ===== حسابي ===== */
@@ -237,7 +249,7 @@ main{padding-bottom:170px;}
 
 
 /* ===== تثبيت التطبيق ===== */
-.installbtn{height:40px; min-height:40px; border:none; border-radius:999px; background:var(--fill); color:#FFFFFF; font-size:13px; font-weight:800; padding:0 14px; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; flex:none;}
+.installbtn{height:44px; min-height:44px; border:none; border-radius:999px; background:var(--fill); color:#FFFFFF; font-size:13px; font-weight:800; padding:0 14px; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; flex:none;}
 .installbtn[hidden]{display:none;}
 .install-card{margin-bottom:12px;}
 .install-card[hidden]{display:none;}
@@ -274,6 +286,17 @@ details.acc .acc-body{padding:0 12px 14px;}
 .adm-item .meta{font-size:12px;color:var(--mut);line-height:1.8;}
 .pick-res{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
 .pick-res button{text-align:right;}
+
+/* ===== إصلاحات 2026-12-15 ===== */
+.picker-head{position:sticky; top:100px; z-index:5; background:var(--bg); padding:8px 0; margin-bottom:8px;}
+.branch-scroll{max-height:calc(100vh - 280px); overflow-y:auto; padding-bottom:8px; -webkit-overflow-scrolling:touch;}
+.chain-group{font-size:14px; font-weight:800; margin:14px 0 8px; color:var(--ink);}
+.theme-seg{display:flex; gap:8px;}
+.theme-seg button{flex:1; height:48px; border-radius:12px; border:2px solid var(--line); background:var(--card); color:var(--ink); font-size:15px; font-weight:800;}
+.theme-seg button.sel{border-color:var(--green); background:var(--chip); color:var(--green);}
+.dup-badge{display:inline-block; font-size:12px; font-weight:800; color:var(--orange); background:var(--chip-orange-bg); border:1px solid var(--orange); border-radius:999px; padding:1px 8px; margin-top:4px;}
+textarea.csvbox{width:100%; min-height:110px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font-size:13px; padding:10px 12px; font-family:inherit; direction:ltr; text-align:left;}
+img{max-width:100%;}
 </style>
 </head>
 <body>
@@ -282,7 +305,7 @@ details.acc .acc-body{padding:0 12px 14px;}
   <div class="hbar">
     <div class="titles">
       <div class="appname">بكام</div>
-      <div class="appsub">أسعار محلاتك، بمصدرها وتاريخها</div>
+      <div class="appsub" id="appSub">قارن الأسعار، بمصدرها وتاريخها</div>
     </div>
     <button class="installbtn" id="btnInstallTop" hidden>📲 ثبّت التطبيق</button>
     <button class="iconbtn" id="btnSearch" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
@@ -409,9 +432,15 @@ details.acc .acc-body{padding:0 12px 14px;}
 </section>
 
 <section class="screen" id="scr-branches">
-  <h2 class="stitle">اختار فرعك</h2>
+  <div class="row" style="margin-bottom:8px;">
+    <h2 class="stitle" style="flex:1;margin:0;">اختار فرعك</h2>
+    <button class="iconbtn" id="btnCloseBranches" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="picker-head">
+    <div class="searchbox"><input id="branchSearch" placeholder="دور على فرع أو سلسلة أو منطقة…" aria-label="بحث في الفروع" autocomplete="off"></div>
+  </div>
   <div class="card" id="gpsNote" style="margin-bottom:12px;"></div>
-  <div class="stack" id="branchList"></div>
+  <div class="branch-scroll"><div class="stack" id="branchList"></div></div>
 </section>
 
 <section class="screen" id="scr-nearby"><div id="nearbyBody"></div></section>
@@ -516,7 +545,7 @@ var state = {
   profile: null, branches: [], chains: [], branchId: localStorage.getItem("bekam_branch")||null,
   product: null, shelfBranch: null, shelfBarcode: null, shelfProduct: null,
   amount: "", photoFile: null, gps: null,
-  list: [], recent: [], sessionExpired: false
+  list: [], recent: [], sessionExpired: false, coverage: null
 };
 try { state.list = JSON.parse(localStorage.getItem("bekam_list")||"[]"); } catch(e){}
 try { state.recent = JSON.parse(localStorage.getItem("bekam_recent")||"[]"); } catch(e){}
@@ -643,7 +672,9 @@ function arabicError(e){
 }
 /* RPCs قراءة عامة: ترجع كزائر لو الجلسة ماتت. غيرها محتاج حساب. */
 var PUBLIC_RPCS = { biggest_price_gaps:1, branch_price_index:1, last_known_price:1,
-  list_best_pair:1, list_best_pair_items:1, list_branch_totals:1, product_price_comparison:1 };
+  list_best_pair:1, list_best_pair_items:1, list_branch_totals:1, product_price_comparison:1,
+  search_products:1, search_suggestions:1, current_offers:1, offers_status:1,
+  coverage_stats:1, log_barcode_miss:1 };
 function isPublicRead(path, opts){
   if(opts.public === true) return true;
   if(opts.public === false) return false;
@@ -723,18 +754,31 @@ function onlineStale(p){ return isOnline(p) && ageHours(p.observed_at)>72; }
    وأكبر من 30 يوم آخر سعر معروف برّه المقارنة والأرخص والقايمة.
    الأونلاين 72 ساعة، والنشرة لحد valid_until. مراية price_is_current
    على الخادم — الخادم هو الحكم، ودي للعرض. */
+/* عمر تقويمي بتوقيت القاهرة — مراية cairo_age_days على الخادم.
+   الحدود من غير تداخل: 0..14 طازج، 15..30 بيقدم، أكتر من 30 آخر سعر معروف. */
+function cairoDateStr(d){
+  return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",
+    year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+}
+function cairoAgeDays(iso){
+  var a=cairoDateStr(new Date(iso)).split("-"), b=cairoDateStr(new Date()).split("-");
+  return Math.round((Date.UTC(+b[0],+b[1]-1,+b[2])-Date.UTC(+a[0],+a[1]-1,+a[2]))/86400000);
+}
 function priceCurrent(p){
   if(!p || !p.observed_at) return false;
+  if(new Date(p.observed_at).getTime() > Date.now()+3600000) return false;
   if(p.source_type==="offer") return true; /* الخادم بيرجع العرض الساري بس */
-  if(ageHours(p.observed_at)>30*24) return false;
   if(p.source_type==="chain_online") return ageHours(p.observed_at)<=72;
   if(p.source_type==="flyer" && p.valid_until)
-    return new Date(p.valid_until)>new Date();
-  return true;
+    return new Date(p.valid_until)>=new Date(); /* النشرة لحد نهايتها، من غير سقف 30 يوم */
+  var d=cairoAgeDays(p.observed_at);
+  return d>=0 && d<=30;
 }
 function priceAging(p){
-  return !!p && priceCurrent(p) && !isOnline(p) &&
-         p.source_type!=="offer" && ageHours(p.observed_at)>14*24;
+  if(!p || !priceCurrent(p)) return false;
+  if(p.source_type!=="shelf" && p.source_type!=="admin") return false;
+  var d=cairoAgeDays(p.observed_at);
+  return d>=15 && d<=30;
 }
 function ageLabel(iso){
   var h=ageHours(iso);
@@ -756,8 +800,8 @@ function priceTitle(p){
 function dateTimeAr(iso){
   if(!iso) return "";
   var d=new Date(iso);
-  return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})+
-    " · "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});
+  return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Cairo"})+
+    " · "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Cairo"});
 }
 /* ===== صور المنتجات (products.image_url — Open Food Facts) ===== */
 var PKG_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>';
@@ -819,7 +863,7 @@ function restImg(primary, fallback){
 function dateAr(iso){
   if(!iso) return "";
   var d=new Date(iso);
-  return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});
+  return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Cairo"});
 }
 function ageDays(iso){ return Math.floor((Date.now()-new Date(iso).getTime())/86400000); }
 function unitLabel(basis){ return basis==="kg"?"كجم":basis==="l"?"لتر":basis==="piece"?"قطعة":basis||""; }
@@ -897,13 +941,27 @@ function loadBranches(){
   });
 }
 function getGPS(){
-  if(window.__BEKAM_TEST_GPS) { state.gps=window.__BEKAM_TEST_GPS; return Promise.resolve(state.gps); }
+  if(window.__BEKAM_TEST_GPS) { state.gps=window.__BEKAM_TEST_GPS; state.gpsError=null; return Promise.resolve(state.gps); }
   return new Promise(function(resolve){
-    if(!navigator.geolocation) return resolve(null);
+    if(!navigator.geolocation){ state.gpsError="unsupported"; return resolve(null); }
     navigator.geolocation.getCurrentPosition(function(pos){
-      state.gps={lat:pos.coords.latitude,lng:pos.coords.longitude}; resolve(state.gps);
-    }, function(){ resolve(null); }, {timeout:8000});
+      state.gps={lat:pos.coords.latitude,lng:pos.coords.longitude};
+      state.gpsError=null; resolve(state.gps);
+    }, function(err){
+      state.gpsError = err && err.code===1 ? "denied"
+        : err && err.code===3 ? "timeout" : "unavailable";
+      resolve(null);
+    }, {timeout:10000, enableHighAccuracy:true, maximumAge:60000});
   });
+}
+function gpsErrorText(){
+  if(state.gpsError==="denied")
+    return "الموقع مرفوض من المتصفح. فعّل إذن الموقع لبكام من إعدادات المتصفح (علامة القفل جنب العنوان)، وبعدين دوس «فعّل الموقع وجرّب تاني».";
+  if(state.gpsError==="timeout")
+    return "تحديد الموقع أخد وقت طويل. قرّب من شباك أو مكان مفتوح وجرّب تاني.";
+  if(state.gpsError==="unsupported")
+    return "المتصفح ده مش بيدعم تحديد الموقع. جرّب متصفح تاني على الموبايل.";
+  return "الموقع مش متاح دلوقتي. فعّل GPS الموبايل وجرّب تاني.";
 }
 function distM(a,b){
   var R=6371000, dLa=(b.lat-a.lat)*Math.PI/180, dLo=(b.lng-a.lng)*Math.PI/180;
@@ -940,6 +998,21 @@ $("#homeManual").addEventListener("click", function(){ openFind("name"); });
 $("#homeShelf").addEventListener("click", function(){ state.shelfBarcode=null; state.shelfProduct=null; go("shelf"); });
 $("#homeNearby").addEventListener("click", function(){ go("nearby"); });
 
+/* ===== تغطية صادقة: النص حسب البيانات الموجودة فعلاً ===== */
+function loadCoverage(){
+  return rpc("coverage_stats",{}).then(function(c){
+    state.coverage=c;
+    var sub=$("#appSub");
+    if(sub) sub.textContent = (c && c.shelf_prices>0)
+      ? "أسعار محلاتك، بمصدرها وتاريخها"
+      : "قارن الأسعار، بمصدرها وتاريخها";
+    document.title = (c && c.shelf_prices>0)
+      ? "بكام — أسعار محلاتك، بمصدرها وتاريخها"
+      : "بكام — قارن الأسعار بمصدرها وتاريخها";
+    return c;
+  }).catch(function(){ return null; });
+}
+
 /* ===== البداية ===== */
 function renderHome(){
   var rec=$("#recentScans");
@@ -953,10 +1026,19 @@ function renderHome(){
   hydrateImages(rec);
   $("#bigGaps").innerHTML=loadingHTML();
   rpc("biggest_price_gaps",{p_limit:10}).then(function(rows){
-    if(!rows.length){ $("#bigGaps").innerHTML=emptyHTML("لسه مفيش أسعار منشورة","أول أسعار تتأكد وتتنشر هتظهر هنا فروقها."); return; }
+    if(!rows.length){
+      $("#bigGaps").innerHTML='<div class="card stack"><div class="b16">لسه مفيش فروق أسعار تتحسب</div>'+
+        '<div class="small mut">أسعار الرف لسه بتتجمع — شوف دلوقتي مقارنة الأسعار الأونلاين والعروض.</div>'+
+        '<button class="btn primary" id="homeGoOffers">شوف العروض السارية</button>'+
+        '<button class="btn" id="homeGoSearch">دور على منتج بالاسم</button></div>';
+      var go1=$("#homeGoOffers"); if(go1) go1.addEventListener("click",function(){go("offers");});
+      var go2=$("#homeGoSearch"); if(go2) go2.addEventListener("click",function(){openFind("name");});
+      return;
+    }
     $("#bigGaps").innerHTML=rows.map(function(r){
+      var srcTxt=function(t,c){ return (SRC[t]?SRC[t].label:t)+(c?" — "+c:""); };
       return '<button class="mini-row" data-pid="'+r.product_id+'">'+prodImgHTML({id:r.product_id,name:r.product_name,image_url:r.image_url},"sm")+'<span class="grow"><span class="nm">'+esc(r.product_name)+'</span>'+
-      '<span class="small mut">من <span class="num">'+fmt(r.cheapest)+'</span> لـ <span class="num">'+fmt(r.highest)+'</span> ج · '+r.branches_count+' فروع</span></span>'+
+      '<span class="small mut">من <span class="num">'+fmt(r.cheapest)+'</span> ج ('+esc(srcTxt(r.cheapest_source_type,r.cheapest_chain_name))+') لـ <span class="num">'+fmt(r.highest)+'</span> ج ('+esc(srcTxt(r.highest_source_type,r.highest_chain_name))+') · '+r.sources_count+' مصادر</span></span>'+
       '<span class="pricebox"><span class="b16 num">'+fmt(r.gap_percent)+'%</span><div class="small mut">فرق</div></span></button>';
     }).join("");
     $("#bigGaps").querySelectorAll("[data-pid]").forEach(function(b){
@@ -968,7 +1050,40 @@ function renderHome(){
   $("#storeIndex").innerHTML=loadingHTML();
   rpc("branch_price_index",{}).then(function(rows){
     rows=(rows||[]).filter(function(r){ return !isPseudoBranchName(r.branch_name); });
-    if(!rows.length){ $("#storeIndex").innerHTML=emptyHTML("لسه مفيش فروع بأسعار","المؤشر بيظهر لما تتسجل أسعار منشورة في الفروع."); return; }
+    if(!rows.length){
+      if(!state.branches.length || !state.coverage){
+        Promise.all([loadBranches().catch(function(){}), loadCoverage()])
+          .then(function(){ renderHome(); });
+        $("#storeIndex").innerHTML=loadingHTML();
+        return;
+      }
+      var cov=state.coverage;
+      var covTxt=cov?("الفروع اللي عندها أسعار رف: "+cov.branches_with_shelf_prices+
+        " من "+cov.approved_branches+" فرع معتمد. "):"";
+      var near=(state.branches||[]).slice();
+      if(state.gps) near.sort(function(a,b){return distM(state.gps,a)-distM(state.gps,b);});
+      near=near.slice(0,5);
+      $("#storeIndex").innerHTML='<div class="card stack">'+
+        '<div class="b16">لسه مفيش أسعار رف مسجلة في الفروع</div>'+
+        '<div class="small mut">'+covTxt+'المؤشر بيظهر لما تتسجل أسعار رف. دي أقرب فروع معتمدة، ولسه مفيش أسعار رف مسجلة فيها:</div>'+
+        near.map(function(b){
+          var d=state.gps?distM(state.gps,b):null;
+          return '<button class="mini-row" data-near-branch="'+b.id+'"><span class="grow">'+
+            '<span class="nm">'+esc(b.chain_name)+' — '+esc(b.name)+'</span>'+
+            '<span class="small mut">لسه مفيش أسعار رف مسجلة هنا'+
+            (d!=null?' · على بُعد '+fmtDist(d):"")+'</span></span></button>';
+        }).join("")+
+        '<button class="btn" id="homeGoOffers2">شوف مقارنة الأونلاين والعروض دلوقتي</button></div>';
+      $("#storeIndex").querySelectorAll("[data-near-branch]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          state.branchId=btn.dataset.nearBranch;
+          localStorage.setItem("bekam_branch", state.branchId);
+          syncBranchBar(); toast("اتختار فرعك");
+        });
+      });
+      var go3=$("#homeGoOffers2"); if(go3) go3.addEventListener("click",function(){go("offers");});
+      return;
+    }
     $("#storeIndex").innerHTML=rows.map(function(r){
       return '<button class="mini-row" data-store="'+r.branch_id+'"><span class="grow"><span class="nm">'+esc(r.chain_name)+' — '+esc(r.branch_name)+'</span>'+
       '<span class="small mut">على '+r.sample_size+' منتج'+(r.low_sample?" · عينة صغيرة":"")+'</span></span>'+
@@ -1013,26 +1128,68 @@ $("#btnManualGo").addEventListener("click", function(){
   if(!v){ toast("اكتب رقم الباركود"); return; }
   lookupBarcode(v, $("#manualResult"));
 });
+function validBarcodeFormat(code){
+  return /^[0-9]{8}$/.test(code) || /^[0-9]{12,13}$/.test(code);
+}
 function lookupBarcode(barcode, resultEl){
-  barcode=String(barcode).trim();
+  barcode=digitsOnly(barcode);
   var target=resultEl||$("#manualResult");
-  go("manual"); target.innerHTML=loadingHTML();
-  restImg("products?select=id,name,brand,size_value,size_unit,barcode,status,image_url&barcode=eq."+encodeURIComponent(barcode),
-          "products?select=id,name,brand,size_value,size_unit,barcode,status&barcode=eq."+encodeURIComponent(barcode))
+  go("manual"); setFindMode("barcode");
+  if(!validBarcodeFormat(barcode)){
+    target.innerHTML='<div class="card stack"><div class="b16">رقم الباركود مش مظبوط</div>'+
+      '<div class="small mut">الباركود بيكون 8 أو 12 أو 13 رقم، موجود تحت الخطوط السودا على العبوة. راجع الرقم وجرّب تاني.</div></div>';
+    return;
+  }
+  target.innerHTML=loadingHTML();
+  restImg("products?select=id,name,brand,size_value,size_unit,barcode,status,category,image_url&barcode=eq."+encodeURIComponent(barcode),
+          "products?select=id,name,brand,size_value,size_unit,barcode,status,category&barcode=eq."+encodeURIComponent(barcode))
   .then(function(rows){
     if(rows.length && rows[0].status==="approved"){
-      state.recent=[{barcode:barcode,name:rows[0].name,brand:rows[0].brand,id:rows[0].id,image_url:rows[0].image_url||null}].concat(state.recent.filter(function(r){return r.barcode!==barcode;}));
+      var prod=rows[0];
+      state.recent=[{barcode:barcode,name:prod.name,brand:prod.brand,id:prod.id,image_url:prod.image_url||null}]
+        .concat(state.recent.filter(function(r){return r.barcode!==barcode;}));
       localStorage.setItem("bekam_recent", JSON.stringify(state.recent.slice(0,10)));
-      openProduct(rows[0].id);
+      /* المنتج يتعرض قبل السعر: لو مالوش سعر ساري نقول كده صراحة مع بدائل */
+      return cheapestPrices([prod]).then(function(best){
+        if(best[prod.id]){ openProduct(prod.id); return; }
+        target.innerHTML='<div class="card stack">'+
+          '<div class="row">'+prodImgHTML(prod,"sm")+
+          '<div class="grow" style="min-width:0;"><div class="b16">المنتج موجود: '+esc(prod.name)+'</div>'+
+          '<div class="small mut">'+esc(prod.brand||"")+' '+sizeLabel(prod)+
+          ' · باركود <span class="num">'+esc(barcode)+'</span></div></div></div>'+
+          '<div class="note-card">لسه مفيش سعر مسجل للمنتج ده. دي أقرب بدائل ليها أسعار، أو سجّل سعره من الرف.</div>'+
+          '<div class="stack" id="barcodeAlts">'+loadingHTML()+'</div>'+
+          '<button class="btn primary" id="nfShelf">سجّل سعر المنتج ده</button>'+
+          '<button class="btn" id="nfOpen">افتح صفحة المنتج</button></div>';
+        hydrateImages(target);
+        $("#nfShelf").addEventListener("click", function(){
+          state.shelfBarcode=barcode; state.shelfProduct=prod; go("shelf");
+        });
+        $("#nfOpen").addEventListener("click", function(){ openProduct(prod.id); });
+        fetchRelated([prod],[prod.id],8).then(function(rel){
+          return cheapestPrices(rel).then(function(b2){
+            var priced=rel.filter(function(x){return b2[x.id];}).slice(0,5);
+            var el=$("#barcodeAlts"); if(!el) return;
+            if(!priced.length){
+              el.innerHTML='<div class="small mut">مفيش بدائل قريبة ليها أسعار لسه.</div>';
+              return;
+            }
+            renderResultRows(el, priced);
+          });
+        }).catch(function(){});
+      });
     } else if(rows.length){
       target.innerHTML='<div class="card"><div class="b16">'+esc(rows[0].name)+'</div><div class="small mut">المنتج ده لسه قيد المراجعة، وسعره مش هيظهر في المقارنة قبل اعتماده.</div></div>';
     } else {
+      rpc("log_barcode_miss",{p_barcode:barcode}).catch(function(){});
       target.innerHTML='<div class="card stack"><div class="b16">الباركود ده مش عندنا لسه</div>'+
-        '<div class="small mut">مش هنلزقه في منتج تاني. سجّل سعره من الرف واكتب اسمه، وهيروح للمراجعة قبل النشر.</div>'+
-        '<button class="btn primary" id="nfShelf">سجّل سعر الرف للمنتج ده</button></div>';
+        '<div class="small mut">سجلنا الباركود عشان الكتالوج يتنضف. مش هنلزقه في منتج تاني — سجّل سعره من الرف واكتب اسمه، وهيروح للمراجعة قبل النشر، أو دور بالاسم.</div>'+
+        '<button class="btn primary" id="nfShelf">سجّل سعر الرف للمنتج ده</button>'+
+        '<button class="btn" id="nfName">ابحث بالاسم</button></div>';
       $("#nfShelf").addEventListener("click", function(){
         state.shelfBarcode=barcode; state.shelfProduct=null; go("shelf");
       });
+      $("#nfName").addEventListener("click", function(){ openFind("name"); });
     }
   }).catch(function(e){ target.innerHTML=errHTML(e); });
 }
@@ -1054,9 +1211,19 @@ $("#modeBarcode").addEventListener("click", function(){ setFindMode("barcode"); 
 /* تطبيع عربي: ة/ه، ي/ى، همزات، تشكيل وتطويل — عشان «حليب» تلاقي «حليب» بأي كتابة */
 function normAr(t){
   return String(t||"").toLowerCase()
-    .replace(/[ً-ٰٟ]/g,"").replace(/ـ/g,"")
+    .replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c);})
+    .replace(/[۰-۹]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹".indexOf(c);})
+    .replace(/[ً-ٰٟـ]/g,"")
     .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+    .replace(/[^a-z0-9\u0621-\u064A]+/g," ")
+    .replace(/(^| )ال(?=[^ ]{2,})/g,"$1")
     .replace(/\s+/g," ").trim();
+}
+function digitsOnly(t){
+  return String(t||"")
+    .replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c);})
+    .replace(/[۰-۹]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹".indexOf(c);})
+    .replace(/[^0-9]/g,"");
 }
 function queryVariants(q){
   var seen={}, out=[];
@@ -1069,19 +1236,37 @@ function queryVariants(q){
   return out.slice(0,6);
 }
 function prodSelect(){ return "id,name,brand,size_value,size_unit,barcode,category,image_url"; }
+/* بحث على الخادم: تطبيع عربي على الكتالوج نفسه + كلمات بأي ترتيب.
+   الترتيب: مطابقة تامة، كل الكلمات، أغلب الكلمات — واللي مالوش سعر يتأخر. */
 function searchProducts(q, limit){
-  var ors=[];
-  queryVariants(q).forEach(function(v){
-    var e=encodeURIComponent(v);
-    ors.push("name.ilike.*"+e+"*","brand.ilike.*"+e+"*");
+  return rpc("search_products",{p_query:q, p_limit:limit||30}).then(function(rows){
+    return (rows||[]).map(function(r){
+      var p={id:r.id,name:r.name,brand:r.brand,size_value:r.size_value,
+        size_unit:r.size_unit,barcode:r.barcode,category:r.category,
+        image_url:r.image_url,_dupKey:r.dup_key,_dupCount:r.dup_count,
+        _rank:r.match_rank};
+      if(r.has_current_price) p._best={price:r.cheapest_price,
+        unit_price:r.cheapest_unit_price,unit_basis:r.cheapest_unit_basis,
+        source_type:r.cheapest_source_type,observed_at:r.cheapest_observed_at,
+        valid_until:r.cheapest_valid_until,chain_name:r.cheapest_chain_name,
+        branch_name:r.cheapest_branch_name,category:r.category};
+      return p;
+    });
   });
-  return rest("products?select="+prodSelect()+"&status=eq.approved&or=("+ors.join(",")+")&limit="+(limit||30));
 }
 /* أرخص سعر منشور مؤهل لكل منتج — بنفس قواعد المقارنة (مصدر/تاريخ/وحدة، أونلاين ≤72س، نشرة قبل انتهائها) */
 function cheapestPrices(products){
+  var embedded={}, need=[];
+  products.forEach(function(p){
+    if(p._best) embedded[p.id]=p._best;
+    else if(p._rank!==undefined) embedded[p.id]=null; /* بحث خادم: مالوش سعر ساري */
+    else need.push(p);
+  });
+  if(!need.length) return Promise.resolve(embedded);
+  products=need;
   var ids=products.map(function(p){return p.id;});
   var catById={}; products.forEach(function(p){ catById[p.id]=p.category; });
-  if(!ids.length) return Promise.resolve({});
+  if(!ids.length) return Promise.resolve(embedded);
   return rest("prices?select=product_id,price,unit_price,unit_basis,source_type,observed_at,valid_until,branch_id,branches(name,chains(name))"+
     "&status=eq.published&product_id=in.("+ids.join(",")+")&order=price.asc&limit=600")
   .then(function(rows){
@@ -1094,10 +1279,11 @@ function cheapestPrices(products){
       if(!priceEligible(cand)) return;
       if(!best[r.product_id] || Number(cand.price)<Number(best[r.product_id].price)) best[r.product_id]=cand;
     });
+    Object.keys(embedded).forEach(function(k){ best[k]=embedded[k]; });
     return best;
-  }).catch(function(){ return {}; });
+  }).catch(function(){ return embedded; });
 }
-function resultRowHTML(p, best){
+function resultRowHTML(p, best, dupN){
   var priceLine;
   if(best){
     var src = isOnline(best) ? "أونلاين — "+best.chain_name
@@ -1107,18 +1293,38 @@ function resultRowHTML(p, best){
       '<span class="src"> · '+esc(src)+' · '+dateAr(best.observed_at)+' · '+ageLabel(best.observed_at)+
       (best.source_type==="flyer"&&best.valid_until?' · سارية لحد '+dateAr(best.valid_until):'')+'</span></span>';
   } else {
-    priceLine='<span class="res-noprice">لا أسعار بعد</span>';
+    priceLine='<span class="res-noprice">لسه مفيش سعر مسجل</span>';
   }
   var sub=[p.brand?'<bdi>'+esc(p.brand)+'</bdi>':"", sizeLabel(p)].filter(Boolean).join(" · ");
-  return '<button class="mini-row" data-pid="'+p.id+'">'+prodImgHTML(p,"sm")+
+  return '<button class="mini-row" data-pid="'+p.id+'"'+
+    (p._groupIds&&p._groupIds.length>1?' data-pids="'+p._groupIds.join(",")+'"':"")+
+    '>'+prodImgHTML(p,"sm")+
     '<span class="grow"><span class="nm"><bdi>'+esc(p.name)+'</bdi></span>'+
-    (sub?'<span class="small mut sub">'+sub+'</span>':"")+priceLine+'</span></button>';
+    (sub?'<span class="small mut sub">'+sub+'</span>':"")+priceLine+
+    (dupN>1?'<span class="dup-badge">'+dupN+' نسخ من نفس المنتج</span>':"")+
+    '</span></button>';
 }
 function renderResultRows(el, rows){
   return cheapestPrices(rows).then(function(best){
-    el.innerHTML=rows.map(function(p){ return resultRowHTML(p, best[p.id]); }).join("");
+    /* النسخ بنفس الاسم المطبَّع والحجم وسعر الوحدة تتلم في سطر واحد */
+    var groups=[], byKey={};
+    rows.forEach(function(p){
+      var b=best[p.id];
+      var key=(p._dupKey&&p._dupCount>1)
+        ? p._dupKey+"|"+(b?Number(b.unit_price||b.price):"none") : null;
+      if(key && byKey[key]){ byKey[key]._groupIds.push(p.id); return; }
+      var row=Object.assign({},p,{_groupIds:[p.id]});
+      if(key) byKey[key]=row;
+      groups.push(row);
+    });
+    el.innerHTML=groups.map(function(p){
+      return resultRowHTML(p, best[p.id], p._groupIds.length);
+    }).join("");
     el.querySelectorAll("[data-pid]").forEach(function(b){
-      b.addEventListener("click", function(){ openProduct(b.dataset.pid); });
+      b.addEventListener("click", function(){
+        if(b.dataset.pids) openProductGroup(b.dataset.pids.split(","));
+        else openProduct(b.dataset.pid);
+      });
     });
     hydrateImages(el);
   });
@@ -1166,7 +1372,12 @@ function fillRelated(baseList, excludeIds, uid){
   var el=document.getElementById("relatedList-"+uid); if(!el) return;
   fetchRelated(baseList, excludeIds, 8).then(function(rows){
     if(!rows.length){ el.innerHTML=emptyHTML("مفيش منتجات قريبة لسه",""); return; }
-    return renderResultRows(el, rows);
+    return cheapestPrices(rows).then(function(best){
+      rows.sort(function(a,b){
+        return (best[a.id]?0:1)-(best[b.id]?0:1);
+      });
+      return renderResultRows(el, rows);
+    });
   }).catch(function(e){ el.innerHTML=errHTML(e); });
 }
 function bindNameSearch(input, resultsEl){
@@ -1177,10 +1388,45 @@ function bindNameSearch(input, resultsEl){
       ? '<div class="card"><div class="small mut">اكتب حرفين على الأقل…</div></div>' : "";
       return; }
     resultsEl.innerHTML=loadingHTML();
-    searchProducts(q,30).then(function(rows){
+    searchProducts(q,60).then(function(rows){
       if(my!==seq) return;
       if(!rows.length){
-        resultsEl.innerHTML=emptyHTML("مفيش منتج بالاسم ده","جرّب كلمة أقصر أو اسم العلامة، أو امسح الباركود.");
+        var words=q.split(/\s+/).filter(Boolean);
+        var shorter=words.length>1 ? words.slice(0,-1).join(" ") : words[0].slice(0,Math.max(2,words[0].length-1));
+        var chainHit=(state.chains||[]).filter(function(c){
+          return normAr(q).indexOf(normAr(c.name))>=0;
+        })[0];
+        resultsEl.innerHTML='<div class="card stack">'+
+          '<div class="b16">مفيش منتج بالاسم ده بالظبط</div>'+
+          '<div class="small mut">دي أقرب نتائج لقيناها، أو جرّب كلمة أقصر.</div>'+
+          '<div class="stack" id="suggestRows">'+loadingHTML()+'</div>'+
+          '<button class="btn" id="btnShorter">ابحث بكلمة أقصر: '+esc(shorter)+'</button>'+
+          (chainHit?'<button class="btn" id="btnChainWord">ابحث باسم السلسلة: '+esc(chainHit.name)+'</button>':"")+
+          '<button class="btn" id="btnBarcodeInstead">اكتب الباركود بدل الاسم</button></div>';
+        var bs=$("#btnShorter");
+        if(bs) bs.addEventListener("click", function(){ input.value=shorter; run(); });
+        var bc=$("#btnChainWord");
+        if(bc) bc.addEventListener("click", function(){ input.value=chainHit.name; run(); });
+        var bb=$("#btnBarcodeInstead");
+        if(bb) bb.addEventListener("click", function(){ openFind("barcode"); });
+        rpc("search_suggestions",{p_query:q}).then(function(sug){
+          if(my!==seq) return;
+          var el=$("#suggestRows"); if(!el) return;
+          if(!sug || !sug.length){
+            el.innerHTML='<div class="small mut">مفيش نتائج قريبة كمان. امسح الباركود أو سجّل سعر المنتج من الرف.</div>';
+            return;
+          }
+          renderResultRows(el, sug.map(function(r){
+            var p={id:r.id,name:r.name,brand:r.brand,size_value:r.size_value,
+              size_unit:r.size_unit,barcode:r.barcode,category:r.category,
+              image_url:r.image_url,_rank:3};
+            if(r.has_current_price) p._best={price:r.cheapest_price,
+              source_type:r.cheapest_source_type,chain_name:r.cheapest_chain_name,
+              observed_at:r.cheapest_observed_at,category:r.category,
+              unit_price:null,unit_basis:null,branch_name:""};
+            return p;
+          }));
+        }).catch(function(){});
         return;
       }
       var main=document.createElement("div"); main.className="stack";
@@ -1241,9 +1487,25 @@ function nearestRow(elig){
     .sort(function(a,b){ return a.distM-b.distM || Number(a.row.price)-Number(b.row.price); });
   return withDist.length?withDist[0]:null;
 }
-function prodTopHTML(elig){
+function nearestBranchCard(product){
+  if(!state.gps || !state.branches.length) return "";
+  var near=state.branches.slice().sort(function(a,b){
+    return distM(state.gps,a)-distM(state.gps,b);
+  })[0];
+  if(!near) return "";
+  return '<div class="card stack"><div class="b14">أقرب فرع معتمد ليك: '+
+    esc(near.chain_name)+' — '+esc(near.name)+'</div>'+
+    '<div class="small mut">على بُعد '+fmtDist(distM(state.gps,near))+
+    ' · مفيش سعر رف مسجل هنا للمنتج ده لسه.</div>'+
+    '<button class="btn primary" id="regShelfHere">سجّل السعر من الفرع ده</button></div>';
+}
+function prodTopHTML(elig, product){
   if(!elig.length)
-    return '<div class="note-card" style="margin-bottom:12px;">مفيش سعر ساري للمنتج ده دلوقتي، فمفيش سعر مرشح ولا أقرب فرع.</div>';
+    return '<div class="note-card" style="margin-bottom:12px;">مفيش سعر ساري للمنتج ده دلوقتي، فمفيش سعر مرشح.</div>'+
+      '<h3 class="sec">الأقرب ليك</h3>'+
+      (state.gps ? nearestBranchCard(product)
+        : '<div class="card"><div class="small mut" style="margin-bottom:8px;">فعّل موقعك عشان نوريك أقرب فرع معتمد ومسافته، وتقدر تسجل السعر من هناك.</div>'+
+          '<button class="btn primary" id="enableGps">فعّل موقعك</button></div>');
   var rec=recommendedRow(elig), near=nearestRow(elig);
   var html='<h3 class="sec" style="margin-top:0;">السعر المرشح</h3>';
   html+=priceCardHTML(rec.row,{distM:rec.distM});
@@ -1256,20 +1518,30 @@ function prodTopHTML(elig){
     if(rec.row===near.row)
       html+='<div class="small mut" style="margin-top:6px;">وهو نفسه السعر المرشح.</div>';
   } else if(state.gps){
-    html+='<div class="note-card">مفيش سعر فرع ساري للمنتج ده — الأسعار السارية المتاحة أونلاين أو نشرة بس، ومش هنمثلها كفرع قريب منك.</div>';
+    html+='<div class="note-card" style="margin-bottom:8px;">مفيش سعر رف ساري للمنتج ده في فرع — الأسعار السارية المتاحة أونلاين أو نشرة بس، ومش هنمثلها كفرع قريب منك.</div>'+
+      nearestBranchCard(product);
   } else {
     html+='<div class="card"><div class="small mut" style="margin-bottom:8px;">فعّل موقعك عشان نوريك أقرب فرع عنده سعر ساري للمنتج ده ومسافته منك.</div>'+
       '<button class="btn primary" id="enableGps">فعّل موقعك</button></div>';
   }
   return html;
 }
-function wireProdTop(elig){
+function wireProdTop(elig, product){
+  var reg=$("#regShelfHere");
+  if(reg) reg.addEventListener("click", function(){
+    if(product){ state.shelfProduct=product; state.shelfBarcode=product.barcode; }
+    var near=state.branches.slice().sort(function(a,b){
+      return distM(state.gps,a)-distM(state.gps,b);
+    })[0];
+    if(near) state.shelfBranch=near.id;
+    go("shelf");
+  });
   var btn=$("#enableGps");
   if(btn) btn.addEventListener("click", function(){
     btn.disabled=true; btn.textContent="بنحدد موقعك…";
     getGPS().then(function(g){
       if(!g) toast("الموقع مش متاح، فعّله من إعدادات المتصفح وجرّب تاني");
-      var el=$("#prodTop"); if(el){ el.innerHTML=prodTopHTML(elig); wireProdTop(elig); }
+      var el=$("#prodTop"); if(el){ el.innerHTML=prodTopHTML(elig, product); wireProdTop(elig, product); }
       var list=$("#prodPriceList");
       if(list) list.innerHTML=prodListHTML(elig, state.prodRestRows||[]);
     });
@@ -1322,7 +1594,7 @@ function openProduct(pid){
     var html='<div class="row" style="align-items:flex-start;margin-bottom:12px;">'+prodImgHTML(p,"lg")+
       '<div class="grow" style="min-width:0;"><h2 class="stitle" style="margin:0 0 4px;">'+esc(p.name)+'</h2>'+
       '<div class="small mut">'+(p.brand?'<bdi>'+esc(p.brand)+'</bdi> · ':'')+sizeLabel(p)+(p.barcode?' · باركود <span class="num">'+esc(p.barcode)+'</span>':'')+'</div></div></div>';
-    html+='<div id="prodTop">'+prodTopHTML(elig)+'</div>';
+    html+='<div id="prodTop">'+prodTopHTML(elig, p)+'</div>';
     if(elig.length || restRows.length){
       html+='<h3 class="sec">كل الأسعار من الأرخص للأغلى</h3>'+
         '<div class="stack" id="prodPriceList">'+prodListHTML(elig,restRows)+'</div>';
@@ -1340,10 +1612,12 @@ function openProduct(pid){
         return '<button class="btn" data-report="'+i+'">بلّغ: '+esc(priceTitle(x))+' (<span class="num">'+fmt(x.price)+'</span> ج)</button>';
       }).join("")+'</div><div id="reportNote"></div>';
     }
+    html+='<div id="dupCopies"></div>';
     html+=relatedHTML("prod");
     $("#productBody").innerHTML=html;
-    wireProdTop(elig);
+    wireProdTop(elig, p);
     fillRelated([p],[p.id],"prod");
+    fillDupCopies(p);
     $("#addToList").addEventListener("click", function(){ addToList(p); toast("اتضاف للقايمة"); });
     $("#shelfFromProd").addEventListener("click", function(){
       state.shelfProduct=p; state.shelfBarcode=p.barcode; go("shelf");
@@ -1353,6 +1627,65 @@ function openProduct(pid){
         var row=rows.filter(function(x){return x.branch_id && priceComplete(x);})[Number(b.dataset.report)];
         reportPrice(row, p);
       });
+    });
+  }).catch(function(e){ $("#productBody").innerHTML=errHTML(e); });
+}
+function fillDupCopies(p){
+  var el=$("#dupCopies"); if(!el) return;
+  searchProducts(p.name, 30).then(function(rows){
+    var mine=rows.filter(function(r){return r.id===p.id;})[0];
+    if(!mine || !mine._dupKey) return;
+    var copies=rows.filter(function(r){
+      return r.id!==p.id && r._dupKey===mine._dupKey;
+    });
+    if(!copies.length) return;
+    el.innerHTML='<h3 class="sec">نسخ مكررة محتملة</h3>'+
+      '<div class="small mut" style="margin-bottom:8px;">نفس المنتج مسجل أكتر من مرة في الكتالوج. الأسعار اللي فوق من النسخة دي، ودي النسخ التانية بأسعارها:</div>'+
+      '<div class="stack" id="dupCopyRows"></div>';
+    renderResultRows($("#dupCopyRows"), copies);
+  }).catch(function(){});
+}
+/* صفحة واحدة للنسخ المكررة: كل الأسعار من كل النسخ */
+function openProductGroup(ids){
+  if(!ids || ids.length<2){ if(ids&&ids[0]) openProduct(ids[0]); return; }
+  go("product");
+  $("#productBody").innerHTML=loadingHTML();
+  Promise.all(ids.map(function(id){
+    return Promise.all([
+      restImg("products?select=id,name,brand,size_value,size_unit,barcode,category,image_url&id=eq."+id,
+              "products?select=id,name,brand,size_value,size_unit,barcode,category&id=eq."+id),
+      rpc("product_price_comparison",{p_product_id:id})
+    ]);
+  }).concat([loadBranches().catch(function(){})])).then(function(res){
+    var prods=res.slice(0,ids.length).map(function(r){return r[0][0];}).filter(Boolean);
+    var rows=[];
+    res.slice(0,ids.length).forEach(function(r){ rows=rows.concat(r[1]||[]); });
+    if(!prods.length){ $("#productBody").innerHTML=emptyHTML("المنتج مش موجود",""); return; }
+    var p=prods[0]; state.product=p;
+    var elig=rows.filter(priceEligible).sort(function(a,b){
+      return Number(a.price)-Number(b.price);
+    });
+    var minP=elig.length?Number(elig[0].price):null;
+    rows.forEach(function(x){ x.is_cheapest=minP!=null&&priceEligible(x)&&Number(x.price)===minP; });
+    var restRows=rows.filter(function(x){return !priceEligible(x);});
+    state.prodRestRows=restRows;
+    var html='<div class="row" style="align-items:flex-start;margin-bottom:12px;">'+prodImgHTML(p,"lg")+
+      '<div class="grow" style="min-width:0;"><h2 class="stitle" style="margin:0 0 4px;">'+esc(p.name)+'</h2>'+
+      '<div class="small mut">'+(p.brand?'<bdi>'+esc(p.brand)+'</bdi> · ':'')+sizeLabel(p)+'</div>'+
+      '<span class="dup-badge">'+prods.length+' نسخ من نفس المنتج — كل الأسعار هنا</span></div></div>';
+    html+='<div id="prodTop">'+prodTopHTML(elig,p)+'</div>';
+    html+='<h3 class="sec">كل الأسعار من الأرخص للأغلى</h3>'+
+      '<div class="stack" id="prodPriceList">'+prodListHTML(elig,restRows)+'</div>';
+    html+='<div class="stack" style="margin-top:16px;">'+
+      '<button class="btn primary" id="addToList">ضيف للقايمة</button>'+
+      '<button class="btn" id="shelfFromProd">سجّل سعر الرف اللي شايفه</button></div>';
+    html+=relatedHTML("prod");
+    $("#productBody").innerHTML=html;
+    wireProdTop(elig,p);
+    fillRelated([p],ids,"prod");
+    $("#addToList").addEventListener("click",function(){addToList(p);toast("اتضاف للقايمة");});
+    $("#shelfFromProd").addEventListener("click",function(){
+      state.shelfProduct=p; state.shelfBarcode=p.barcode; go("shelf");
     });
   }).catch(function(e){ $("#productBody").innerHTML=errHTML(e); });
 }
@@ -1376,29 +1709,62 @@ function renderBranches(){
   $("#branchList").innerHTML=loadingHTML();
   Promise.all([loadBranches(), getGPS()]).then(function(){
     $("#gpsNote").innerHTML=state.gps
-      ? '<div class="small">المسافات محسوبة من موقعك الحالي.</div>'
-      : '<div class="small mut">الموقع مش متاح، الفروع مرتبة بالاسم. المساهمة بسعر الرف محتاجة موقعك.</div>';
-    if(!state.branches.length){
-      $("#branchList").innerHTML=emptyHTML("لسه مفيش فروع معتمدة","الفروع بتتضاف بإحداثيات موثقة أو باقتراح مستخدم واعتماد المشرف. السلاسل الموجودة: "+state.chains.map(function(c){return c.name;}).join("، "));
-      return;
-    }
-    var rows=state.branches.slice();
-    if(state.gps) rows.sort(function(a,b){return distM(state.gps,a)-distM(state.gps,b);});
-    $("#branchList").innerHTML=rows.map(function(b){
-      var d=state.gps?distM(state.gps,b):null;
-      return '<button class="store-pick'+(b.id===state.branchId?" sel":"")+'" data-branch="'+b.id+'"><span class="grow">'+
-        '<span class="b14">'+esc(b.chain_name)+' — '+esc(b.name)+'</span>'+
-        '<div class="small mut">'+esc(b.city||"")+(d!=null?' · على بُعد <span class="num">'+(d<1000?d+" متر":(d/1000).toFixed(1)+" كم")+'</span>':"")+'</div></span></button>';
-    }).join("");
-    $("#branchList").querySelectorAll("[data-branch]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        state.branchId=btn.dataset.branch;
-        localStorage.setItem("bekam_branch", state.branchId);
-        syncBranchBar(); renderBranches(); toast("اتختار فرعك");
-      });
-    });
+      ? '<div class="small">المسافات محسوبة من موقعك الحالي. الفروع المعتمدة بس هي اللي بتظهر هنا.</div>'
+      : '<div class="small mut">الموقع مش متاح، الفروع مرتبة بالسلسلة والاسم. المساهمة بسعر الرف محتاجة موقعك.</div>';
+    drawBranchList();
   }).catch(function(e){ $("#branchList").innerHTML=errHTML(e); });
 }
+function drawBranchList(){
+  var q=normAr(($("#branchSearch")||{}).value||"");
+  if(!state.branches.length){
+    $("#branchList").innerHTML=emptyHTML("لسه مفيش فروع معتمدة",
+      "الفروع بتتضاف بإحداثيات موثقة أو باقتراح مستخدم واعتماد المشرف.");
+    return;
+  }
+  var rows=state.branches.filter(function(b){
+    if(!q) return true;
+    var hay=normAr(b.chain_name+" "+b.name+" "+(b.city||""));
+    return q.split(" ").every(function(w){ return hay.indexOf(w)>=0; });
+  });
+  if(!rows.length){
+    $("#branchList").innerHTML=emptyHTML("مفيش فرع بالاسم ده","جرّب اسم السلسلة أو المنطقة.");
+    return;
+  }
+  var groups={}, order=[];
+  rows.forEach(function(b){
+    if(!groups[b.chain_name]){ groups[b.chain_name]=[]; order.push(b.chain_name); }
+    groups[b.chain_name].push(b);
+  });
+  order.sort();
+  $("#branchList").innerHTML=order.map(function(chain){
+    var list=groups[chain].slice();
+    if(state.gps) list.sort(function(a,b){return distM(state.gps,a)-distM(state.gps,b);});
+    else list.sort(function(a,b){return a.name<b.name?-1:1;});
+    return '<div class="chain-group">'+esc(chain)+' ('+list.length+' فرع)</div>'+
+      list.map(function(b){
+        var d=state.gps?distM(state.gps,b):null;
+        return '<button class="store-pick'+(b.id===state.branchId?" sel":"")+'" data-branch="'+b.id+'"><span class="grow">'+
+          '<span class="b14">'+esc(b.chain_name)+' — '+esc(b.name)+'</span>'+
+          '<div class="small mut">'+esc(b.city||"")+(d!=null?' · على بُعد '+fmtDist(d):"")+'</div></span></button>';
+      }).join("");
+  }).join("");
+  $("#branchList").querySelectorAll("[data-branch]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.branchId=btn.dataset.branch;
+      localStorage.setItem("bekam_branch", state.branchId);
+      syncBranchBar(); drawBranchList(); toast("اتختار فرعك");
+    });
+  });
+}
+var branchSearchTimer=null;
+document.addEventListener("input", function(e){
+  if(e.target && e.target.id==="branchSearch"){
+    clearTimeout(branchSearchTimer);
+    branchSearchTimer=setTimeout(drawBranchList,200);
+  }
+});
+var btnCloseBranches=$("#btnCloseBranches");
+if(btnCloseBranches) btnCloseBranches.addEventListener("click", function(){ go("home"); });
 function openStore(branchId){
   go("store");
   $("#storeBody").innerHTML=loadingHTML();
@@ -1754,15 +2120,41 @@ function bindPropose(){
 /* ===== العروض ===== */
 function renderOffers(){
   $("#offerList").innerHTML=loadingHTML();
-  rest("active_offers?select=*&order=ends_at").then(function(rows){
-    if(!rows.length){ $("#offerList").innerHTML=emptyHTML("مفيش عروض سارية دلوقتي","العروض المعلنة هتظهر هنا بمصدرها وتاريخ انتهائها."); return; }
-    $("#offerList").innerHTML=rows.map(function(o){
-      return '<button class="offer-card" data-pid="'+o.product_id+'"><div class="offer-top">'+prodImgHTML({id:o.product_id,name:o.product_name,image_url:o.image_url})+'<span class="grow">'+
-        '<span class="b14">'+esc(o.product_name)+'</span>'+
-        '<div class="chipsrow">'+srcChip("offer")+'</div>'+
-        '<div class="date-line">'+esc(o.chain_name)+' · من '+dateAr(o.starts_at)+' لـ '+dateAr(o.ends_at)+'</div>'+
-        (o.source_note?'<div class="small mut">'+esc(o.source_note)+'</div>':"")+
-        '</span><span class="pricebox"><span class="big24 num">'+fmt(o.offer_price)+'</span><div class="small mut">جنيه</div></span></div></button>';
+  Promise.all([rpc("current_offers",{}), rpc("offers_status",{}).catch(function(){return null;})])
+  .then(function(res){
+    var rows=res[0]||[], status=res[1];
+    if(!rows.length){
+      var last=status&&status.last_ended_at
+        ? "آخر عروض انتهت في "+dateAr(status.last_ended_at)+". "
+        : "";
+      $("#offerList").innerHTML=emptyHTML("مفيش عروض سارية دلوقتي",
+        last+"العروض بتتحدّث كل يوم الصبح، وأي نشرة عروض جديدة هتظهر هنا بمصدرها وتاريخ انتهائها.");
+      return;
+    }
+    /* تجميع بالسلسلة والنوع مع العدد، والمجموعات الأقرب انتهاءً الأول */
+    var groups=[], byKey={};
+    rows.forEach(function(o){
+      var k=o.kind+"|"+o.chain_name;
+      if(!byKey[k]){ byKey[k]={kind:o.kind,chain:o.chain_name,items:[],ends:o.ends_at}; groups.push(byKey[k]); }
+      byKey[k].items.push(o);
+      if(o.ends_at && (!byKey[k].ends || o.ends_at<byKey[k].ends)) byKey[k].ends=o.ends_at;
+    });
+    groups.sort(function(a,b){ return String(a.ends||"9999")<String(b.ends||"9999")?-1:1; });
+    $("#offerList").innerHTML=groups.map(function(g){
+      return '<h3 class="sec" style="margin-top:8px;">'+esc(g.chain)+' — '+
+        (g.kind==="flyer"?"نشرة عروض":"عرض معلن")+' ('+g.items.length+')'+
+        (g.ends?' <span class="small mut">· سارية لحد '+dateAr(g.ends)+'</span>':"")+'</h3>'+
+        '<div class="stack">'+g.items.map(function(o){
+          return '<button class="offer-card" data-pid="'+o.product_id+'"><div class="offer-top">'+
+            prodImgHTML({id:o.product_id,name:o.product_name,image_url:o.image_url})+
+            '<span class="grow"><span class="b14">'+esc(o.product_name)+'</span>'+
+            '<div class="chipsrow">'+srcChip(o.kind)+'</div>'+
+            '<div class="date-line">'+esc(o.chain_name)+' · من '+dateAr(o.starts_at)+
+            (o.ends_at?' لـ '+dateAr(o.ends_at):"")+'</div>'+
+            (o.unit_price!=null?'<div class="unit-line">سعر الوحدة: <span class="num">'+fmt(o.unit_price)+'</span> ج / '+unitLabel(o.unit_basis)+'</div>':"")+
+            (o.source_note?'<div class="small mut">'+esc(o.source_note)+'</div>':"")+
+            '</span><span class="pricebox"><span class="big24 num">'+fmt(o.price)+'</span><div class="small mut">جنيه</div></span></div></button>';
+        }).join("")+'</div>';
     }).join("");
     $("#offerList").querySelectorAll("[data-pid]").forEach(function(b){
       b.addEventListener("click", function(){ openProduct(b.dataset.pid); });
@@ -1826,7 +2218,7 @@ function renderList(){
   }
   emptyEl.style.display="none";
   itemsEl.innerHTML=state.list.map(function(i,idx){
-    return '<div class="card row">'+prodImgHTML(i,"sm")+'<div class="grow" style="min-width:0;"><div class="b14">'+esc(i.name)+'</div></div>'+
+    return '<div class="card row">'+prodImgHTML(i,"sm")+'<div class="grow" style="min-width:0;"><div class="b14">'+esc(i.name)+'</div><div id="listPrice-'+idx+'"></div></div>'+
       '<div class="qty"><button data-dec="'+idx+'" aria-label="قلل">−</button><span class="n num">'+i.quantity+'</span><button data-inc="'+idx+'" aria-label="زود">+</button></div>'+
       '<button class="btn ghost" data-del="'+idx+'">شيل</button></div>';
   }).join("");
@@ -1835,47 +2227,103 @@ function renderList(){
   itemsEl.querySelectorAll("[data-del]").forEach(function(b){ b.addEventListener("click",function(){ state.list.splice(Number(b.dataset.del),1); saveList(); renderList(); }); });
   hydrateImages(itemsEl);
 
-  if(!state.user){
-    $("#listTotals").innerHTML='<div class="small">القايمة محفوظة على جهازك. <b>سجّل دخولك</b> عشان تتحفظ في حسابك ونحسب أرخص فرع مكتمل.</div>';
-    $("#splitBox").innerHTML=""; return;
-  }
+  /* مقارنة القايمة من نفس أسعار صفحة المنتج المنشورة السارية،
+     أونلاين ونشرة داخلين مع تمييز النوع — للزائر والمسجل على السواء */
   $("#listTotals").innerHTML=loadingHTML(); $("#splitBox").innerHTML="";
-  syncListToServer();
-  setTimeout(function(){
-    if(!state.serverListId){ $("#listTotals").innerHTML=emptyHTML("لسه بنجهز قايمتك","افتح القايمة تاني بعد ثواني."); return; }
-    Promise.all([
-      rpc("list_branch_totals",{p_list_id:state.serverListId}),
-      rpc("list_best_pair",{p_list_id:state.serverListId}),
-      rpc("list_best_pair_items",{p_list_id:state.serverListId})
-    ]).then(function(r){
-      /* إجمالي القايمة للفروع الحقيقية بس — الفرع الوهمي «أونلاين» برّه */
-      var totals=(r[0]||[]).filter(function(t){ return !isPseudoBranchName(t.branch_name); }),
-          pair=r[1]&&r[1][0], pairItems=r[2]||[];
-      var pairOnline=pairItems.some(function(i){
-        return i.source_type==="chain_online" || isPseudoBranchName(i.branch_name); });
-      if(!totals.length){
-        $("#listTotals").innerHTML=emptyHTML("لسه مفيش أسعار منشورة لأصناف قايمتك","المقارنة بتظهر لما تتسجل أسعار طازجة في الفروع.");
+  var ids=state.list.map(function(i){return i.product_id;});
+  rest("prices?select=product_id,price,unit_price,unit_basis,source_type,observed_at,valid_until,branch_id,branches(name,chains(name))"+
+       "&status=eq.published&product_id=in.("+ids.join(",")+")&order=price.asc&limit=1000")
+  .then(function(rows){
+    var elig=(rows||[]).map(function(r){
+      var b=r.branches||{};
+      return {product_id:r.product_id,price:r.price,unit_price:r.unit_price,
+        unit_basis:r.unit_basis,source_type:r.source_type,
+        observed_at:r.observed_at,valid_until:r.valid_until,
+        branch_id:r.branch_id,branch_name:b.name||"",
+        chain_name:(b.chains&&b.chains.name)||""};
+    }).filter(priceEligible);
+    /* لكل صنف: أرخص سعر ومصدره ونوعه وتاريخه والفرق عن أغلى مصدر */
+    state.list.forEach(function(item,idx){
+      var mine=elig.filter(function(x){return x.product_id===item.product_id;})
+        .sort(function(a,b){return Number(a.price)-Number(b.price);});
+      var el=document.getElementById("listPrice-"+idx);
+      if(!el) return;
+      if(!mine.length){
+        el.innerHTML='<span class="res-noprice">لسه مفيش سعر منشور ساري للصنف ده</span>';
         return;
       }
-      $("#listTotals").innerHTML='<div class="b16" style="margin-bottom:6px;">تكلفة القايمة في كل فرع</div>'+
-        '<div class="small mut" style="margin-bottom:8px;">ادعاء التوفير للفروع المكتملة بس. الفرع الناقص بيظهر بتغطيته من غير مقارنة.</div>'+
-        totals.map(function(t){
-          return '<div class="total-row"><div class="grow"><div class="b14">'+esc(t.chain_name)+' — '+esc(t.branch_name)+'</div>'+
-          '<div class="small mut">تغطية '+t.covered+'/'+t.total_items+(t.is_complete?' · <span class="chip best">مكتمل</span>':"")+'</div></div>'+
-          '<div class="b16 num">'+fmt(t.total_cost)+' ج</div></div>';
-        }).join("");
-      if(pair && pairItems.length && pairOnline){
-        $("#splitBox").innerHTML='<div class="note-card">أفضل تقسيمة مخفية دلوقتي لأنها اعتمدت على سعر أونلاين أو نشرة على مستوى السلسلة، وإجمالي القايمة بيتحسب بأسعار الفروع الحقيقية بس.</div>';
-      } else if(pair && pairItems.length){
-        $("#splitBox").innerHTML='<div class="card"><div class="b16">أفضل تقسيمة: <span class="num">'+fmt(pair.total_cost)+'</span> ج</div>'+
-          pairItems.map(function(i){
-            return '<div class="total-row"><div class="grow"><div class="b14">'+esc(i.product_name)+' × '+i.quantity+'</div>'+
-            '<div class="small mut">من '+esc(i.branch_name)+' · '+srcChip(i.source_type)+' '+dateAr(i.observed_at)+'</div></div>'+
-            '<div class="b14 num">'+fmt(i.line_cost)+' ج</div></div>';
-          }).join("")+'</div>';
-      }
-    }).catch(function(e){ $("#listTotals").innerHTML=errHTML(e); });
-  },900);
+      var lo=mine[0], hi=mine[mine.length-1];
+      el.innerHTML='<span class="res-price">أرخص سعر: <span class="num">'+fmt(lo.price)+
+        '</span> ج<span class="src"> · '+esc(priceTitle(lo))+' · '+
+        esc(SRC[lo.source_type]?SRC[lo.source_type].label:lo.source_type)+' · '+
+        dateAr(lo.observed_at)+
+        (mine.length>1?' · أغلى مصدر <span class="num">'+fmt(hi.price)+
+          '</span> ج (فرق <span class="num">'+fmt(hi.price-lo.price)+'</span> ج)':"")+
+        '</span></span>';
+    });
+    /* إجماليات حسب الفرع/المصدر: الفرع الحقيقي لوحده، وأونلاين ونشرة
+       كمصدر سلسلة متسمي بنوعه — ادعاء التوفير للمكتمل بس */
+    var totals={};
+    elig.forEach(function(x){
+      var pseudo=isPseudoBranchName(x.branch_name);
+      var key=x.branch_id+"|"+(pseudo?x.source_type:"shelf");
+      if(!totals[key]) totals[key]={branch_id:x.branch_id,
+        branch_name:x.branch_name,chain_name:x.chain_name,
+        source_type:pseudo?x.source_type:"shelf",is_chain_source:pseudo,
+        items:{}};
+      var cur=totals[key].items[x.product_id];
+      if(!cur || Number(x.price)<Number(cur.price)) totals[key].items[x.product_id]=x;
+    });
+    var totalRows=Object.keys(totals).map(function(k){
+      var t=totals[k], covered=0, cost=0;
+      state.list.forEach(function(item){
+        var x=t.items[item.product_id];
+        if(x){ covered++; cost+=Number(x.price)*Number(item.quantity); }
+      });
+      return {branch_name:t.branch_name,chain_name:t.chain_name,
+        source_type:t.source_type,is_chain_source:t.is_chain_source,
+        covered:covered,total_items:state.list.length,
+        is_complete:covered===state.list.length,total_cost:cost};
+    }).sort(function(a,b){
+      return (b.is_complete-a.is_complete)||(a.total_cost-b.total_cost);
+    });
+    if(!totalRows.length){
+      $("#listTotals").innerHTML=emptyHTML("لسه مفيش أسعار منشورة سارية لأصناف قايمتك",
+        "المقارنة بتظهر لما يبقى فيه سعر أونلاين أو نشرة أو رف ساري لأي صنف.");
+      return;
+    }
+    $("#listTotals").innerHTML='<div class="b16" style="margin-bottom:6px;">تكلفة القايمة حسب المصدر</div>'+
+      '<div class="small mut" style="margin-bottom:8px;">ادعاء التوفير للمصدر المكتمل بس. الناقص بيظهر بتغطيته من غير مقارنة. الأونلاين والنشرة متسميين بنوعهم ومش فروع شراء.</div>'+
+      totalRows.map(function(t){
+        var title=t.is_chain_source
+          ? esc(t.chain_name)+" — "+esc(SRC[t.source_type]?SRC[t.source_type].label:t.source_type)
+          : esc(t.chain_name)+" — "+esc(t.branch_name);
+        return '<div class="total-row"><div class="grow"><div class="b14">'+title+'</div>'+
+        '<div class="small mut">تغطية '+t.covered+'/'+t.total_items+
+        (t.is_complete?' · <span class="chip best">مكتمل</span>':"")+'</div></div>'+
+        '<div class="b16 num">'+fmt(t.total_cost)+' ج</div></div>';
+      }).join("");
+    /* أفضل تقسيمة على فرعين حقيقيين للمسجل (قايمته على السيرفر) */
+    if(state.user){
+      syncListToServer();
+      setTimeout(function(){
+        if(!state.serverListId) return;
+        Promise.all([rpc("list_best_pair",{p_list_id:state.serverListId}),
+                     rpc("list_best_pair_items",{p_list_id:state.serverListId})])
+        .then(function(r){
+          var pair=r[0]&&r[0][0], pairItems=r[1]||[];
+          if(pair && pairItems.length){
+            $("#splitBox").innerHTML='<div class="card"><div class="b16">أفضل تقسيمة على فرعين: <span class="num">'+fmt(pair.total_cost)+'</span> ج</div>'+
+              pairItems.map(function(i){
+                return '<div class="total-row"><div class="grow"><div class="b14">'+esc(i.product_name)+' × '+i.quantity+'</div>'+
+                '<div class="small mut">من '+esc(i.branch_name)+' · '+srcChip(i.source_type)+' '+dateAr(i.observed_at)+'</div></div>'+
+                '<div class="b14 num">'+fmt(i.line_cost)+' ج</div></div>';
+              }).join("")+'</div>';
+          }
+        }).catch(function(){});
+      },900);
+    }
+  }).catch(function(e){ $("#listTotals").innerHTML=errHTML(e); });
 }
 
 /* ===== سعر الرف ===== */
@@ -1886,6 +2334,24 @@ function renderShelf(){
   if(!state.user){
     gate.innerHTML='<div class="note-card" style="margin-bottom:12px;">المساهمة بسعر الرف محتاجة حساب عشان النقاط والتأكيدات. <button class="btn ghost" id="gateLogin">سجّل دخولك من حسابي</button></div>';
     var gl=$("#gateLogin"); if(gl) gl.addEventListener("click", function(){ go("account"); });
+  } else if(!state.user.email_confirmed_at){
+    gate.innerHTML='<div class="note-card" style="margin-bottom:12px;">'+
+      '<b>لازم تأكد بريدك الإلكتروني الأول قبل تسجيل سعر.</b> '+
+      'التصفح والمقارنة والبحث شغالين عادي، لكن تسجيل الأسعار مقفول لحد التأكيد عشان المساهمات تبقى من حسابات حقيقية. '+
+      'افتح رسالة التأكيد اللي على إيميلك ودوس رابط التأكيد.'+
+      '<button class="btn ghost" id="gateResend">ابعت رسالة التأكيد تاني</button>'+
+      '<div id="gateResendNote"></div></div>';
+    var gr=$("#gateResend");
+    if(gr) gr.addEventListener("click", function(){
+      api("/auth/v1/resend",{method:"POST",body:{type:"signup",email:state.user.email}})
+      .then(function(){
+        var n=$("#gateResendNote");
+        if(n) n.innerHTML='<div class="ok-note">بعتنا رسالة تأكيد جديدة، شوف إيميلك.</div>';
+      }).catch(function(e){
+        var n=$("#gateResendNote");
+        if(n) n.innerHTML='<div class="err-note">'+esc(arabicError(e))+'</div>';
+      });
+    });
   } else gate.innerHTML="";
   $("#shelfStores").innerHTML=loadingHTML();
   Promise.all([loadBranches(), getGPS()]).then(function(){
@@ -1896,7 +2362,12 @@ function renderShelf(){
         if(state.gps) state.shelfBranch=state.branches.slice().sort(function(a,b){return distM(state.gps,a)-distM(state.gps,b);})[0].id;
         else state.shelfBranch=state.branchId||state.branches[0].id;
       }
-      $("#shelfStores").innerHTML=state.branches.map(function(b){
+      var shelfRows=state.branches.slice();
+      if(state.gps) shelfRows.sort(function(a,b){return distM(state.gps,a)-distM(state.gps,b);});
+      shelfRows=shelfRows.slice(0,12);
+      $("#shelfStores").innerHTML=
+        '<div class="small mut">أقرب الفروع المعتمدة ليك — اختار الفرع اللي انت فيه فعلاً:</div>'+
+        shelfRows.map(function(b){
         var d=state.gps?distM(state.gps,b):null;
         return '<button class="store-pick'+(b.id===state.shelfBranch?" sel":"")+'" data-ss="'+b.id+'"><span class="grow">'+
           '<span class="b14">'+esc(b.chain_name)+' — '+esc(b.name)+'</span>'+
@@ -1906,11 +2377,26 @@ function renderShelf(){
         btn.addEventListener("click", function(){ state.shelfBranch=btn.dataset.ss; renderShelf(); });
       });
       var sel=state.branches.filter(function(b){return b.id===state.shelfBranch;})[0];
-      $("#shelfDistNote").innerHTML = state.gps && sel
-        ? (distM(state.gps,sel)<=100
-            ? '<div class="ok-note">انت جوه 100 متر من الفرع، تقدر تسجل.</div>'
-            : '<div class="err-note">انت أبعد من 100 متر عن الفرع ده، التسجيل هيترفض لحد ما تقرب.</div>')
-        : '<div class="err-note">محتاجين موقعك عشان نتأكد إنك عند الفرع.</div>';
+      if(state.gps && sel){
+        var dSel=distM(state.gps,sel);
+        $("#shelfDistNote").innerHTML = dSel<=100
+          ? '<div class="ok-note">انت على بُعد '+dSel+' متر من الفرع (جوه 100 متر)، تقدر تسجل. السعر مش هيتنشر قبل تأكيدين من شخصين مختلفين غيرك.</div>'
+          : '<div class="err-note">انت على بُعد '+dSel+' متر من الفرع ده، والتسجيل لازم يكون من جوه 100 متر. قرّب من الفرع وجرّب تاني.</div>'+
+            '<button class="btn" id="btnRetryGps" style="margin-top:8px;">حدّث موقعي وجرّب تاني</button>';
+      } else {
+        $("#shelfDistNote").innerHTML='<div class="note-card" style="margin-top:8px;">'+
+          '<b>محتاجين موقعك عشان نتأكد إنك عند الفرع فعلاً</b> — دي حماية من تسجيل أسعار من البيت. '+
+          'بنستخدم موقعك لحظة التسجيل بس للتحقق من المسافة (100 متر)، ومش بنتتبعك بعدها. '+
+          'السعر مش هيتنشر قبل تأكيدين من شخصين مختلفين غيرك.'+
+          '<div class="small mut" style="margin-top:6px;">'+esc(gpsErrorText())+'</div>'+
+          '<button class="btn primary" id="btnRetryGps" style="margin-top:8px;">فعّل الموقع وجرّب تاني</button></div>';
+      }
+      var rg=$("#btnRetryGps");
+      if(rg) rg.addEventListener("click", function(){
+        rg.disabled=true; rg.textContent="بنحدد موقعك…";
+        state.gps=null;
+        getGPS().then(function(){ renderShelf(); });
+      });
     }
     renderShelfProduct();
   }).catch(function(e){ $("#shelfStores").innerHTML=errHTML(e); });
@@ -1973,13 +2459,22 @@ $("#btnSaveShelf").addEventListener("click", function(){
   var errEl=$("#shelfErr"); errEl.innerHTML="";
   function fail(m){ errEl.innerHTML='<div class="err-note">'+esc(m)+'</div>'; }
   if(!state.user){ fail("لازم تسجّل دخولك عشان تساهم بسعر"); go("account"); return; }
+  if(!state.user.email_confirmed_at){
+    fail("لازم تأكد بريدك الإلكتروني الأول قبل تسجيل سعر. التصفح والمقارنة شغالين عادي.");
+    return;
+  }
   if(!state.shelfBranch){ fail("اختار الفرع الأول"); return; }
   var price=Number(state.amount);
   if(!price||price<=0){ fail("اكتب السعر اللي شايفه على الرف"); return; }
   if(!state.shelfProduct && !state.shelfBarcode){ fail("حدد المنتج بالباركود الأول"); return; }
   $("#btnSaveShelf").disabled=true;
   getGPS().then(function(gps){
-    if(!gps) throw new Error("محتاجين موقعك عشان نتأكد إنك عند الفرع");
+    if(!gps) throw new Error(gpsErrorText());
+    var selBranch=state.branches.filter(function(b){return b.id===state.shelfBranch;})[0];
+    if(selBranch){
+      var dNow=distM(gps,selBranch);
+      if(dNow>100) throw new Error("انت على بُعد "+dNow+" متر من الفرع، والتسجيل لازم يكون من جوه 100 متر. قرّب من الفرع وجرّب تاني");
+    }
     return uploadPhoto().then(function(photoPath){
       if(state.shelfProduct){
         return rpc("submit_price",{p_product_id:state.shelfProduct.id,p_branch_id:state.shelfBranch,
@@ -2031,8 +2526,14 @@ function renderAccount(){
       '<div id="authErr"></div>'+
       '<button class="btn primary" id="btnLogin">تسجيل الدخول</button>'+
       '<button class="btn" id="btnRegister">إنشاء حساب</button>'+
-      '<div class="small mut" style="text-align:center;">بإنشاء حسابك انت موافق على <button data-go="legal" style="background:none;border:none;color:var(--green);font-weight:800;text-decoration:underline;padding:4px;min-height:44px;">الخصوصية والشروط</button></div></div>';
+      '<div class="small mut" style="text-align:center;">بإنشاء حسابك انت موافق على <button data-go="legal" style="background:none;border:none;color:var(--green);font-weight:800;text-decoration:underline;padding:4px;min-height:44px;">الخصوصية والشروط</button></div></div>'+
+      '<div class="card" style="margin-top:12px;"><div class="b14" style="margin-bottom:8px;">مظهر التطبيق</div>'+
+      '<div class="theme-seg" id="themeSeg">'+
+      '<button data-theme-set="light">فاتح</button>'+
+      '<button data-theme-set="dark">غامق</button>'+
+      '<button data-theme-set="system">حسب النظام</button></div></div>';
     el.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ go(b.dataset.go); }); });
+    wireThemeSeg();
     $("#btnLogin").addEventListener("click", function(){ authSubmit(false); });
     $("#btnRegister").addEventListener("click", function(){ authSubmit(true); });
     return;
@@ -2057,11 +2558,17 @@ function renderAccount(){
       (p.role==="admin" ? '<button class="admin-entry" id="btnAdminEntry">🛡️ <span class="grow">الأدمن — تحكم ومراقبة</span><span class="cnt" id="adminEntryCnt" hidden></span><span>‹</span></button>' : "")+
       '<div class="stack" style="margin-top:16px;">'+
       '<button class="mini-row" id="accBranch"><span class="grow"><span class="nm">الفرع الحالي</span><div class="small mut" id="accBranchName"></div></span></button>'+
+      '<div class="card"><div class="b14" style="margin-bottom:8px;">مظهر التطبيق</div>'+
+      '<div class="theme-seg" id="themeSeg">'+
+      '<button data-theme-set="light">فاتح</button>'+
+      '<button data-theme-set="dark">غامق</button>'+
+      '<button data-theme-set="system">حسب النظام</button></div></div>'+
       '<button class="mini-row" id="accLegal"><span class="grow"><span class="nm">الخصوصية والشروط</span><div class="small mut">بياناتك، النقاط، وحذف الحساب</div></span></button>'+
       '<button class="btn" id="btnLogout">تسجيل الخروج</button></div>';
     var b=state.branches.filter(function(x){return x.id===state.branchId;})[0];
     $("#accBranchName").textContent=b?branchLabel(b):"لسه مخترتش فرع";
     $("#accBranch").addEventListener("click", function(){ go("branches"); });
+    wireThemeSeg();
     $("#accLegal").addEventListener("click", function(){ go("legal"); });
     $("#btnLogout").addEventListener("click", function(){
       api("/auth/v1/logout",{method:"POST"}).catch(function(){}).then(function(){
@@ -2076,6 +2583,29 @@ function renderAccount(){
         var c=$("#adminEntryCnt"); if(c&&n){ c.textContent=n; c.hidden=false; }
       }).catch(function(){});
     }
+  });
+}
+function currentThemePref(){
+  try{ return localStorage.getItem("bekam_theme")||"system"; }catch(e){ return "system"; }
+}
+function applyTheme(pref){
+  try{
+    if(pref==="dark"||pref==="light"){
+      document.documentElement.dataset.theme=pref;
+      localStorage.setItem("bekam_theme",pref);
+    } else {
+      delete document.documentElement.dataset.theme;
+      localStorage.removeItem("bekam_theme");
+    }
+  }catch(e){}
+  wireThemeSeg();
+}
+function wireThemeSeg(){
+  var seg=$("#themeSeg"); if(!seg) return;
+  var pref=currentThemePref();
+  seg.querySelectorAll("[data-theme-set]").forEach(function(b){
+    b.classList.toggle("sel", b.dataset.themeSet===pref);
+    b.onclick=function(){ applyTheme(b.dataset.themeSet); };
   });
 }
 function showConfirmState(email){
@@ -2290,6 +2820,10 @@ function renderAdmin(){
       admSection("users","👥 مستخدمين")+
       admSection("prices","💰 كل الأسعار")+
       admSection("merge","🔀 دمج منتجات مكررة")+
+      admSection("dupreport","🧬 تقرير المجموعات المكررة")+
+      admSection("import","📥 استيراد أسعار رف CSV")+
+      admSection("quick","⚡ إدخال سعر رف سريع")+
+      admSection("coverage","📍 تغطية أسعار الرف")+
       '<button class="btn" id="admBack">رجوع لحسابي</button>';
     $("#admBack").addEventListener("click", function(){ go("account"); });
     $("#admRefresh").addEventListener("click", function(){ renderAdmin(); });
@@ -2303,6 +2837,10 @@ function renderAdmin(){
     loadAdminUsers();
     loadAdminPrices();
     loadAdminMerge();
+    loadAdminDupReport();
+    loadAdminImport();
+    loadAdminQuick();
+    loadAdminCoverage();
   });
 }
 function admSection(id, title, open){
@@ -2895,6 +3433,237 @@ function loadAdminPrices(){
   run();
 }
 
+
+/* --- تقرير المجموعات المكررة --- */
+function loadAdminDupReport(){
+  var el=$("#adm-dupreport"); if(!el) return;
+  rpc("admin_duplicate_groups",{}).then(function(rows){
+    admBadge("dupreport", rows.length, false);
+    if(!rows.length){
+      el.innerHTML=emptyHTML("مفيش مجموعات مكررة","الكتالوج نضيف من التكرار بالاسم المطبَّع والحجم.");
+      return;
+    }
+    el.innerHTML='<div class="small mut" style="margin-bottom:10px;">'+rows.length+
+      ' مجموعة بنفس الاسم المطبَّع والحجم. ادمج النسخ في النسخة اللي عليها أسعار أكتر.</div>'+
+      rows.map(function(g,gi){
+        var items=(g.products||[]).slice().sort(function(a,b){
+          return (b.published_prices||0)-(a.published_prices||0);
+        });
+        return '<div class="adm-item"><div class="b14">'+esc(items[0].name)+
+          ' <span class="dup-badge">'+g.copies+' نسخ</span></div>'+
+          items.map(function(it,i){
+            return '<div class="meta">'+(i===0?"الباقي: ":"مكرر: ")+esc(it.name)+
+              (it.barcode?' · باركود <span class="num">'+esc(it.barcode)+'</span>':" · من غير باركود")+
+              ' · '+it.published_prices+' سعر منشور'+
+              (it.created_source?' · '+esc(it.created_source):"")+'</div>'+
+              (i>0?'<div class="adm-actions"><button class="btn sm" data-dup-merge="'+gi+':'+i+'">ادمج دي في الباقي</button></div>':"");
+          }).join("")+'</div>';
+      }).join("");
+    el.querySelectorAll("[data-dup-merge]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var parts=btn.dataset.dupMerge.split(":");
+        var g=rows[Number(parts[0])];
+        var items=(g.products||[]).slice().sort(function(a,b){
+          return (b.published_prices||0)-(a.published_prices||0);
+        });
+        if(!confirm("تدمج «"+items[Number(parts[1])].name+"» في «"+items[0].name+"»؟")) return;
+        admBusy(btn, function(){
+          return rpc("admin_merge_products",
+            {p_keep:items[0].id, p_drop:items[Number(parts[1])].id})
+          .then(function(){ toast("الدمج تم"); renderAdmin(); });
+        });
+      });
+    });
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+
+/* --- استيراد CSV أسعار رف --- */
+function parseCsvRows(text){
+  var lines=String(text||"").split(/\r?\n/).filter(function(l){return l.trim();});
+  if(lines.length<2) return {rows:[], error:"الملف محتاج سطر عناوين وصف بيانات واحد على الأقل"};
+  function splitLine(l){
+    var out=[], cur="", inQ=false;
+    for(var i=0;i<l.length;i++){
+      var ch=l[i];
+      if(inQ){
+        if(ch==='"' && l[i+1]==='"'){ cur+='"'; i++; }
+        else if(ch==='"') inQ=false;
+        else cur+=ch;
+      } else if(ch==='"') inQ=true;
+      else if(ch===","||ch===";"||ch==="\t"){ out.push(cur.trim()); cur=""; }
+      else cur+=ch;
+    }
+    out.push(cur.trim());
+    return out;
+  }
+  var head=splitLine(lines[0]).map(function(h){ return normAr(h); });
+  var colMap={};
+  head.forEach(function(h,i){
+    if(/barcode|باركود/.test(h)) colMap.barcode=i;
+    else if(/product|منتج|اسم/.test(h)) colMap.product_name=i;
+    else if(/branch|فرع/.test(h)) colMap.branch_name=i;
+    else if(/unit/.test(h)) colMap.unit_price=i;
+    else if(/price|سعر/.test(h)) colMap.price=i;
+    else if(/date|تاريخ|observed/.test(h)) colMap.observed_at=i;
+    else if(/source|مصدر|صوره|صورة|evidence/.test(h)) colMap.source=i;
+  });
+  if(colMap.price===undefined || (colMap.barcode===undefined && colMap.product_name===undefined)
+     || colMap.branch_name===undefined)
+    return {rows:[], error:"العناوين لازم تشمل: باركود أو اسم المنتج، الفرع، السعر (واختياري: التاريخ، المصدر)"};
+  var rows=lines.slice(1).map(function(l){
+    var cells=splitLine(l), r={};
+    Object.keys(colMap).forEach(function(k){ r[k]=cells[colMap[k]]||""; });
+    if(r.price) r.price=Number(String(r.price).replace(/[^0-9.]/g,""));
+    if(r.observed_at && /^\d{4}-\d{2}-\d{2}$/.test(r.observed_at))
+      r.observed_at=r.observed_at+"T12:00:00+02:00";
+    return r;
+  });
+  return {rows:rows, error:null};
+}
+function loadAdminImport(){
+  var el=$("#adm-import"); if(!el) return;
+  el.innerHTML=
+    '<div class="small mut" style="margin-bottom:10px;">CSV بعناوين: باركود أو اسم المنتج، الفرع (السلسلة — الفرع)، السعر، واختياري التاريخ والمصدر أو رابط الصورة. المعاينة قبل الحفظ، والمرفوض بيترجع بسبب كل صف، والتكرار ممنوع.</div>'+
+    '<div class="fld"><label>ملف CSV</label><input type="file" id="csvFile" accept=".csv,text/csv,text/plain"></div>'+
+    '<div class="fld"><label>أو الصق المحتوى هنا</label>'+
+    '<textarea class="csvbox" id="csvText" placeholder="barcode,branch_name,price,observed_at,source"></textarea></div>'+
+    '<button class="btn" id="csvPreview">معاينة</button>'+
+    '<div id="csvOut" style="margin-top:10px;"></div>';
+  var parsed=null;
+  $("#csvFile").addEventListener("change", function(e){
+    var f=e.target.files[0]; if(!f) return;
+    f.text().then(function(t){ $("#csvText").value=t; });
+  });
+  $("#csvPreview").addEventListener("click", function(){
+    var res=parseCsvRows($("#csvText").value);
+    var out=$("#csvOut");
+    if(res.error){ out.innerHTML='<div class="err-note">'+esc(res.error)+'</div>'; parsed=null; return; }
+    parsed=res.rows;
+    out.innerHTML='<div class="b14" style="margin-bottom:6px;">معاينة: '+parsed.length+' صف</div>'+
+      parsed.slice(0,10).map(function(r,i){
+        return '<div class="meta">'+(i+1)+'. '+esc(r.barcode||r.product_name||"")+
+          ' · '+esc(r.branch_name||"")+' · <span class="num">'+esc(r.price)+'</span> ج'+
+          (r.observed_at?' · '+esc(String(r.observed_at).slice(0,10)):"")+'</div>';
+      }).join("")+
+      (parsed.length>10?'<div class="small mut">…و'+(parsed.length-10)+' صف تاني</div>':"")+
+      '<button class="btn primary" id="csvGo" style="margin-top:10px;">استورد '+parsed.length+' صف</button>'+
+      '<div id="csvReport" style="margin-top:10px;"></div>';
+    $("#csvGo").addEventListener("click", function(){
+      var btn=$("#csvGo");
+      admBusy(btn, function(){
+        return rpc("admin_import_shelf_prices",{p_rows:parsed}).then(function(rep){
+          var html='<div class="ok-note">دخل '+rep.inserted+' من '+rep.total+' صف.</div>';
+          if(rep.rejected && rep.rejected.length){
+            html+='<div class="b14" style="margin-top:8px;">المرفوض ('+rep.rejected.length+'):</div>'+
+              rep.rejected.map(function(x){
+                return '<div class="err-note">صف '+x.row+': '+esc(x.reason)+'</div>';
+              }).join("");
+          }
+          $("#csvReport").innerHTML=html;
+          loadAdminCoverage(); refreshAdminBadges();
+        });
+      });
+    });
+  });
+}
+
+/* --- إدخال يدوي سريع --- */
+function loadAdminQuick(){
+  var el=$("#adm-quick"); if(!el) return;
+  var realBranches=state.branches||[];
+  el.innerHTML=
+    '<div class="small mut" style="margin-bottom:10px;">بحث المنتج + اختيار الفرع + السعر في شاشة واحدة. بيتنشر كمصدر «إدخال مشرف».</div>'+
+    '<div class="fld"><label>المنتج</label><input id="qkQ" placeholder="دور بالاسم أو الباركود"></div>'+
+    '<div id="qkRes"></div><div id="qkPicked"></div>'+
+    '<div class="fld"><label>الفرع</label><select id="qkBranch">'+
+    realBranches.map(function(b){
+      return '<option value="'+b.id+'">'+esc(b.chain_name)+' — '+esc(b.name)+'</option>';
+    }).join("")+'</select></div>'+
+    '<div class="fld"><div class="row2">'+
+    '<input id="qkPrice" inputmode="decimal" placeholder="السعر بالجنيه">'+
+    '<input id="qkDate" type="date"></div></div>'+
+    '<div class="fld"><label>المصدر أو رابط الصورة (اختياري)</label>'+
+    '<input id="qkSource" placeholder="مثال: زيارة فرع / رابط صورة"></div>'+
+    '<button class="btn primary" id="qkGo" disabled>سجّل السعر</button>'+
+    '<div id="qkOut" style="margin-top:10px;"></div>';
+  var picked=null, timer=null;
+  $("#qkQ").addEventListener("input", function(){
+    clearTimeout(timer);
+    var q=$("#qkQ").value.trim();
+    if(q.length<2){ $("#qkRes").innerHTML=""; return; }
+    timer=setTimeout(function(){
+      searchProducts(q,10).then(function(rows){
+        $("#qkRes").innerHTML=rows.map(function(r){
+          return '<div class="adm-item"><div class="row">'+prodImgHTML(r,"sm")+
+            '<div class="grow"><div class="b14">'+esc(r.name)+'</div>'+
+            '<div class="meta">'+esc(r.brand||"")+(r.barcode?' · <span class="num">'+esc(r.barcode)+'</span>':"")+'</div></div>'+
+            '<button class="btn sm" data-qk-pick="'+r.id+'" data-qk-name="'+esc(r.name)+'">اختيار</button></div></div>';
+        }).join("") || emptyHTML("مفيش منتجات مطابقة","");
+        hydrateImages($("#qkRes"));
+        $("#qkRes").querySelectorAll("[data-qk-pick]").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            picked=btn.dataset.qkPick;
+            $("#qkPicked").innerHTML='<span class="chip neutral">اتختار: '+esc(btn.dataset.qkName)+'</span>';
+            $("#qkRes").innerHTML="";
+            $("#qkGo").disabled=false;
+          });
+        });
+      }).catch(function(e){ $("#qkRes").innerHTML=errHTML(e); });
+    },300);
+  });
+  $("#qkGo").addEventListener("click", function(){
+    var price=Number($("#qkPrice").value);
+    if(!picked || !price || price<=0){
+      $("#qkOut").innerHTML='<div class="err-note">اختار منتج واكتب سعر أكبر من صفر</div>';
+      return;
+    }
+    var dateVal=$("#qkDate").value;
+    admBusy($("#qkGo"), function(){
+      return rpc("admin_quick_shelf_price",{
+        p_product_id:picked, p_branch_id:$("#qkBranch").value, p_price:price,
+        p_observed_at:dateVal?dateVal+"T12:00:00+02:00":new Date().toISOString(),
+        p_source:$("#qkSource").value.trim()||null
+      }).then(function(rep){
+        $("#qkOut").innerHTML = rep.inserted
+          ? '<div class="ok-note">اتسجل السعر واتنشر.</div>'
+          : '<div class="err-note">'+esc((rep.rejected&&rep.rejected[0]&&rep.rejected[0].reason)||"ما اتسجلش")+'</div>';
+        if(rep.inserted){ loadAdminCoverage(); refreshAdminBadges(); }
+      });
+    });
+  });
+}
+
+/* --- مؤشر تغطية أسعار الرف --- */
+function loadAdminCoverage(){
+  var el=$("#adm-coverage"); if(!el) return;
+  rpc("admin_shelf_coverage",{}).then(function(c){
+    var cards=[
+      [c.branches_with_shelf_prices+" / "+c.approved_branches,"فرع عنده أسعار رف"],
+      [c.products_with_shelf_prices,"منتج له سعر رف"],
+      [c.shelf_prices_total,"سعر رف منشور"]
+    ];
+    var html='<div class="statgrid">'+cards.map(function(x){
+      return '<div class="card"><div class="v num">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>';
+    }).join("")+'</div>';
+    if(c.barcode_misses && c.barcode_misses.length){
+      html+='<h3 class="sec">باركودات اتطلبت ومش في الكتالوج</h3>'+
+        c.barcode_misses.map(function(m){
+          return '<div class="meta"><span class="num">'+esc(m.barcode)+'</span> · '+
+            m.miss_count+' مرة · آخرها '+dateAr(m.last_seen_at)+'</div>';
+        }).join("");
+    }
+    html+='<h3 class="sec">آخر تحديث لكل فرع</h3>'+
+      (c.per_branch||[]).map(function(b){
+        return '<div class="total-row"><div class="grow"><div class="b14">'+
+          esc(b.chain_name)+' — '+esc(b.branch_name)+'</div>'+
+          '<div class="small mut">'+(b.shelf_prices
+            ? b.shelf_prices+' سعر رف · آخر تحديث '+dateAr(b.last_update)
+            : 'لسه مفيش أسعار رف')+'</div></div></div>';
+      }).join("");
+    el.innerHTML=html;
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+
 /* --- دمج منتجات مكررة --- */
 function loadAdminMerge(){
   var el=$("#adm-merge"); if(!el) return;
@@ -2981,6 +3750,7 @@ scheduleRefresh();
 ensureFreshSession().then(function(){
   loadBranches().then(function(){ syncBranchBar(); }).catch(function(){});
   loadProfile().then(loadServerList).then(function(){ renderHome(); });
+  loadCoverage();
 });
 
 /* ===== تثبيت التطبيق (PWA) ===== */
@@ -2995,18 +3765,28 @@ ensureFreshSession().then(function(){
   var card=document.getElementById("installCard");
   var cardBtn=document.getElementById("btnInstallCard");
   var iosSteps=document.getElementById("iosSteps");
-  function show(){ if(standalone) return; if(topBtn) topBtn.hidden=false; if(card) card.hidden=false; }
+  function show(){
+    if(standalone) return;
+    if(topBtn && (deferred || isIOS)) topBtn.hidden=false;
+    if(card) card.hidden=false;
+  }
   function hide(){ if(topBtn) topBtn.hidden=true; if(card) card.hidden=true; }
   if(standalone){ hide(); return; }
-  if(isIOS){ show(); }
+  show();
   window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferred=e; show(); });
   window.addEventListener("appinstalled",function(){ deferred=null; hide(); });
   function onTap(){
     if(deferred){
       deferred.prompt();
       deferred.userChoice.then(function(c){ if(c && c.outcome==="accepted"){ hide(); } deferred=null; });
-    } else if(isIOS){
-      if(iosSteps) iosSteps.hidden=false;
+    } else {
+      /* مفيش برومبت تثبيت: تعليمات حسب المتصفح بدل الصمت */
+      if(iosSteps){
+        iosSteps.hidden=false;
+        iosSteps.innerHTML = isIOS
+          ? 'على آيفون: دوس زر <b>مشاركة</b> اللي تحت في سفاري، وبعدين اختار <b>«إضافة إلى الشاشة الرئيسية»</b>، وبعدين <b>إضافة</b>.'
+          : 'التثبيت المباشر مش متاح في المتصفح ده دلوقتي. افتح قائمة المتصفح (⋮) واختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>. لو الاختيار مش ظاهر، جرّب كروم على أندرويد أو سفاري على آيفون.';
+      }
       var acc=document.querySelector('[data-tab="account"]');
       if(acc && card && card.offsetParent===null) acc.click();
       if(card) card.scrollIntoView({behavior:"smooth",block:"center"});

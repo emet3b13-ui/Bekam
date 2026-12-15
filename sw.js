@@ -1,5 +1,5 @@
 /* بكام — service worker: app shell only. Supabase API/auth is always network. */
-var CACHE = "bekam-shell-v11";
+var CACHE = "bekam-shell-v12";
 var SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-maskable.svg"];
 
 self.addEventListener("install", function (e) {
