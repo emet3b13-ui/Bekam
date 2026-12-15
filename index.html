@@ -226,9 +226,11 @@ nav.bottom button.sel{color:var(--green);}
 .modetabs{display:flex;gap:8px;margin-bottom:12px;}
 .modetabs button{flex:1;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;}
 .modetabs button.sel{border-color:var(--green);background:var(--chip);color:var(--green);}
-.res-price{font-size:13px;font-weight:800;color:var(--green);margin-top:2px;}
+.res-price{display:block;font-size:13px;font-weight:800;color:var(--green);margin-top:4px;line-height:1.7;}
+.mini-row .sub{display:block;margin-top:2px;line-height:1.7;}
+.mini-row .grow>.small{display:block;margin-top:2px;line-height:1.7;}
 .res-price .src{font-weight:700;color:var(--mut);}
-.res-noprice{font-size:13px;color:var(--mut);margin-top:2px;}
+.res-noprice{display:block;font-size:13px;color:var(--mut);margin-top:4px;}
 button.mini-row{cursor:pointer;}
 main{padding-bottom:170px;}
 .price-row{display:flex;}
@@ -287,7 +289,7 @@ details.acc .acc-body{padding:0 12px 14px;}
     <button class="iconbtn" id="btnAccount" aria-label="حسابي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
   </div>
   <button class="branchbar" id="branchBar">
-    <span class="q">بتشتري فين؟</span>
+    <span class="q">فرعك المختار للشراء:</span>
     <span class="bname" id="branchName">اختار فرعك</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
   </button>
@@ -746,6 +748,9 @@ function isPseudoBranchName(name){ return /أونلاين|اونلاين|online/
 function isPseudoBranch(b){ return !!b && (isPseudoBranchName(b.name) || (b.status && b.status!=="approved")); }
 function priceTitle(p){
   if(isOnline(p)) return "أونلاين — "+(p.chain_name||"");
+  /* النشرة سعر على مستوى السلسلة، مش فرع «أونلاين» الوهمي اللي متسجلة عليه */
+  if(p.source_type==="flyer") return "نشرة عروض — "+(p.chain_name||"");
+  if(p.source_type==="offer") return "عرض معلن — "+(p.chain_name||"");
   return (p.chain_name||"")+" — "+(p.branch_name||"");
 }
 function dateTimeAr(iso){
@@ -823,8 +828,9 @@ function unitLabel(basis){ return basis==="kg"?"كجم":basis==="l"?"لتر":bas
 function priceComplete(p){
   if(!p || p.price==null || !p.chain_name || !p.observed_at ||
      !SRC[p.source_type] || p.unit_price==null || !p.unit_basis) return false;
-  /* الأونلاين والعرض على مستوى السلسلة؛ غيرهم لازم فرع حقيقي باسمه */
-  if(isOnline(p) || p.source_type==="offer") return true;
+  /* الأونلاين والنشرة والعرض أسعار على مستوى السلسلة (متسجلة على فرع
+     وهمي داخلي)؛ سعر الرف وإدخال المشرف لازم فرع حقيقي باسمه */
+  if(isOnline(p) || p.source_type==="offer" || p.source_type==="flyer") return true;
   return !!p.branch_name && !isPseudoBranchName(p.branch_name);
 }
 /* مؤهل للأرخص؟ حالي بقاعدة مصدره: رف لحد 30 يوم، أونلاين 72 ساعة، نشرة قبل انتهائها */
@@ -847,7 +853,9 @@ function priceCardHTML(p, opts){
   var style = stale ? ' style="opacity:.55;"' : '';
   var dateLine = (online
     ? 'اتقرأ من موقع السلسلة: '+dateTimeAr(p.observed_at)
-    : dateAr(p.observed_at)) + ' · ' + ageLabel(p.observed_at);
+    : p.source_type==="flyer"
+      ? 'نشرة من '+dateAr(p.observed_at)+(p.valid_until?' وسارية لحد '+dateAr(p.valid_until):'')
+      : dateAr(p.observed_at)) + ' · ' + ageLabel(p.observed_at);
   var ev = safeImgUrl(p.evidence_ref)
     ? ' · <a href="'+esc(p.evidence_ref)+'" target="_blank" rel="noopener">رابط المصدر</a>' : '';
   return '<div class="price-row'+(online?" online":"")+'"'+style+'><div class="grow">'+
@@ -857,6 +865,7 @@ function priceCardHTML(p, opts){
     '<div class="unit-line">سعر الوحدة: <span class="num">'+fmt(p.unit_price)+'</span> ج / '+unitLabel(p.unit_basis)+'</div>'+
     (oStale?'<div class="small mut">سعر أونلاين أقدم من 3 أيام — برّه المقارنة والأرخص والقايمة.</div>':"")+
     (shelfExpired?'<div class="small mut">سعر رف أقدم من 30 يوم — آخر سعر معروف، برّه المقارنة والأرخص والقايمة.</div>':"")+
+    (stale&&p.source_type==="flyer"?'<div class="small mut">النشرة دي انتهت — آخر سعر معروف، برّه المقارنة والأرخص والقايمة.</div>':"")+
     (opts.distM!=null?'<div class="small mut">على بعد <span class="num">'+fmtDist(opts.distM)+'</span> منك</div>':"")+
     (opts.extra||'')+
     '</div><div class="pricebox"><div class="big24 num">'+fmt(p.price)+'</div><div class="small mut">جنيه</div></div></div>';
@@ -1094,14 +1103,16 @@ function resultRowHTML(p, best){
     var src = isOnline(best) ? "أونلاين — "+best.chain_name
       : best.source_type==="flyer" ? "نشرة عروض — "+best.chain_name
       : "سعر الرف — "+best.chain_name+(best.branch_name?" "+best.branch_name:"");
-    priceLine='<span class="res-price">أرخص سعر: <span class="num">'+fmt(best.price)+'</span> ج '+
-      '<span class="src">· '+esc(src)+' · '+dateAr(best.observed_at)+' · '+ageLabel(best.observed_at)+'</span></span>';
+    priceLine='<span class="res-price">أرخص سعر: <span class="num">'+fmt(best.price)+'</span> ج'+
+      '<span class="src"> · '+esc(src)+' · '+dateAr(best.observed_at)+' · '+ageLabel(best.observed_at)+
+      (best.source_type==="flyer"&&best.valid_until?' · سارية لحد '+dateAr(best.valid_until):'')+'</span></span>';
   } else {
     priceLine='<span class="res-noprice">لا أسعار بعد</span>';
   }
+  var sub=[p.brand?'<bdi>'+esc(p.brand)+'</bdi>':"", sizeLabel(p)].filter(Boolean).join(" · ");
   return '<button class="mini-row" data-pid="'+p.id+'">'+prodImgHTML(p,"sm")+
-    '<span class="grow"><span class="nm">'+esc(p.name)+'</span>'+
-    '<span class="small mut">'+esc(p.brand||"")+' '+sizeLabel(p)+'</span>'+priceLine+'</span></button>';
+    '<span class="grow"><span class="nm"><bdi>'+esc(p.name)+'</bdi></span>'+
+    (sub?'<span class="small mut sub">'+sub+'</span>':"")+priceLine+'</span></button>';
 }
 function renderResultRows(el, rows){
   return cheapestPrices(rows).then(function(best){
@@ -1310,7 +1321,7 @@ function openProduct(pid){
     var hasOnline=rows.some(isOnline);
     var html='<div class="row" style="align-items:flex-start;margin-bottom:12px;">'+prodImgHTML(p,"lg")+
       '<div class="grow" style="min-width:0;"><h2 class="stitle" style="margin:0 0 4px;">'+esc(p.name)+'</h2>'+
-      '<div class="small mut">'+esc(p.brand||"")+' '+sizeLabel(p)+' · باركود <span class="num">'+esc(p.barcode)+'</span></div></div></div>';
+      '<div class="small mut">'+(p.brand?'<bdi>'+esc(p.brand)+'</bdi> · ':'')+sizeLabel(p)+(p.barcode?' · باركود <span class="num">'+esc(p.barcode)+'</span>':'')+'</div></div></div>';
     html+='<div id="prodTop">'+prodTopHTML(elig)+'</div>';
     if(elig.length || restRows.length){
       html+='<h3 class="sec">كل الأسعار من الأرخص للأغلى</h3>'+
@@ -1323,8 +1334,9 @@ function openProduct(pid){
     html+='<div class="stack" style="margin-top:16px;">'+
       '<button class="btn primary" id="addToList">ضيف للقايمة</button>'+
       '<button class="btn" id="shelfFromProd">سجّل سعر الرف اللي شايفه</button></div>';
-    if(rows.length){
-      html+='<h3 class="sec">بلّغ عن سعر غلط</h3><div class="stack">'+rows.filter(function(x){return x.branch_id;}).map(function(x,i){
+    var reportRows=rows.filter(function(x){return x.branch_id && priceComplete(x);});
+    if(reportRows.length){
+      html+='<h3 class="sec">بلّغ عن سعر غلط</h3><div class="stack">'+reportRows.map(function(x,i){
         return '<button class="btn" data-report="'+i+'">بلّغ: '+esc(priceTitle(x))+' (<span class="num">'+fmt(x.price)+'</span> ج)</button>';
       }).join("")+'</div><div id="reportNote"></div>';
     }
@@ -1338,7 +1350,7 @@ function openProduct(pid){
     });
     document.querySelectorAll("[data-report]").forEach(function(b){
       b.addEventListener("click", function(){
-        var row=rows.filter(function(x){return x.branch_id;})[Number(b.dataset.report)];
+        var row=rows.filter(function(x){return x.branch_id && priceComplete(x);})[Number(b.dataset.report)];
         reportPrice(row, p);
       });
     });
@@ -1853,7 +1865,7 @@ function renderList(){
           '<div class="b16 num">'+fmt(t.total_cost)+' ج</div></div>';
         }).join("");
       if(pair && pairItems.length && pairOnline){
-        $("#splitBox").innerHTML='<div class="note-card">أفضل تقسيمة مخفية دلوقتي لأنها اعتمدت على سعر أونلاين، وإجمالي القايمة بيتحسب بأسعار الفروع الحقيقية بس.</div>';
+        $("#splitBox").innerHTML='<div class="note-card">أفضل تقسيمة مخفية دلوقتي لأنها اعتمدت على سعر أونلاين أو نشرة على مستوى السلسلة، وإجمالي القايمة بيتحسب بأسعار الفروع الحقيقية بس.</div>';
       } else if(pair && pairItems.length){
         $("#splitBox").innerHTML='<div class="card"><div class="b16">أفضل تقسيمة: <span class="num">'+fmt(pair.total_cost)+'</span> ج</div>'+
           pairItems.map(function(i){
