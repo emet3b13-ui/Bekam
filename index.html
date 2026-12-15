@@ -1798,7 +1798,9 @@ function openStore(branchId){
    (الربط مسموح). الخريطة مرسومة من بيانات OSM نفسها (شوارع رئيسية +
    دبابيس) من غير مكتبة خرائط خارجية ولا بلاطات. اقتراح الفرع بيروح
    pending لاعتماد الأدمن، عمره ما بيبقى معتمد لوحده. */
-var nearby = { radiusKm: 3, stores: [], roads: [], sel: -1, zoom: 1, loadedFor: "" };
+var nearby = { radiusKm: 3, stores: [], roads: [], sel: -1, zoom: 1, loadedFor: "",
+  osmState: "idle", seq: 0, gpsRestored: false };
+var OVERPASS_DEADLINE_MS = 12000; /* سقف صلب: مفيش تحميل لا نهائي */
 var OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
@@ -1842,13 +1844,49 @@ function nearbyBranchMatch(store){
   return bestD<=150 ? {branch:best, dist:bestD} : null;
 }
 function overpassQuery(lat,lng,radiusM){
-  var roadR = Math.min(radiusM,3000);
-  return "[out:json][timeout:25];("+
+  /* استعلام خفيف للمحلات بس: الشوارع طلب منفصل غير معطّل (كانت بتتقّل الرد) */
+  return "[out:json][timeout:10];("+
     'node["shop"~"^(supermarket|convenience)$"](around:'+radiusM+","+lat+","+lng+");"+
     'way["shop"~"^(supermarket|convenience)$"](around:'+radiusM+","+lat+","+lng+");"+
-    'relation["shop"~"^(supermarket|convenience)$"](around:'+radiusM+","+lat+","+lng+");"+
-    ");out center tags;"+
-    'way["highway"~"^(motorway|trunk|primary|secondary|tertiary)$"](around:'+roadR+","+lat+","+lng+");out geom;";
+    ");out center tags;";
+}
+function overpassRoadsQuery(lat,lng,radiusM){
+  var roadR = Math.min(radiusM,3000);
+  return "[out:json][timeout:10];"+
+    'way["highway"~"^(motorway|trunk|primary|secondary)$"](around:'+roadR+","+lat+","+lng+");out geom;";
+}
+/* سباق متوازي بين المرايا: أول رد ناجح يكسب والباقي يتلغي، بسقف صلب.
+   قبل الإصلاح كانت المرايا بتتجرب بالتسلسل بمهلة 30 ثانية لكل واحدة،
+   فالشاشة ممكن تعلّق لحد 90 ثانية على «بندور…» من غير نتيجة ولا خطأ. */
+function raceOverpass(q, deadlineMs){
+  return new Promise(function(resolve, reject){
+    var done=false, pending=OVERPASS_ENDPOINTS.length, ctrls=[];
+    var timer=setTimeout(function(){
+      if(done) return; done=true;
+      ctrls.forEach(function(c){ try{c.abort();}catch(e){} });
+      reject(new Error("خدمة الخريطة ما ردتش في وقتها"));
+    }, deadlineMs);
+    OVERPASS_ENDPOINTS.forEach(function(url){
+      var ctrl=("AbortController" in window)?new AbortController():null;
+      if(ctrl) ctrls.push(ctrl);
+      fetch(url,{method:"POST",
+        headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
+        body:"data="+encodeURIComponent(q),
+        signal:ctrl?ctrl.signal:undefined
+      }).then(function(r){
+        if(!r.ok) throw new Error("overpass "+r.status);
+        return r.json();
+      }).then(function(data){
+        if(done) return; done=true; clearTimeout(timer);
+        ctrls.forEach(function(c){ try{c.abort();}catch(e){} });
+        resolve(data);
+      }).catch(function(){
+        if(done) return;
+        if(--pending<=0){ done=true; clearTimeout(timer);
+          reject(new Error("خدمة الخريطة مش بترد دلوقتي")); }
+      });
+    });
+  });
 }
 function fetchOverpass(lat,lng,radiusM){
   var key = "bekam_nearby_"+lat.toFixed(3)+"_"+lng.toFixed(3)+"_"+radiusM;
@@ -1856,30 +1894,23 @@ function fetchOverpass(lat,lng,radiusM){
     var cached = sessionStorage.getItem(key);
     if(cached) return Promise.resolve(JSON.parse(cached));
   }catch(e){}
-  var q = overpassQuery(lat,lng,radiusM);
-  function attempt(i){
-    if(i>=OVERPASS_ENDPOINTS.length)
-      return Promise.reject(new Error("خدمة الخريطة مش بترد دلوقتي"));
-    var ctrl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 30000) : null;
-    return fetch(OVERPASS_ENDPOINTS[i], {
-      method:"POST",
-      headers:{ "Content-Type":"application/x-www-form-urlencoded;charset=UTF-8" },
-      body:"data="+encodeURIComponent(q),
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function(r){
-      if(timer) clearTimeout(timer);
-      if(!r.ok) throw new Error("overpass "+r.status);
-      return r.json();
-    }).then(function(data){
+  return raceOverpass(overpassQuery(lat,lng,radiusM), OVERPASS_DEADLINE_MS)
+    .then(function(data){
       try{ sessionStorage.setItem(key, JSON.stringify(data)); }catch(e){}
       return data;
-    }).catch(function(e){
-      if(timer) clearTimeout(timer);
-      return attempt(i+1);
     });
-  }
-  return attempt(0);
+}
+function fetchNearbyRoads(lat,lng,radiusM){
+  var key = "bekam_roads_"+lat.toFixed(3)+"_"+lng.toFixed(3)+"_"+radiusM;
+  try{
+    var cached = sessionStorage.getItem(key);
+    if(cached) return Promise.resolve(JSON.parse(cached));
+  }catch(e){}
+  return raceOverpass(overpassRoadsQuery(lat,lng,radiusM), 8000)
+    .then(function(data){
+      try{ sessionStorage.setItem(key, JSON.stringify(data)); }catch(e){}
+      return data;
+    }).catch(function(){ return {elements:[]}; }); /* الشوارع زينة: فشلها ما يعطّلش */
 }
 function parseNearby(data, gps){
   var stores=[], roads=[], seen={};
@@ -1996,8 +2027,15 @@ function bindNearbyShell(){
   });
 }
 function renderNearby(){
-  if(state.gps && nearby.loadedFor){
-    drawNearby(); return;
+  if(!state.gps){
+    try{
+      var last=JSON.parse(sessionStorage.getItem("bekam_last_gps")||"null");
+      if(last && last.lat!=null){ state.gps=last; nearby.gpsRestored=true; }
+    }catch(e){}
+  }
+  if(state.gps){
+    if(nearby.loadedFor && nearby.osmState==="ok"){ drawNearby(); return; }
+    loadNearby(); return;
   }
   renderNearbyBody(nearbyShell(
     '<div class="card empty"><div class="b16">فعّل موقعك</div>'+
@@ -2021,39 +2059,116 @@ function renderNearby(){
   /* إذن ممنوح قبل كده: نجيب الموقع من غير دوسة */
   if(navigator.permissions && navigator.permissions.query){
     navigator.permissions.query({name:"geolocation"}).then(function(st){
-      if(st.state==="granted" && currentScreen==="nearby" && !nearby.loadedFor){
-        getGPS().then(function(g){ if(g && currentScreen==="nearby") loadNearby(); });
+      if(st.state==="granted" && currentScreen==="nearby" && !state.gps){
+        renderNearbyBody(nearbyShell(
+          '<div class="card empty"><div class="b16">بنحدد موقعك…</div>'+
+          '<div class="small mut">لسه ما جبناش إحداثياتك، فمش بندور على محلات لحد ما الموقع يوصل.</div></div>'));
+        bindNearbyShell();
+        getGPS().then(function(g){
+          if(currentScreen!=="nearby") return;
+          if(g) loadNearby(); else renderNearby();
+        });
       }
     }).catch(function(){});
   }
 }
+function nearbyBranches(){
+  if(!state.gps) return {inside:[], nearest:[]};
+  var all = state.branches.filter(function(b){ return b.lat!=null&&b.lng!=null; })
+    .map(function(b){ return {branch:b, dist:distM(state.gps,b)}; })
+    .sort(function(a,b){ return a.dist-b.dist; });
+  return {
+    inside: all.filter(function(x){ return x.dist<=nearby.radiusKm*1000; }),
+    nearest: all.slice(0,5)
+  };
+}
+function branchCardHTML(x){
+  var b=x.branch;
+  var st={name:(b.chain_name||"")+" "+(b.name||""), lat:b.lat, lng:b.lng};
+  return '<div class="card store-row"><div class="row"><span class="grow">'+
+    '<span class="b14">'+esc(b.chain_name)+" — "+esc(b.name)+'</span>'+
+    '<div class="small mut">على بعد <span class="num">'+fmtDist(x.dist)+'</span> منك'+
+    (b.city?" · "+esc(b.city):"")+(b.address?" · "+esc(b.address):"")+'</div>'+
+    '<div class="chipsrow"><span class="chip st-ok">فرع معتمد في بكام</span></div>'+
+    '<div class="stack" style="margin-top:10px;">'+
+    '<a class="btn" style="text-decoration:none;" target="_blank" rel="noopener" href="'+gmapsDirUrl(st)+'">الاتجاهات لحد الفرع</a>'+
+    '</div></span></div></div>';
+}
+function branchesSectionHTML(){
+  var r = nearbyBranches();
+  var html = '<h3 class="stitle" style="font-size:17px;">فروع بكام المعتمدة القريبة</h3>';
+  if(r.inside.length){
+    html += '<div class="small mut" style="margin-bottom:8px;">'+r.inside.length+
+      ' فرع معتمد في '+nearby.radiusKm+' كم، مرتبين بالأقرب ليك.</div>'+
+      '<div class="stack">'+r.inside.map(branchCardHTML).join("")+"</div>";
+  } else if(r.nearest.length){
+    html += '<div class="small mut" style="margin-bottom:8px;">مفيش فرع معتمد في '+
+      nearby.radiusKm+' كم، ودول أقرب فروع معتمدة ليك بمسافاتها:</div>'+
+      '<div class="stack">'+r.nearest.map(branchCardHTML).join("")+"</div>";
+  } else {
+    html += '<div class="card empty"><div class="small mut">لسه بنحمّل الفروع المعتمدة…</div></div>';
+  }
+  return html;
+}
 function loadNearby(){
   if(!state.gps){ renderNearby(); return; }
-  renderNearbyBody(nearbyShell(loadingHTML().replace("بنحمّل…","بندور على السوبر ماركت اللي حواليك…")));
-  bindNearbyShell();
-  Promise.all([loadBranches().catch(function(){}),
-               fetchOverpass(state.gps.lat,state.gps.lng,nearby.radiusKm*1000)])
-  .then(function(r){
-    var parsed=parseNearby(r[1], state.gps);
-    nearby.stores=parsed.stores; nearby.roads=parsed.roads;
+  var seq = ++nearby.seq;
+  nearby.osmState = "loading"; nearby.sel=-1;
+  try{ sessionStorage.setItem("bekam_last_gps", JSON.stringify(state.gps)); }catch(e){}
+  /* قيمة فورية: فروعنا المعتمدة تظهر على طول، ومحلات الخريطة تلحقها */
+  drawNearby();
+  loadBranches().then(function(){
+    if(seq===nearby.seq && currentScreen==="nearby") drawNearby();
+  }).catch(function(){});
+  fetchOverpass(state.gps.lat,state.gps.lng,nearby.radiusKm*1000)
+  .then(function(data){
+    if(seq!==nearby.seq) return;
+    var parsed=parseNearby(data, state.gps);
+    /* اللي مطابق لفرع معتمد في حدود 100م ظهر خلاص فوق: ما يتكررش تحت */
+    nearby.stores=parsed.stores.filter(function(st){
+      return !(st.branchMatch && st.branchMatch.dist<=100);
+    });
+    nearby.osmState="ok";
     nearby.loadedFor=state.gps.lat.toFixed(3)+","+state.gps.lng.toFixed(3)+","+nearby.radiusKm;
-    drawNearby();
+    if(currentScreen==="nearby") drawNearby();
+    fetchNearbyRoads(state.gps.lat,state.gps.lng,nearby.radiusKm*1000)
+    .then(function(rd){
+      if(seq!==nearby.seq) return;
+      nearby.roads=parseNearby(rd, state.gps).roads;
+      if(currentScreen==="nearby" && nearby.stores.length) drawNearby();
+    });
   }).catch(function(){
-    renderNearbyBody(nearbyShell(
-      '<div class="card empty"><div class="b16">خدمة الخريطة مش بترد</div>'+
-      '<div class="small mut">مقدرناش نجيب المحلات القريبة دلوقتي. جرّب تاني بعد شوية أو قلّل نطاق البحث.</div>'+
-      '<button class="btn primary" id="nearbyRetry">جرّب تاني</button></div>'));
-    bindNearbyShell();
-    var rb=$("#nearbyRetry"); if(rb) rb.addEventListener("click", loadNearby);
+    if(seq!==nearby.seq) return;
+    nearby.osmState="error"; nearby.stores=[];
+    if(currentScreen==="nearby") drawNearby();
   });
 }
 function drawNearby(){
-  var inner;
-  if(!nearby.stores.length){
-    inner='<div class="card empty"><div class="b16">مفيش سوبر ماركت متسجل حوالينك في '+nearby.radiusKm+' كم</div>'+
-      '<div class="small mut">خريطة OpenStreetMap مفيهاش محلات في النطاق ده. كبّر النطاق من فوق وجرّب تاني.</div></div>';
+  var inner = "";
+  if(nearby.gpsRestored){
+    inner += '<div class="small mut" style="margin-bottom:8px;">دي نتائج آخر موقع معروف ليك. '+
+      '<button class="btn" id="nearbyRefreshGps" style="min-height:40px;">حدّث موقعي</button></div>';
+  }
+  inner += branchesSectionHTML();
+  inner += '<h3 class="stitle" style="font-size:17px;margin-top:16px;">كل السوبر ماركت اللي حواليك على الخريطة</h3>';
+  if(nearby.osmState==="loading"){
+    inner += '<div class="card"><div class="small mut">بندور على السوبر ماركت اللي حواليك… '+
+      'لو خدمة الخريطة اتأخرت هنقولك على طول، وفروع بكام اللي فوق جاهزة دلوقتي.</div></div>';
+  } else if(nearby.osmState==="error"){
+    inner += '<div class="card empty"><div class="b16">محلات الخريطة ما اتحملتش</div>'+
+      '<div class="small mut">خدمة الخريطة ما ردتش في وقتها، فمش هنعلّقك في الانتظار. '+
+      'فروع بكام المعتمدة اللي فوق شغالة، وجرّب تحميل المحلات تاني.</div>'+
+      '<button class="btn primary" id="nearbyRetry">جرّب تاني</button></div>';
+  } else if(!nearby.stores.length){
+    var wider = [5,10].filter(function(r){ return r>nearby.radiusKm; });
+    inner += '<div class="card empty"><div class="b16">مفيش سوبر ماركت متسجل حوالينك في '+nearby.radiusKm+' كم</div>'+
+      '<div class="small mut">خريطة OpenStreetMap مفيهاش محلات تانية في النطاق ده غير فروع بكام اللي فوق. كبّر النطاق:</div>'+
+      wider.map(function(r){
+        return '<button class="btn primary" data-widen="'+r+'" style="margin-top:8px;">وسّع لـ '+r+' كم</button>';
+      }).join("")+"</div>";
   } else {
-    inner='<div class="small mut" style="margin-bottom:8px;">لقينا <b>'+nearby.stores.length+"</b> سوبر ماركت ومحل بقالة في "+nearby.radiusKm+" كم، مرتبين بالأقرب ليك.</div>"+
+    inner += '<div class="small mut" style="margin-bottom:8px;">لقينا <b>'+nearby.stores.length+
+      "</b> سوبر ماركت ومحل بقالة في "+nearby.radiusKm+" كم، مرتبين بالأقرب ليك.</div>"+
       '<div class="nearby-map" id="nearbyMap">'+nearbyMapSVG()+
       '<div class="map-zoom"><button id="mapZoomIn" aria-label="كبّر الخريطة">+</button>'+
       '<button id="mapZoomOut" aria-label="صغّر الخريطة">−</button></div>'+
@@ -2063,6 +2178,20 @@ function drawNearby(){
   }
   renderNearbyBody(nearbyShell(inner));
   bindNearbyShell();
+  var rb=$("#nearbyRetry"); if(rb) rb.addEventListener("click", loadNearby);
+  document.querySelectorAll("[data-widen]").forEach(function(b){
+    b.addEventListener("click", function(){
+      nearby.radiusKm=Number(b.dataset.widen); nearby.zoom=1; loadNearby();
+    });
+  });
+  var rg=$("#nearbyRefreshGps");
+  if(rg) rg.addEventListener("click", function(){
+    rg.disabled=true; rg.textContent="بنحدد موقعك…";
+    getGPS().then(function(g){
+      nearby.gpsRestored=false;
+      if(g) loadNearby(); else renderNearby();
+    });
+  });
   var zi=$("#mapZoomIn"), zo=$("#mapZoomOut");
   if(zi) zi.addEventListener("click", function(){ nearby.zoom=Math.min(4,nearby.zoom*1.6); drawNearby(); });
   if(zo) zo.addEventListener("click", function(){ nearby.zoom=Math.max(1,nearby.zoom/1.6); drawNearby(); });
