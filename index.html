@@ -1131,6 +1131,26 @@ $("#btnManualGo").addEventListener("click", function(){
 function validBarcodeFormat(code){
   return /^[0-9]{8}$/.test(code) || /^[0-9]{12,13}$/.test(code);
 }
+function offLookup(barcode){
+  var url="https://world.openfoodfacts.org/api/v2/product/"+encodeURIComponent(barcode)+
+    ".json?fields=code,product_name,product_name_ar,brands,quantity,image_front_url";
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  return fetch(url, ctrl?{signal:ctrl.signal}:{}).then(function(r){
+    if(timer) clearTimeout(timer);
+    if(!r.ok) return null;
+    return r.json();
+  }).then(function(d){
+    if(!d || d.status!==1 || !d.product) return null;
+    var p=d.product;
+    var name=(p.product_name_ar||"").trim()||(p.product_name||"").trim();
+    if(!name) return null;
+    var img=(p.image_front_url||"").trim();
+    return {name:name, brand:((p.brands||"").split(",")[0]||"").trim()||null,
+            size_text:(p.quantity||"").trim()||null,
+            image_url:img.indexOf("https://images.openfoodfacts.org/")===0?img:null};
+  }).catch(function(){ if(timer) clearTimeout(timer); return null; });
+}
 function lookupBarcode(barcode, resultEl){
   barcode=digitsOnly(barcode);
   var target=resultEl||$("#manualResult");
@@ -1181,15 +1201,34 @@ function lookupBarcode(barcode, resultEl){
     } else if(rows.length){
       target.innerHTML='<div class="card"><div class="b16">'+esc(rows[0].name)+'</div><div class="small mut">المنتج ده لسه قيد المراجعة، وسعره مش هيظهر في المقارنة قبل اعتماده.</div></div>';
     } else {
-      rpc("log_barcode_miss",{p_barcode:barcode}).catch(function(){});
-      target.innerHTML='<div class="card stack"><div class="b16">الباركود ده مش عندنا لسه</div>'+
-        '<div class="small mut">سجلنا الباركود عشان الكتالوج يتنضف. مش هنلزقه في منتج تاني — سجّل سعره من الرف واكتب اسمه، وهيروح للمراجعة قبل النشر، أو دور بالاسم.</div>'+
-        '<button class="btn primary" id="nfShelf">سجّل سعر الرف للمنتج ده</button>'+
-        '<button class="btn" id="nfName">ابحث بالاسم</button></div>';
-      $("#nfShelf").addEventListener("click", function(){
-        state.shelfBarcode=barcode; state.shelfProduct=null; go("shelf");
+      /* مش عندنا: جرّب Open Food Facts العالمي قبل ما نقول مش موجود */
+      target.innerHTML=loadingHTML();
+      offLookup(barcode).then(function(off){
+        if(off){
+          target.innerHTML='<div class="card stack">'+
+            '<div class="row">'+prodImgHTML(off,"sm")+
+            '<div class="grow" style="min-width:0;"><div class="b16">لقيناه بره كتالوجنا: '+esc(off.name)+'</div>'+
+            '<div class="small mut">'+esc(off.brand||"")+' '+esc(off.size_text||"")+
+            ' · باركود <span class="num">'+esc(barcode)+'</span></div></div></div>'+
+            '<div class="note-card">المنتج ده معروف في Open Food Facts بس لسه مش عندنا بسعر. سجّل سعره من الرف وهيروح للمراجعة قبل النشر، وبياناته هتتملى لوحدها.</div>'+
+            '<button class="btn primary" id="nfShelf">سجّل سعر الرف للمنتج ده</button>'+
+            '<button class="btn" id="nfName">ابحث بالاسم</button></div>';
+          $("#nfShelf").addEventListener("click", function(){
+            state.shelfBarcode=barcode; state.shelfProduct=null; state.shelfPrefill=off; go("shelf");
+          });
+          $("#nfName").addEventListener("click", function(){ openFind("name"); });
+          return;
+        }
+        rpc("log_barcode_miss",{p_barcode:barcode}).catch(function(){});
+        target.innerHTML='<div class="card stack"><div class="b16">الباركود ده مش عندنا لسه</div>'+
+          '<div class="small mut">دورنا عليه في كتالوجنا وفي Open Food Facts وملقيناهوش. سجلنا الباركود عشان الكتالوج يتنضف. مش هنلزقه في منتج تاني — سجّل سعره من الرف واكتب اسمه، وهيروح للمراجعة قبل النشر، أو دور بالاسم.</div>'+
+          '<button class="btn primary" id="nfShelf">سجّل سعر الرف للمنتج ده</button>'+
+          '<button class="btn" id="nfName">ابحث بالاسم</button></div>';
+        $("#nfShelf").addEventListener("click", function(){
+          state.shelfBarcode=barcode; state.shelfProduct=null; state.shelfPrefill=null; go("shelf");
+        });
+        $("#nfName").addEventListener("click", function(){ openFind("name"); });
       });
-      $("#nfName").addEventListener("click", function(){ openFind("name"); });
     }
   }).catch(function(e){ target.innerHTML=errHTML(e); });
 }
@@ -2540,8 +2579,8 @@ function renderShelfProduct(){
   } else if(state.shelfBarcode){
     el.innerHTML='<div class="card stack"><div class="b14">منتج جديد — باركود <span class="num">'+esc(state.shelfBarcode)+'</span></div>'+
       '<div class="small mut">اكتب بياناته، وهيروح للمراجعة قبل ما سعره يتنشر.</div>'+
-      '<div class="searchbox"><input id="npName" placeholder="اسم المنتج"></div>'+
-      '<div class="searchbox"><input id="npBrand" placeholder="العلامة (اختياري)"></div>'+
+      '<div class="searchbox"><input id="npName" placeholder="اسم المنتج" value="'+esc((state.shelfPrefill||{}).name||"")+'"></div>'+
+      '<div class="searchbox"><input id="npBrand" placeholder="العلامة (اختياري)" value="'+esc((state.shelfPrefill||{}).brand||"")+'"></div>'+
       '<div class="row"><div class="searchbox" style="flex:1;"><input id="npSize" inputmode="decimal" placeholder="الحجم"></div>'+
       '<select id="npUnit" style="height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 10px;">'+
       '<option value="g">جم</option><option value="kg">كجم</option><option value="ml">مل</option><option value="l">لتر</option><option value="piece">قطعة</option></select></div></div>';
