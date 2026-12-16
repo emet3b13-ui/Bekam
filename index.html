@@ -297,6 +297,88 @@ details.acc .acc-body{padding:0 12px 14px;}
 .dup-badge{display:inline-block; font-size:12px; font-weight:800; color:var(--orange); background:var(--chip-orange-bg); border:1px solid var(--orange); border-radius:999px; padding:1px 8px; margin-top:4px;}
 textarea.csvbox{width:100%; min-height:110px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font-size:13px; padding:10px 12px; font-family:inherit; direction:ltr; text-align:left;}
 img{max-width:100%;}
+
+/* ===== شاشات الصور التخيلية (16/12) — نفس الهوية ===== */
+.date-bdi{unicode-bidi:isolate; white-space:nowrap;}
+.mk-search{display:flex;align-items:center;gap:8px;width:100%;background:var(--card);border:2px solid var(--green);border-radius:999px;padding:6px 8px 6px 16px;color:var(--ink);text-align:right;min-height:56px;}
+.mk-search .ph{flex:1;font-size:15px;color:var(--mut);font-weight:700;}
+.mk-search .scan-chip{background:var(--chip);color:var(--green);border:none;border-radius:999px;padding:10px 14px;font-size:14px;font-weight:800;min-height:44px;}
+.mk-chips{display:flex;gap:8px;margin:12px 0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;}
+.mk-chips::-webkit-scrollbar{display:none;}
+.mk-chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800;min-height:44px;}
+.mk-chips button.sel{background:var(--fill);border-color:var(--fill);color:#fff;}
+.mk-hero{background:var(--fill);color:#fff;border-radius:22px;padding:18px;margin-bottom:16px;}
+.mk-hero .t1{font-size:15px;font-weight:800;}
+.mk-hero .t2{font-size:21px;font-weight:900;line-height:1.35;margin:2px 0 10px;}
+.mk-hero .mid{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.mk-hero .total{font-size:34px;font-weight:900;line-height:1.1;}
+.mk-hero .total small{font-size:15px;font-weight:800;}
+.mk-hero .save{background:#fff;color:var(--fill);border-radius:14px;padding:8px 12px;font-size:13px;font-weight:900;text-align:center;line-height:1.5;}
+.mk-hero .split{font-size:13px;opacity:.92;margin-top:8px;}
+.mk-hero .cta{width:100%;background:#fff;color:var(--fill);border:none;border-radius:14px;height:52px;font-size:16px;font-weight:900;margin-top:12px;}
+.mk-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px;}
+.mk-cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--ink);font-size:13px;font-weight:800;min-height:96px;}
+.mk-cat .ic{width:46px;height:46px;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:23px;}
+.mk-drop{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);}
+.mk-drop .grow{flex:1;min-width:0;}
+.mk-drop .pr{font-size:20px;font-weight:900;color:var(--green);white-space:nowrap;}
+.mk-drop .old{font-size:13px;color:var(--mut);text-decoration:line-through;margin-inline-start:6px;}
+.mk-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.mk-topcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0;}
+.mk-topcard.best{border:2px solid var(--green);background:var(--chip);}
+.mk-topcard .lab{font-size:14px;font-weight:900;color:var(--green);}
+.mk-topcard .pr{font-size:27px;font-weight:900;line-height:1.25;}
+.mk-topcard .pr small{font-size:14px;font-weight:800;}
+.mk-topcard .sub{font-size:12.5px;color:var(--mut);line-height:1.7;}
+.mk-hist{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;}
+.mk-hist .t{font-size:16px;font-weight:900;}
+.mk-hist .d{font-size:13.5px;font-weight:800;color:var(--green);}
+.mk-hist svg{width:100%;height:110px;display:block;margin-top:6px;}
+.mk-hist .axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);}
+.mk-pricecard{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;color:var(--ink);}
+.mk-pricecard.best{border:2px solid var(--green);background:var(--chip);}
+.mk-pricecard .grow{flex:1;min-width:0;}
+.mk-pricecard .pr{font-size:21px;font-weight:900;color:var(--green);white-space:nowrap;text-align:left;}
+.mk-pricecard .unit{font-size:12px;color:var(--mut);font-weight:700;text-align:left;white-space:nowrap;}
+.mk-src{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap;}
+.mk-src.shelf{background:var(--chip);color:var(--green);}
+.mk-src.online{background:var(--online-bg);color:var(--online);}
+.mk-src.flyer{background:var(--chip-orange-bg);color:var(--orange);}
+.mk-basket-total{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);}
+.mk-basket-total.best{border:2px solid var(--green);background:var(--chip);}
+.mk-basket-total .grow{flex:1;min-width:0;}
+.mk-basket-total .pr{font-size:22px;font-weight:900;white-space:nowrap;}
+.mk-cover{font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--chip);color:var(--green);white-space:nowrap;}
+.mk-cover.part{background:var(--chip-orange-bg);color:var(--orange);}
+.mk-split{background:var(--fill);color:#fff;border-radius:20px;padding:16px;margin:14px 0;}
+.mk-split .t{font-size:15px;font-weight:800;}
+.mk-split .save{font-size:25px;font-weight:900;margin:2px 0 10px;}
+.mk-split .part{display:flex;justify-content:space-between;gap:10px;} .mk-split .part span:last-child{white-space:nowrap;} .mk-split .part{background:rgba(255,255,255,.16);border-radius:12px;padding:10px 14px;margin-top:8px;font-weight:800;font-size:14.5px;}
+.mk-split .grand{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:16px;font-weight:900;}
+.mk-split .grand .pr{font-size:24px;}
+.mk-items{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;}
+.mk-items .it{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.mk-items .it:last-child{border-bottom:none;}
+.mk-items .it b{font-weight:800;}
+.mk-items .it .src{color:var(--mut);font-weight:700;white-space:nowrap;}
+.mk-prodbar{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:2px solid var(--green);border-radius:16px;padding:10px 14px;color:var(--ink);min-height:56px;}
+.mk-prodbar .nm{flex:1;font-size:16px;font-weight:900;text-align:right;min-width:0;}
+.mk-prodbar .chg{color:var(--green);font-size:14px;font-weight:900;background:none;border:none;min-height:44px;padding:0 4px;}
+.mk-mapwrap{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--chip);margin:12px 0;height:320px;}
+.mk-mapwrap svg{position:absolute;inset:0;width:100%;height:100%;}
+.mk-pin{position:absolute;transform:translate(-50%,-100%);background:var(--card);color:var(--ink);border:2px solid var(--green);border-radius:999px;padding:5px 12px 6px;text-align:center;line-height:1.25;box-shadow:0 2px 8px rgba(0,0,0,.14);min-height:44px;z-index:3;max-width:46%;}
+.mk-pin.best{background:var(--fill);color:#fff;}
+.mk-pin .pr{font-size:16px;font-weight:900;white-space:nowrap;}
+.mk-pin .sub{font-size:11px;font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mk-pin::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:4px solid transparent;border-top:6px solid var(--green);}
+.mk-you{position:absolute;transform:translate(-50%,-50%);z-index:2;text-align:center;}
+.mk-you .dot{width:18px;height:18px;border-radius:50%;background:#1D4E7E;border:3px solid #fff;margin:0 auto;box-shadow:0 0 0 8px rgba(29,78,126,.18);}
+.mk-you .lab{font-size:11.5px;font-weight:800;background:var(--card);border-radius:999px;padding:1px 8px;margin-top:3px;display:inline-block;color:var(--ink);}
+.mk-count{font-size:13px;font-weight:800;color:var(--mut);margin:4px 0 10px;}
+.list-card{display:flex;flex-direction:column;gap:10px;}
+.list-card .top{display:flex;align-items:flex-start;gap:12px;}
+.list-card .top .grow{flex:1;min-width:0;}
+.list-card .controls{display:flex;align-items:center;justify-content:space-between;gap:10px;}
 </style>
 </head>
 <body>
@@ -320,13 +402,23 @@ img{max-width:100%;}
 
 <main id="main">
 <section class="screen on" id="scr-home">
-  <div class="scan-hero">
-    <button class="scan-big" id="bigScan" aria-label="امسح الباركود"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 8v8M10.5 8v8M14 8v8M17.5 8v8"/></svg></button>
-    <div class="scan-cap">امسح الباركود</div>
-    <div class="scan-sub">وهنوريك سعره هنا وبرّه، بمصدره وتاريخه وسعر وحدته</div>
+  <div class="mk-search" role="search">
+    <span aria-hidden="true" style="font-size:19px;">🔍</span>
+    <button class="ph" id="homeManual" style="background:none;border:none;text-align:right;padding:0;min-height:44px;">دوّر على منتج… رز، سكر</button>
+    <button class="scan-chip" id="bigScan">امسح الباركود ▦</button>
   </div>
-  <div class="stack" style="margin-bottom:12px;">
-    <button class="btn" id="homeManual">اكتب الباركود أو دور بالاسم</button>
+  <div class="mk-chips" role="tablist" aria-label="أقسام الرئيسية">
+    <button class="sel" data-home-chip="all">الكل</button>
+    <button data-home-chip="basics">أساسيات البيت</button>
+    <button data-home-chip="nearby">قريب مني</button>
+    <button data-home-chip="drops">نزل سعره</button>
+  </div>
+  <div id="homeHero"></div>
+  <h3 class="sec" id="homeCatsTitle" style="margin-top:4px;">أساسيات البيت</h3>
+  <div class="mk-cats" id="homeCats"></div>
+  <h3 class="sec" id="homeDropsTitle">نزل سعره النهاردة</h3>
+  <div class="stack" id="homeDrops"></div>
+  <div class="stack" style="margin:16px 0 4px;">
     <button class="btn" id="homeShelf">سجّل سعر من الرف</button>
     <button class="btn" id="homeNearby">🛒 سوبر ماركت قريبة منك على الخريطة</button>
   </div>
@@ -454,10 +546,13 @@ img{max-width:100%;}
 </section>
 
 <section class="screen" id="scr-list">
-  <h2 class="stitle">قايمتي</h2>
-  <div class="card" id="listTotals"></div>
-  <div id="splitBox" style="margin-top:12px;"></div>
-  <h3 class="sec">الأصناف</h3>
+  <h2 class="stitle" style="margin-bottom:2px;">قايمتك 🧺</h2>
+  <div class="small mut" id="listSub" style="margin-bottom:6px;"></div>
+  <h3 class="sec" style="margin-top:8px;">قايمتك كلها عند مكان واحد</h3>
+  <div class="stack" id="listTotals"></div>
+  <div id="splitBox"></div>
+  <div id="listSummary"></div>
+  <h3 class="sec">الأصناف والكميات</h3>
   <div class="stack" id="listItems"></div>
   <div id="listEmpty" style="display:none;">
     <div class="card empty">
@@ -800,8 +895,8 @@ function priceTitle(p){
 function dateTimeAr(iso){
   if(!iso) return "";
   var d=new Date(iso);
-  return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Cairo"})+
-    " · "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Cairo"});
+  return '<bdi class="date-bdi">'+d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Cairo"})+
+    " · "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit",timeZone:"Africa/Cairo"})+'</bdi>';
 }
 /* ===== صور المنتجات (products.image_url — Open Food Facts) ===== */
 var PKG_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>';
@@ -863,7 +958,7 @@ function restImg(primary, fallback){
 function dateAr(iso){
   if(!iso) return "";
   var d=new Date(iso);
-  return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Cairo"});
+  return '<bdi class="date-bdi">'+d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Cairo"})+'</bdi>';
 }
 function ageDays(iso){ return Math.floor((Date.now()-new Date(iso).getTime())/86400000); }
 function unitLabel(basis){ return basis==="kg"?"كجم":basis==="l"?"لتر":basis==="piece"?"قطعة":basis||""; }
@@ -1013,8 +1108,217 @@ function loadCoverage(){
   }).catch(function(){ return null; });
 }
 
+
+/* ===== رئيسية الصورة التخيلية: سلة أساسيات + تصنيفات + نزل سعره =====
+   كل الأرقام من أسعار منشورة سارية حقيقية؛ التوفير لمصدر مكتمل بس،
+   ولو مفيش مصدر مكتمل بنسمي المقارنة باسمها الصريح. */
+var HOME_CATS=[
+  {label:"رز ومكرونة",icon:"🌾",q:"رز"},
+  {label:"ألبان وبيض",icon:"🥛",q:"حليب"},
+  {label:"شاي وقهوة",icon:"☕",q:"شاي"},
+  {label:"زيت وسكر",icon:"🫒",q:"زيت"},
+  {label:"لحوم ودواجن",icon:"🍗",q:"فراخ"},
+  {label:"خضار وفاكهة",icon:"🍅",q:"طماطم"},
+  {label:"منظفات",icon:"🧴",q:"منظف"},
+  {label:"عناية شخصية",icon:"🧼",q:"صابون"}
+];
+var BASKET_BASICS=["رز","مكرونة","سكر","زيت","حليب","شاي","بيض","جبنة","دقيق","عدس"];
+function fetchPricedRows(){
+  if(state._pricedRows) return state._pricedRows;
+  var sel="prices?select=product_id,price,unit_price,unit_basis,source_type,observed_at,valid_until,branch_id,branches(name,chains(name)),products(name,brand,image_url,category,size_value,size_unit)&status=eq.published";
+  state._pricedRows=Promise.all([
+    rest(sel+"&order=observed_at.desc&limit=1000&offset=0"),
+    rest(sel+"&order=observed_at.desc&limit=1000&offset=1000"),
+    rest(sel+"&order=observed_at.desc&limit=1000&offset=2000"),
+    rest(sel+"&source_type=eq.flyer&order=observed_at.desc&limit=200")
+  ]).then(function(parts){
+    var seen={}, rows=[];
+    parts.forEach(function(list){ (list||[]).forEach(function(r){
+      var k=r.product_id+"|"+r.branch_id+"|"+r.source_type+"|"+r.observed_at+"|"+r.price;
+      if(seen[k]) return; seen[k]=1;
+      var b=r.branches||{}, pr=r.products||{};
+      rows.push({product_id:r.product_id,price:r.price,unit_price:r.unit_price,
+        unit_basis:r.unit_basis,source_type:r.source_type,observed_at:r.observed_at,
+        valid_until:r.valid_until,branch_id:r.branch_id,branch_name:b.name||"",
+        chain_name:(b.chains&&b.chains.name)||"",category:pr.category,
+        product_name:pr.name||"",brand:pr.brand||"",image_url:pr.image_url||null,
+        size_value:pr.size_value,size_unit:pr.size_unit});
+    });});
+    return rows;
+  });
+  return state._pricedRows;
+}
+function computeBasicsBasket(rows){
+  var elig=rows.filter(priceEligible);
+  var items=[];
+  BASKET_BASICS.forEach(function(kw){
+    var cands=elig.filter(function(r){
+      return relevanceTier(kw,{name:r.product_name,brand:r.brand})<=1;
+    });
+    if(!cands.length) return;
+    /* المنتج الممثل: صلة حقيقية أولاً، وبعيد عن «خالي من»، وحجم بيت عادي */
+    function basketScore(r){
+      var info=relevanceInfo(kw,{name:r.product_name,brand:r.brand});
+      var nm=normAr(r.product_name);
+      var penalty=/خالي|بدون|دايت|لايت|نكهه|بسكويت|وافل|كيك|شوكولاته/.test(nm)?50:0;
+      var sizePenalty=10;
+      if(r.size_value!=null){
+        var grams=r.size_unit==="kg"||r.size_unit==="l"?Number(r.size_value)*1000
+          :r.size_unit==="g"||r.size_unit==="ml"?Number(r.size_value):null;
+        if(grams!=null) sizePenalty=Math.min(10,Math.abs(Math.log(grams/1000))*4);
+      }
+      return info.tier*100+info.pos*10+penalty+sizePenalty;
+    }
+    cands.sort(function(a,b){
+      return basketScore(a)-basketScore(b)
+        || Number(a.unit_price||a.price)-Number(b.unit_price||b.price);
+    });
+    var pid=cands[0].product_id;
+    var mine=elig.filter(function(r){return r.product_id===pid;});
+    items.push({kw:kw,product_id:pid,name:cands[0].product_name,
+      brand:cands[0].brand,image_url:cands[0].image_url,rows:mine});
+  });
+  if(items.length<4) return null;
+  var splitTotal=0, maxTotal=0, parts={};
+  items.forEach(function(it){
+    var sorted=it.rows.slice().sort(function(a,b){return Number(a.price)-Number(b.price);});
+    var lo=sorted[0], hi=sorted[sorted.length-1];
+    splitTotal+=Number(lo.price); maxTotal+=Number(hi.price);
+    it.cheapest=lo;
+    var key=lo.chain_name+"|"+lo.source_type;
+    if(!parts[key]) parts[key]={chain:lo.chain_name,source_type:lo.source_type,count:0,total:0};
+    parts[key].count++; parts[key].total+=Number(lo.price);
+  });
+  /* إجمالي كل مصدر لوحده وتغطيته لنفس المنتجات */
+  var sources={};
+  items.forEach(function(it){
+    var perSource={};
+    it.rows.forEach(function(r){
+      var key=r.chain_name+"|"+r.source_type;
+      if(!perSource[key]||Number(r.price)<Number(perSource[key].price)) perSource[key]=r;
+    });
+    Object.keys(perSource).forEach(function(key){
+      if(!sources[key]) sources[key]={chain:perSource[key].chain_name,
+        source_type:perSource[key].source_type,covered:0,total:0};
+      sources[key].covered++; sources[key].total+=Number(perSource[key].price);
+    });
+  });
+  var complete=Object.keys(sources).map(function(k){return sources[k];})
+    .filter(function(x){return x.covered===items.length;})
+    .sort(function(a,b){return a.total-b.total;});
+  var saving, savingLabel;
+  if(complete.length && complete[0].total>splitTotal){
+    saving=complete[0].total-splitTotal;
+    savingLabel="عن أرخص مكان واحد مكتمل ("+complete[0].chain+")";
+  } else if(maxTotal>splitTotal){
+    saving=maxTotal-splitTotal;
+    savingLabel="عن أغلى سعر لكل صنف لوحده";
+  } else { saving=0; savingLabel=""; }
+  return {items:items,splitTotal:splitTotal,parts:Object.keys(parts).map(function(k){return parts[k];})
+    .sort(function(a,b){return b.total-a.total;}),
+    saving:saving,savingLabel:savingLabel};
+}
+function renderHomeMockup(){
+  var cats=$("#homeCats");
+  if(cats && !cats.innerHTML){
+    cats.innerHTML=HOME_CATS.map(function(c){
+      return '<button class="mk-cat" data-cat-q="'+esc(c.q)+'"><span class="ic" aria-hidden="true">'+c.icon+'</span>'+esc(c.label)+'</button>';
+    }).join("");
+    cats.querySelectorAll("[data-cat-q]").forEach(function(b){
+      b.addEventListener("click", function(){
+        openFind("name");
+        var inp=$("#nameInput"); inp.value=b.dataset.catQ; runNameSearch();
+      });
+    });
+  }
+  document.querySelectorAll("[data-home-chip]").forEach(function(b){
+    if(b._wired) return; b._wired=1;
+    b.addEventListener("click", function(){
+      document.querySelectorAll("[data-home-chip]").forEach(function(x){x.classList.toggle("sel",x===b);});
+      var k=b.dataset.homeChip;
+      if(k==="nearby") go("nearby");
+      else if(k==="basics") $("#homeCatsTitle").scrollIntoView({behavior:"smooth"});
+      else if(k==="drops") $("#homeDropsTitle").scrollIntoView({behavior:"smooth"});
+      else window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+  var hero=$("#homeHero"), drops=$("#homeDrops");
+  if(hero && !hero.innerHTML) hero.innerHTML='<div class="mk-hero"><div class="t1">🧺 أرخص سلة أساسيات النهاردة</div><div class="split">بنحسبها من الأسعار السارية…</div></div>';
+  if(drops && !drops.innerHTML) drops.innerHTML=loadingHTML();
+  fetchPricedRows().then(function(rows){
+    var basket=computeBasicsBasket(rows);
+    if(hero){
+      if(!basket){
+        hero.innerHTML='<div class="mk-hero"><div class="t1">🧺 أرخص سلة أساسيات النهاردة</div>'+
+          '<div class="split">لسه بنجمع أسعار أساسيات كفاية عشان نحسب سلة صادقة.</div></div>';
+      } else {
+        state._basicsBasket=basket;
+        hero.innerHTML='<div class="mk-hero">'+
+          '<div class="t1">🧺 أرخص سلة أساسيات النهاردة</div>'+
+          '<div class="t2">'+basket.items.length+' منتجات أساسية بأقل تجميعة</div>'+
+          '<div class="mid"><div class="total"><span class="num">'+fmt(basket.splitTotal)+'</span> <small>جنيه</small></div>'+
+          (basket.saving>0?'<div class="save">هتوفر <span class="num">'+fmt(basket.saving)+'</span> جنيه<br>'+esc(basket.savingLabel)+'</div>':"")+
+          '</div>'+
+          '<div class="split">التقسيمة الأرخص: '+basket.parts.map(function(pt){
+            return esc(pt.chain)+" ("+(SRC[pt.source_type]?SRC[pt.source_type].label:pt.source_type)+")";
+          }).join(" + ")+' · النهاردة</div>'+
+          '<button class="cta" id="heroBasketBtn">شوف تفاصيل السلة ←</button></div>';
+        var hb=$("#heroBasketBtn");
+        if(hb) hb.addEventListener("click", function(){
+          basket.items.forEach(function(it){
+            if(!state.list.some(function(x){return x.product_id===it.product_id;}))
+              state.list.push({product_id:it.product_id,name:it.name,brand:it.brand||null,
+                image_url:it.image_url||null,quantity:1});
+          });
+          saveList(); toast("اتضافت سلة الأساسيات لقايمتك"); go("list");
+        });
+      }
+    }
+    if(drops){
+      var today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+      var groups={};
+      rows.forEach(function(r){
+        var k=r.product_id+"|"+r.branch_id+"|"+r.source_type;
+        (groups[k]=groups[k]||[]).push(r);
+      });
+      var dropRows=[];
+      Object.keys(groups).forEach(function(k){
+        var g=groups[k].slice().sort(function(a,b){
+          return String(a.observed_at)<String(b.observed_at)?-1:1; });
+        var last=g[g.length-1];
+        var lastDay=new Date(last.observed_at).toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+        if(lastDay!==today || g.length<2) return;
+        var prev=g[g.length-2];
+        if(Number(last.price)<Number(prev.price))
+          dropRows.push({row:last,prev:Number(prev.price),
+            pct:(Number(prev.price)-Number(last.price))/Number(prev.price)*100});
+      });
+      dropRows.sort(function(a,b){return b.pct-a.pct;});
+      if(!dropRows.length){
+        drops.innerHTML='<div class="card"><div class="small mut">مفيش سعر نزل النهاردة في اللي رصدناه لحد دلوقتي. الأسعار بتتحدث كل صبح، وأي نزول هيظهر هنا بسعره القديم والجديد.</div></div>';
+      } else {
+        drops.innerHTML=dropRows.slice(0,5).map(function(d){
+          var r=d.row;
+          return '<button class="mk-drop" data-pid="'+r.product_id+'"><span class="grow">'+
+            '<span class="b14">'+esc(r.product_name)+'</span>'+
+            '<div class="small mut">'+esc(r.chain_name)+' · '+(SRC[r.source_type]?SRC[r.source_type].label:r.source_type)+
+            ' · '+dateAr(r.observed_at)+'</div></span>'+
+            '<span class="pr"><span class="num">'+fmt(r.price)+'</span> ج<span class="old num">'+fmt(d.prev)+'</span></span></button>';
+        }).join("");
+        drops.querySelectorAll("[data-pid]").forEach(function(b){
+          b.addEventListener("click", function(){ openProduct(b.dataset.pid); });
+        });
+      }
+    }
+  }).catch(function(e){
+    if(hero) hero.innerHTML='<div class="mk-hero"><div class="t1">🧺 أرخص سلة أساسيات النهاردة</div><div class="split">'+esc(arabicError(e))+'</div></div>';
+    if(drops) drops.innerHTML=errHTML(e);
+  });
+}
+
 /* ===== البداية ===== */
 function renderHome(){
+  renderHomeMockup();
   var rec=$("#recentScans");
   if(!state.recent.length) rec.innerHTML=emptyHTML("لسه ممسحتش حاجة","أول منتج تمسحه هيظهر هنا.");
   else rec.innerHTML=state.recent.slice(0,5).map(function(r){
@@ -1277,8 +1581,78 @@ function queryVariants(q){
 function prodSelect(){ return "id,name,brand,size_value,size_unit,barcode,category,image_url"; }
 /* بحث على الخادم: تطبيع عربي على الكتالوج نفسه + كلمات بأي ترتيب.
    الترتيب: مطابقة تامة، كل الكلمات، أغلب الكلمات — واللي مالوش سعر يتأخر. */
+/* إعادة محاولة واحدة عند فشل خادم/شبكة — فشل استعلام واحد ما يقتلش البحث */
+function rpcRetry(name, body){
+  return rpc(name, body).catch(function(e){
+    if(e && e.status && e.status<500) throw e;
+    return new Promise(function(res){ setTimeout(res,700); })
+      .then(function(){ return rpc(name, body); });
+  });
+}
+/* صلة الاسم بالبحث: كلمة كاملة، ثم بداية كلمة، ثم مطابقة بره الاسم
+   (اسم بديل/براند)، وأخيراً جزء من كلمة (رز جوه خرز، بيض جوه أبيض) */
+function wordVariants(w){
+  var out=[w];
+  ["وال","بال","لل","ال","و","ب","ل"].forEach(function(pre){
+    if(w.indexOf(pre)===0 && w.length>pre.length+1) out.push(w.slice(pre.length));
+  });
+  return out;
+}
+var SEARCH_SYNONYMS={
+  "رز":["ارز","rice"],"ارز":["رز","rice"],"حليب":["لبن","milk"],"لبن":["حليب","milk"],
+  "مكرونه":["باستا","pasta","spaghetti","penne"],"سكر":["sugar"],"زيت":["oil"],
+  "شاي":["tea"],"قهوه":["coffee"],"بيض":["eggs","egg"],"جبنه":["cheese"],
+  "دقيق":["flour"],"عدس":["lentils"],"صلصه":["sauce"],"نسكافيه":["nescafe"],
+  "فول":["beans"],"زبادي":["yogurt"],"عسل":["honey"],"تونه":["tuna"]
+};
+function relevanceInfo(q, p){
+  var qt=normAr(q).split(" ").filter(Boolean);
+  if(!qt.length) return {tier:2,pos:9};
+  var nameWords=normAr(p.name).split(" ").filter(Boolean);
+  var brandWords=normAr(p.brand).split(" ").filter(Boolean);
+  var worst=0, worstPos=0;
+  qt.forEach(function(t){
+    var terms=[t].concat(SEARCH_SYNONYMS[t]||[]);
+    var tier=3, pos=9;
+    nameWords.forEach(function(w,wi){
+      wordVariants(w).forEach(function(v){
+        terms.forEach(function(term){
+          if(v===term){ if(0<tier||(tier===0&&wi<pos)){tier=0;pos=wi;} }
+          else if(v.indexOf(term)===0 && tier>1){ tier=1; pos=wi; }
+          else if(v.indexOf(term)>=0 && tier>3){ tier=3; pos=wi; }
+          else if(v.indexOf(term)>=0 && tier===3 && pos===9){ pos=wi; }
+        });
+      });
+    });
+    if(tier===3){
+      var brandHit=brandWords.some(function(w){
+        return wordVariants(w).some(function(v){ return terms.indexOf(v)>=0; });
+      });
+      var inName=nameWords.join(" ");
+      var subHit=terms.some(function(term){ return inName.indexOf(term)>=0; });
+      if(brandHit){ tier=1; pos=5; }
+      else if(!subHit){ tier=2; pos=6; } /* مطابقة اسم بديل على الخادم */
+    }
+    if(tier>worst || (tier===worst && pos>worstPos)){ worst=tier; worstPos=pos; }
+  });
+  return {tier:worst,pos:worstPos};
+}
+function relevanceTier(q, p){ return relevanceInfo(q,p).tier; }
+function rankSearchRows(q, rows){
+  return rows.map(function(p,i){
+      var info=relevanceInfo(q,p);
+      return {p:p,i:i,tier:info.tier,pos:info.pos};
+    })
+    .sort(function(a,b){
+      return a.tier-b.tier
+        || ((a.p._best?0:1)-(b.p._best?0:1))
+        || a.pos-b.pos
+        || ((a.p._rank==null?9:a.p._rank)-(b.p._rank==null?9:b.p._rank))
+        || a.i-b.i;
+    }).map(function(x){ return x.p; });
+}
 function searchProducts(q, limit){
-  return rpc("search_products",{p_query:q, p_limit:limit||30}).then(function(rows){
+  return rpcRetry("search_products",{p_query:q, p_limit:limit||30}).then(function(rows){
     return (rows||[]).map(function(r){
       var p={id:r.id,name:r.name,brand:r.brand,size_value:r.size_value,
         size_unit:r.size_unit,barcode:r.barcode,category:r.category,
@@ -1388,10 +1762,16 @@ function fetchRelated(baseList, excludeIds, limit){
     jobs.push(rest("products?select="+prodSelect()+"&status=eq.approved&brand=ilike.*"+encodeURIComponent(br)+"*&limit=30")
       .then(function(r){return {rank:1,rows:r||[]};}).catch(function(){return {rank:1,rows:[]};}));
   });
-  tokens.slice(0,4).forEach(function(t){
-    jobs.push(searchProducts(t,30).then(function(r){return {rank:2,rows:r||[]};})
-      .catch(function(){return {rank:2,rows:[]};}));
-  });
+  /* بحث الكلمات بالتسلسل مش دفعة متوازية — التوازي كان بيوقع الخادم 500 */
+  var tokenJob=tokens.slice(0,3).reduce(function(chain,t){
+    return chain.then(function(acc){
+      return searchProducts(t,30).then(function(r){ acc.push({rank:2,rows:r||[]}); return acc; })
+        .catch(function(){ return acc; });
+    });
+  }, Promise.resolve([]));
+  jobs.push(tokenJob.then(function(parts){
+    return {rank:2,rows:parts.reduce(function(a,x){return a.concat(x.rows);},[])};
+  }));
   if(!jobs.length) return Promise.resolve([]);
   return Promise.all(jobs).then(function(parts){
     var byId={};
@@ -1427,8 +1807,24 @@ function bindNameSearch(input, resultsEl){
       ? '<div class="card"><div class="small mut">اكتب حرفين على الأقل…</div></div>' : "";
       return; }
     resultsEl.innerHTML=loadingHTML();
-    searchProducts(q,60).then(function(rows){
+    searchProducts(q,60).catch(function(e){
+      /* تدهور رشيق: لو البحث الأساسي وقع، جرّب الاقتراحات قبل الخطأ */
+      return rpcRetry("search_suggestions",{p_query:q}).then(function(sug){
+        if(!sug || !sug.length) throw e;
+        return sug.map(function(r){
+          var p={id:r.id,name:r.name,brand:r.brand,size_value:r.size_value,
+            size_unit:r.size_unit,barcode:r.barcode,category:r.category,
+            image_url:r.image_url,_rank:3};
+          if(r.has_current_price) p._best={price:r.cheapest_price,
+            source_type:r.cheapest_source_type,chain_name:r.cheapest_chain_name,
+            observed_at:r.cheapest_observed_at,category:r.category,
+            unit_price:null,unit_basis:null,branch_name:""};
+          return p;
+        });
+      });
+    }).then(function(rows){
       if(my!==seq) return;
+      rows=rankSearchRows(q, rows);
       if(!rows.length){
         var words=q.split(/\s+/).filter(Boolean);
         var shorter=words.length>1 ? words.slice(0,-1).join(" ") : words[0].slice(0,Math.max(2,words[0].length-1));
@@ -1468,16 +1864,63 @@ function bindNameSearch(input, resultsEl){
         }).catch(function(){});
         return;
       }
+      var priced=rows.filter(function(p){return p._best;});
+      var unpriced=rows.filter(function(p){return !p._best;});
+      resultsEl.innerHTML='<div class="mk-count">لقينا '+rows.length+' نتيجة'+
+        (priced.length?' · '+priced.length+' بسعر ساري':'')+
+        (unpriced.length?' · '+unpriced.length+' لسه بلا سعر':'')+'</div>';
       var main=document.createElement("div"); main.className="stack";
-      resultsEl.innerHTML=""; resultsEl.appendChild(main);
-      renderResultRows(main, rows).then(function(){
+      resultsEl.appendChild(main);
+      var shownPriced=Math.min(20,priced.length);
+      function drawPriced(){
+        return renderResultRows(main, priced.slice(0,shownPriced)).then(function(){
+          if(shownPriced<priced.length){
+            var more=document.createElement("button");
+            more.className="btn"; more.textContent="عرض المزيد من النتائج المسعّرة ("+(priced.length-shownPriced)+" باقي)";
+            more.addEventListener("click", function(){
+              shownPriced=Math.min(priced.length,shownPriced+20); drawPriced();
+            });
+            main.appendChild(more);
+          }
+        });
+      }
+      var firstDraw=priced.length?drawPriced():Promise.resolve();
+      firstDraw.then(function(){
         if(my!==seq) return;
+        if(unpriced.length){
+          var tail=document.createElement("div");
+          var btn=document.createElement("button");
+          btn.className="btn";
+          btn.textContent="عرض المزيد: "+unpriced.length+" منتج لسه بلا سعر";
+          var tailRows=document.createElement("div");
+          tailRows.className="stack"; tailRows.style.marginTop="12px"; tailRows.style.display="none";
+          btn.addEventListener("click", function(){
+            if(tailRows.style.display==="none"){
+              tailRows.style.display="";
+              btn.textContent="اخفي المنتجات بلا سعر";
+              if(!tailRows.innerHTML) renderResultRows(tailRows, unpriced);
+            } else {
+              tailRows.style.display="none";
+              btn.textContent="عرض المزيد: "+unpriced.length+" منتج لسه بلا سعر";
+            }
+          });
+          tail.appendChild(btn); tail.appendChild(tailRows);
+          tail.style.marginTop="12px";
+          resultsEl.appendChild(tail);
+        }
         var rel=document.createElement("div");
         rel.innerHTML=relatedHTML("search");
         resultsEl.appendChild(rel);
         fillRelated(rows.slice(0,5), rows.map(function(p){return p.id;}), "search");
       });
-    }).catch(function(e){ if(my===seq) resultsEl.innerHTML=errHTML(e); });
+    }).catch(function(e){
+      if(my!==seq) return;
+      resultsEl.innerHTML='<div class="card stack"><div class="b16">البحث وقف لحظة</div>'+
+        '<div class="small mut">'+esc(arabicError(e))+' — كلمتك محفوظة، دوس جرّب تاني.</div>'+
+        '<button class="btn primary" id="searchRetryBtn">جرّب تاني</button></div>';
+      var rb=$("#searchRetryBtn");
+      if(rb) rb.addEventListener("click", run);
+    });
   }
   input.addEventListener("input", function(){ clearTimeout(timer); timer=setTimeout(run,300); });
   input.addEventListener("keydown", function(e){ if(e.key==="Enter"){ clearTimeout(timer); run(); } });
@@ -1538,6 +1981,12 @@ function nearestBranchCard(product){
     ' · مفيش سعر رف مسجل هنا للمنتج ده لسه.</div>'+
     '<button class="btn primary" id="regShelfHere">سجّل السعر من الفرع ده</button></div>';
 }
+function mkSrcShort(t){
+  return t==="shelf"||t==="admin" ? '<span class="mk-src shelf">رف</span>'
+    : t==="chain_online" ? '<span class="mk-src online">أونلاين</span>'
+    : t==="flyer" ? '<span class="mk-src flyer">نشرة</span>'
+    : '<span class="mk-src flyer">'+esc(SRC[t]?SRC[t].label:t)+'</span>';
+}
 function prodTopHTML(elig, product){
   if(!elig.length)
     return '<div class="note-card" style="margin-bottom:12px;">مفيش سعر ساري للمنتج ده دلوقتي، فمفيش سعر مرشح.</div>'+
@@ -1546,24 +1995,87 @@ function prodTopHTML(elig, product){
         : '<div class="card"><div class="small mut" style="margin-bottom:8px;">فعّل موقعك عشان نوريك أقرب فرع معتمد ومسافته، وتقدر تسجل السعر من هناك.</div>'+
           '<button class="btn primary" id="enableGps">فعّل موقعك</button></div>');
   var rec=recommendedRow(elig), near=nearestRow(elig);
-  var html='<h3 class="sec" style="margin-top:0;">السعر المرشح</h3>';
-  html+=priceCardHTML(rec.row,{distM:rec.distM});
-  html+='<div class="small mut" style="margin:6px 0 12px;">'+(state.gps
-    ? 'المرشح هو الأوفر سعراً وقرباً: بنحسب السعر + ٢ جنيه لكل كيلو مشوار تقريباً، والسعر الأونلاين من غير مشوار.'
-    : 'المرشح هو أرخص سعر ساري. فعّل موقعك عشان الترشيح يحسب القرب كمان.')+'</div>';
-  html+='<h3 class="sec">الأقرب ليك</h3>';
-  if(near){
-    html+=priceCardHTML(near.row,{distM:near.distM});
-    if(rec.row===near.row)
-      html+='<div class="small mut" style="margin-top:6px;">وهو نفسه السعر المرشح.</div>';
-  } else if(state.gps){
-    html+='<div class="note-card" style="margin-bottom:8px;">مفيش سعر رف ساري للمنتج ده في فرع — الأسعار السارية المتاحة أونلاين أو نشرة بس، ومش هنمثلها كفرع قريب منك.</div>'+
-      nearestBranchCard(product);
-  } else {
-    html+='<div class="card"><div class="small mut" style="margin-bottom:8px;">فعّل موقعك عشان نوريك أقرب فرع عنده سعر ساري للمنتج ده ومسافته منك.</div>'+
-      '<button class="btn primary" id="enableGps">فعّل موقعك</button></div>';
+  var cheapest=elig[0];
+  function subOf(x){
+    var r=x.row;
+    return esc(priceTitle(r))+'<br>'+mkSrcShort(r.source_type)+' '+dateAr(r.observed_at)+
+      (x.distM!=null?' · '+fmtDist(x.distM):"")+
+      (r.source_type==="flyer"&&r.valid_until?'<br>سارية لحد '+dateAr(r.valid_until):"");
   }
+  var html='<div class="mk-two">';
+  html+='<div class="mk-topcard best"><div class="lab">★ أرخص سعر</div>'+
+    '<div class="pr"><span class="num">'+fmt(cheapest.price)+'</span> <small>جنيه</small></div>'+
+    '<div class="sub">'+subOf({row:cheapest,distM:rowDistM(cheapest)})+'</div></div>';
+  if(near){
+    html+='<div class="mk-topcard"><div class="lab">◎ الأقرب ليك</div>'+
+      '<div class="pr"><span class="num">'+fmt(near.row.price)+'</span> <small>جنيه</small></div>'+
+      '<div class="sub">'+subOf(near)+'</div></div>';
+  } else if(state.gps){
+    html+='<div class="mk-topcard"><div class="lab">◎ الأقرب ليك</div>'+
+      '<div class="sub" style="margin-top:8px;">مفيش سعر رف ساري في فرع — المتاح أونلاين أو نشرة بس، ومش هنمثلها كفرع قريب.</div></div>';
+  } else {
+    html+='<div class="mk-topcard"><div class="lab">◎ الأقرب ليك</div>'+
+      '<div class="sub" style="margin:8px 0;">فعّل موقعك عشان نوريك أقرب فرع عنده سعر ساري ومسافته.</div>'+
+      '<button class="btn primary" id="enableGps" style="height:44px;">فعّل موقعك</button></div>';
+  }
+  html+='</div>';
+  if(rec && rec.row!==cheapest)
+    html+='<div class="small mut" style="margin:-4px 0 12px;">السعر المرشح بعد حساب المشوار: <b>'+esc(priceTitle(rec.row))+'</b> بـ <span class="num">'+fmt(rec.row.price)+'</span> ج'+(rec.distM!=null?' على بُعد '+fmtDist(rec.distM):"")+' (السعر + ٢ جنيه لكل كيلو تقريباً).</div>';
+  if(state.gps && !near) html+=nearestBranchCard(product);
   return html;
+}
+function fillPriceHistory(pid){
+  var el=document.getElementById("priceHistory"); if(!el) return;
+  rest("prices?select=price,observed_at,source_type&product_id=eq."+pid+
+       "&status=eq.published&order=observed_at.asc&limit=300")
+  .then(function(rows){
+    var byDay={};
+    (rows||[]).forEach(function(r){
+      var day=new Date(r.observed_at).toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+      if(byDay[day]==null || Number(r.price)<byDay[day]) byDay[day]=Number(r.price);
+    });
+    var days=Object.keys(byDay).sort();
+    var head='<div class="t">تاريخ السعر — آخر ٣٠ يوم</div>';
+    if(days.length<2){
+      el.innerHTML=head+'<div class="d" style="color:var(--mut);">لسه بنجمع تاريخ السعر</div>'+
+        '<div class="small mut" style="margin-top:6px;">عندنا رصد من '+(days.length?dateAr(days[0]):"النهاردة")+
+        ' بس لحد دلوقتي، والرسم بيظهر لما يبقى عندنا رصد في يومين مختلفين على الأقل. مش هنخترع منحنى.</div>';
+      return;
+    }
+    var pts=days.map(function(d){ return {day:d,price:byDay[d]}; });
+    var first=pts[0].price, last=pts[pts.length-1].price;
+    var pct=first?((last-first)/first*100):0;
+    var deltaTxt=Math.abs(pct)<0.05 ? "السعر ثابت في فترة الرصد"
+      : pct<0 ? "أرخص سعر نزل "+fmt(Math.abs(pct))+"٪ في فترة الرصد ↓"
+      : "أرخص سعر زاد "+fmt(pct)+"٪ في فترة الرصد ↑";
+    var min=Math.min.apply(null,pts.map(function(x){return x.price;}));
+    var max=Math.max.apply(null,pts.map(function(x){return x.price;}));
+    if(max===min){ max+=1; min-=1; }
+    var W=340,H=110,pad=14;
+    var coords=pts.map(function(x,i){
+      var px=W-pad-(pts.length===1?0:i*(W-2*pad)/(pts.length-1));
+      var py=pad+(max-x.price)/(max-min)*(H-2*pad-14);
+      return [px,py];
+    });
+    var line=coords.map(function(c){return c[0].toFixed(1)+","+c[1].toFixed(1);}).join(" ");
+    el.innerHTML=head+'<div class="d">'+deltaTxt+'</div>'+
+      '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="رسم تاريخ السعر">'+
+      [0.25,0.55,0.85].map(function(f){
+        return '<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+(H*f)+'" y2="'+(H*f)+'" stroke="var(--line)" stroke-width="1"/>';
+      }).join("")+
+      '<polyline points="'+line+'" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linejoin="round"/>'+
+      coords.map(function(c){
+        return '<circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="3.5" fill="var(--green)"/>';
+      }).join("")+
+      '<text x="'+coords[0][0]+'" y="'+(coords[0][1]-8)+'" text-anchor="middle" font-size="11" font-weight="800" fill="var(--mut)">'+fmt(first)+' ج</text>'+
+      '<text x="'+coords[coords.length-1][0]+'" y="'+(coords[coords.length-1][1]-8)+'" text-anchor="middle" font-size="11" font-weight="800" fill="var(--mut)">'+fmt(last)+' ج</text>'+
+      '</svg>'+
+      '<div class="axis"><span>النهاردة</span><span>من '+dateAr(pts[0].day)+'</span></div>'+
+      '<div class="small mut" style="margin-top:4px;">أرخص سعر مرصود كل يوم من كل المصادر، بمصدره وتاريخه في القائمة تحت.</div>';
+  }).catch(function(){
+    el.innerHTML='<div class="t">تاريخ السعر — آخر ٣٠ يوم</div>'+
+      '<div class="small mut" style="margin-top:6px;">تاريخ السعر ما اتحملش دلوقتي، والأسعار الحالية تحت شغالة.</div>';
+  });
 }
 function wireProdTop(elig, product){
   var reg=$("#regShelfHere");
@@ -1586,11 +2098,26 @@ function wireProdTop(elig, product){
     });
   });
 }
+function mkPriceCardHTML(x, isBest){
+  var d=rowDistM(x);
+  var stale=!priceCurrent(x);
+  return '<div class="mk-pricecard'+(isBest?" best":"")+'"'+(stale?' style="opacity:.55;"':"")+'>'+
+    '<span class="grow"><span class="b14">'+esc(priceTitle(x))+(isBest?' ★':"")+'</span>'+
+    '<div class="small mut" style="margin-top:3px;">'+mkSrcShort(x.source_type)+' '+dateAr(x.observed_at)+
+    ' · '+ageLabel(x.observed_at)+
+    (d!=null?' · '+fmtDist(d):"")+
+    (x.source_type==="flyer"&&x.valid_until?' · سارية لحد '+dateAr(x.valid_until):"")+
+    (stale?' · آخر سعر معروف':priceAging(x)?' · بيقدم':"")+'</div></span>'+
+    '<span><div class="pr"><span class="num">'+fmt(x.price)+'</span> ج</div>'+
+    '<div class="unit">لـ'+unitLabel(x.unit_basis)+' <span class="num">'+fmt(x.unit_price)+'</span> ج</div></span></div>';
+}
 function prodListHTML(elig, rest){
-  var html=elig.map(function(x){ return priceCardHTML(x,{distM:rowDistM(x)}); }).join("");
+  var html=elig.map(function(x,i){ return mkPriceCardHTML(x, i===0); }).join("");
   if(rest.length){
     html+='<div class="small mut" style="margin:4px 0;">اللي تحت برّه الترتيب: آخر سعر معروف أو بيانات ناقصة.</div>'+
-      rest.map(function(x){ return priceCardHTML(x); }).join("");
+      rest.map(function(x){
+        return priceComplete(x)?mkPriceCardHTML(x,false):priceCardHTML(x);
+      }).join("");
   }
   return html;
 }
@@ -1632,10 +2159,11 @@ function openProduct(pid){
     var hasOnline=rows.some(isOnline);
     var html='<div class="row" style="align-items:flex-start;margin-bottom:12px;">'+prodImgHTML(p,"lg")+
       '<div class="grow" style="min-width:0;"><h2 class="stitle" style="margin:0 0 4px;">'+esc(p.name)+'</h2>'+
-      '<div class="small mut">'+(p.brand?'<bdi>'+esc(p.brand)+'</bdi> · ':'')+sizeLabel(p)+(p.barcode?' · باركود <span class="num">'+esc(p.barcode)+'</span>':'')+'</div></div></div>';
+      '<div class="small mut">'+(p.brand?'<bdi>'+esc(p.brand)+'</bdi> · ':'')+sizeLabel(p)+(p.category?' · '+esc(p.category):'')+(p.barcode?'<br>الباركود: <span class="num">'+esc(p.barcode)+'</span>':'')+'</div></div></div>';
     html+='<div id="prodTop">'+prodTopHTML(elig, p)+'</div>';
+    html+='<div class="mk-hist" id="priceHistory">'+loadingHTML()+'</div>';
     if(elig.length || restRows.length){
-      html+='<h3 class="sec">كل الأسعار من الأرخص للأغلى</h3>'+
+      html+='<h3 class="sec">الأسعار حواليك — من الأرخص</h3>'+
         '<div class="stack" id="prodPriceList">'+prodListHTML(elig,restRows)+'</div>';
       html+='<div class="small mut" style="margin-top:8px;">كل سعر من مصدره لوحده — الأسعار المتعارضة مش بتتدمج ولا بتتوسط. سعر الرف طازج أول 14 يوم، وبيقدم لحد 30 يوم بعلامة «بيقدم»، وبعدها يبقى آخر سعر معروف برّه المقارنة.</div>';
       if(hasOnline) html+='<div class="note-card" style="margin-top:8px;">السعر <b>الأونلاين</b> من موقع السلسلة وقت قراءته، وممكن يختلف عن <b>سعر الرف</b> جوه الفرع. كل واحد معروض لوحده بمصدره وتاريخه.</div>';
@@ -1643,7 +2171,7 @@ function openProduct(pid){
       html+=emptyHTML("لسه مفيش سعر منشور للمنتج ده","أول سعر يتأكد مرتين هيظهر هنا بمصدره وتاريخه.");
     }
     html+='<div class="stack" style="margin-top:16px;">'+
-      '<button class="btn primary" id="addToList">ضيف للقايمة</button>'+
+      '<button class="btn primary" id="addToList">+ ضيف لقايمتي</button>'+
       '<button class="btn" id="shelfFromProd">سجّل سعر الرف اللي شايفه</button></div>';
     var reportRows=rows.filter(function(x){return x.branch_id && priceComplete(x);});
     if(reportRows.length){
@@ -1655,6 +2183,7 @@ function openProduct(pid){
     html+=relatedHTML("prod");
     $("#productBody").innerHTML=html;
     wireProdTop(elig, p);
+    fillPriceHistory(p.id);
     fillRelated([p],[p.id],"prod");
     fillDupCopies(p);
     $("#addToList").addEventListener("click", function(){ addToList(p); toast("اتضاف للقايمة"); });
@@ -1713,14 +2242,16 @@ function openProductGroup(ids){
       '<div class="small mut">'+(p.brand?'<bdi>'+esc(p.brand)+'</bdi> · ':'')+sizeLabel(p)+'</div>'+
       '<span class="dup-badge">'+prods.length+' نسخ من نفس المنتج — كل الأسعار هنا</span></div></div>';
     html+='<div id="prodTop">'+prodTopHTML(elig,p)+'</div>';
-    html+='<h3 class="sec">كل الأسعار من الأرخص للأغلى</h3>'+
+    html+='<div class="mk-hist" id="priceHistory">'+loadingHTML()+'</div>';
+    html+='<h3 class="sec">الأسعار حواليك — من الأرخص</h3>'+
       '<div class="stack" id="prodPriceList">'+prodListHTML(elig,restRows)+'</div>';
     html+='<div class="stack" style="margin-top:16px;">'+
-      '<button class="btn primary" id="addToList">ضيف للقايمة</button>'+
+      '<button class="btn primary" id="addToList">+ ضيف لقايمتي</button>'+
       '<button class="btn" id="shelfFromProd">سجّل سعر الرف اللي شايفه</button></div>';
     html+=relatedHTML("prod");
     $("#productBody").innerHTML=html;
     wireProdTop(elig,p);
+    fillPriceHistory(p.id);
     fillRelated([p],ids,"prod");
     $("#addToList").addEventListener("click",function(){addToList(p);toast("اتضاف للقايمة");});
     $("#shelfFromProd").addEventListener("click",function(){
@@ -2050,7 +2581,7 @@ function renderNearbyBody(html){
   var el=$("#nearbyBody"); if(el) el.innerHTML=html;
 }
 function nearbyShell(inner){
-  return '<h2 class="stitle">سوبر ماركت قريبة منك</h2>'+
+  return '<h2 class="stitle">◎ أسعار قريبة منك</h2>'+
     '<div class="small mut" style="margin-bottom:12px;">كل السوبر ماركت ومحلات البقالة اللي حوالينك من خريطة OpenStreetMap، مرتبة بالأقرب. دوس على أي محل عشان تفتحه في خرائط جوجل أو تقترحه كفرع.</div>'+
     '<div class="radius-row" role="tablist" aria-label="نطاق البحث">'+
     [1,3,5,10].map(function(r){
@@ -2182,12 +2713,186 @@ function loadNearby(){
     if(currentScreen==="nearby") drawNearby();
   });
 }
+
+/* ===== خريطة دبابيس الأسعار (الصورة التخيلية 4) =====
+   الدبوس عند أقرب فرع معتمد للسلسلة، والسعر متسمي بنوعه:
+   الأونلاين/النشرة مش سعر الفرع، وسعر الرف بس هو سعر فرع حقيقي. */
+function pricePinRows(){
+  var rows=(nearby.priceRows||[]).filter(priceEligible);
+  if(nearby.priceSort==="shelf")
+    rows=rows.filter(function(r){return r.source_type==="shelf"||r.source_type==="admin";});
+  rows=rows.map(function(r){
+    var branch=null, dist=null;
+    if((r.source_type==="shelf"||r.source_type==="admin") && r.branch_id)
+      branch=branchById(r.branch_id);
+    if(!branch){
+      var sameChain=state.branches.filter(function(b){
+        return b.chain_name===r.chain_name && b.lat!=null && b.lng!=null;
+      });
+      if(sameChain.length && state.gps)
+        branch=sameChain.slice().sort(function(a,b){
+          return distM(state.gps,a)-distM(state.gps,b); })[0];
+      else branch=sameChain[0]||null;
+    }
+    if(branch && state.gps) dist=distM(state.gps,branch);
+    return {row:r,branch:branch,dist:dist};
+  });
+  if(nearby.priceSort==="near")
+    rows.sort(function(a,b){
+      return (a.dist==null?1e12:a.dist)-(b.dist==null?1e12:b.dist)
+        || Number(a.row.price)-Number(b.row.price); });
+  else
+    rows.sort(function(a,b){ return Number(a.row.price)-Number(b.row.price); });
+  return rows;
+}
+function ensurePriceProduct(){
+  if(nearby.priceProduct || nearby.priceLoading) return;
+  nearby.priceLoading=1;
+  var pick=null;
+  if(state.list.length) pick={id:state.list[0].product_id,name:state.list[0].name};
+  var start=pick?Promise.resolve(pick):Promise.all([fetchPricedRows(),loadBranches().catch(function(){})]).then(function(res){
+    var rows=res[0];
+    var chainsWithBranches={};
+    state.branches.forEach(function(b){ if(b.lat!=null) chainsWithBranches[b.chain_name]=1; });
+    var basket=computeBasicsBasket(rows);
+    if(basket){
+      var withBranch=basket.items.filter(function(it){
+        return it.rows.some(function(r){return chainsWithBranches[r.chain_name];});
+      })[0];
+      var chosen=withBranch||basket.items[0];
+      if(chosen) return {id:chosen.product_id,name:chosen.name};
+    }
+    var sugar=rows.filter(priceEligible).filter(function(r){
+      return relevanceTier("سكر",{name:r.product_name,brand:r.brand})<=1;
+    }).sort(function(a,b){return Number(a.price)-Number(b.price);})[0];
+    return sugar?{id:sugar.product_id,name:sugar.product_name}:null;
+  });
+  start.then(function(prod){
+    if(!prod){ nearby.priceLoading=0; nearby.priceRows=[]; return; }
+    nearby.priceProduct=prod;
+    return rpcRetry("product_price_comparison",{p_product_id:prod.id})
+      .then(function(rows){ nearby.priceRows=rows||[]; });
+  }).then(function(){
+    nearby.priceLoading=0;
+    if(currentScreen==="nearby") drawNearby();
+  }).catch(function(){
+    nearby.priceLoading=0; nearby.priceRows=[];
+    if(currentScreen==="nearby") drawNearby();
+  });
+}
+function pricePinsHTML(){
+  ensurePriceProduct();
+  var prod=nearby.priceProduct;
+  var html='<div class="mk-prodbar"><span aria-hidden="true">🧂</span>'+
+    '<span class="nm">'+(prod?esc(prod.name):"بنختار منتج أساسي…")+'</span>'+
+    '<button class="chg" id="changePriceProduct">غيّر المنتج ▾</button></div>';
+  if(nearby.priceLoading || !prod)
+    return html+'<div class="card" style="margin-top:12px;"><div class="small mut">بنحمّل أسعار المنتج القريبة…</div></div>';
+  var pins=pricePinRows();
+  var sort=nearby.priceSort||"cheap";
+  var chips='<div class="mk-chips" role="tablist" aria-label="ترتيب الأسعار">'+
+    [["cheap","الأرخص الأول"],["near","الأقرب الأول"],["shelf","سعر رف بس"]].map(function(c){
+      return '<button data-price-sort="'+c[0]+'" class="'+(sort===c[0]?"sel":"")+'">'+c[1]+'</button>';
+    }).join("")+'</div>';
+  if(!pins.length){
+    return html+chips+'<div class="card empty"><div class="b16">'+
+      (sort==="shelf"?"لسه مفيش سعر رف للمنتج ده":"مفيش سعر ساري للمنتج ده دلوقتي")+'</div>'+
+      '<div class="small mut">'+(sort==="shelf"
+        ?"أسعار الرف لسه صفر في الفروع، فمش هنحط دبوس وهمي. شوف الأرخص الأول للأونلاين والنشرة متسميين بنوعهم."
+        :"جرّب منتج تاني من قايمتك أو دور بالاسم.")+'</div></div>';
+  }
+  if(state.gps){
+    var maxD=Math.max.apply(null,pins.map(function(x){return x.dist||0;}).concat([1000]))*1.25;
+    var W=400,H=320,cx=W/2,cy=H/2,scale=(Math.min(W,H)/2-16)/maxD;
+    function proj(pt){
+      var dx=(pt.lng-state.gps.lng)*111320*Math.cos(state.gps.lat*Math.PI/180);
+      var dy=(pt.lat-state.gps.lat)*110540;
+      return [cx+dx*scale,cy-dy*scale];
+    }
+    html+='<div class="mk-mapwrap"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+
+      '<rect width="'+W+'" height="'+H+'" fill="var(--chip)"/>'+
+      nearby.roads.map(function(rd){
+        var pts=rd.pts.map(function(pt){var q=proj(pt);return q[0].toFixed(1)+","+q[1].toFixed(1);}).join(" ");
+        return '<polyline points="'+pts+'" fill="none" stroke="'+(rd.major?"var(--mut)":"var(--card)")+
+          '" stroke-width="'+(rd.major?5:3)+'" opacity=".8"/>';
+      }).join("")+'</svg>';
+    pins.slice(0,6).forEach(function(x,i){
+      if(!x.branch) return;
+      var q=proj(x.branch);
+      var left=Math.max(14,Math.min(86,q[0]/W*100));
+      var top=Math.max(18,Math.min(88,q[1]/H*100));
+      html+='<button class="mk-pin'+(i===0&&sort==="cheap"?" best":"")+'" data-price-pin="'+i+'" '+
+        'style="left:'+left+'%;top:'+top+'%;">'+
+        '<div class="pr"><span class="num">'+fmt(x.row.price)+'</span> ج</div>'+
+        '<div class="sub">'+esc(x.row.chain_name)+(x.dist!=null?' · '+fmtDist(x.dist):"")+'</div></button>';
+    });
+    html+='<div class="mk-you" style="left:50%;top:50%;"><div class="dot"></div><span class="lab">انت هنا</span></div>';
+    html+='<div class="map-attr" style="position:absolute;inset-inline-end:6px;bottom:6px;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:11px;">© OpenStreetMap contributors</div></div>';
+  } else {
+    html+='<div class="card" style="margin-top:12px;"><div class="small mut" style="margin-bottom:8px;">فعّل موقعك عشان الدبابيس تتحط على الخريطة بمسافاتها. الأسعار تحت مرتبة من غير مسافة.</div>'+
+      '<button class="btn primary" id="pricePinsGps">فعّل موقعك</button></div>';
+  }
+  html+=chips;
+  html+='<h3 class="sec" style="margin-top:4px;">الفروع مرتبة بالسعر والمسافة</h3>';
+  var cheapest=Math.min.apply(null,pins.map(function(x){return Number(x.row.price);}));
+  html+='<div class="stack">'+pins.map(function(x,i){
+    var r=x.row;
+    return '<button class="mk-pricecard'+(Number(r.price)===cheapest?" best":"")+'" data-price-open="'+r.product_id+'">'+
+      '<span class="grow"><span class="b14">'+esc(priceTitle(r))+(Number(r.price)===cheapest?' ★':"")+'</span>'+
+      '<div class="small mut" style="margin-top:3px;">'+mkSrcShort(r.source_type)+' '+dateAr(r.observed_at)+
+      (x.dist!=null?' · '+fmtDist(x.dist)+' منك':"")+
+      (r.source_type==="flyer"&&r.valid_until?' · سارية لحد '+dateAr(r.valid_until):"")+
+      ((r.source_type==="chain_online"||r.source_type==="flyer")&&x.branch
+        ?'<br>الدبوس عند أقرب فرع '+esc(x.branch.chain_name)+' — '+esc(x.branch.name)+'، والسعر نفسه '+(r.source_type==="flyer"?"نشرة":"أونلاين")+' مش سعر الفرع':"")+
+      '</div></span>'+
+      '<span><div class="pr"><span class="num">'+fmt(r.price)+'</span> ج</div>'+
+      '<div class="unit">'+(Number(r.price)===cheapest?"الأرخص":'+'+fmt(Number(r.price)-cheapest)+' ج')+'</div></span></button>';
+  }).join("")+'</div>';
+  return html;
+}
+function bindPricePins(){
+  document.querySelectorAll("[data-price-sort]").forEach(function(b){
+    b.addEventListener("click", function(){
+      nearby.priceSort=b.dataset.priceSort; drawNearby();
+    });
+  });
+  document.querySelectorAll("[data-price-open]").forEach(function(b){
+    b.addEventListener("click", function(){ openProduct(b.dataset.priceOpen); });
+  });
+  document.querySelectorAll("[data-price-pin]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(nearby.priceProduct) openProduct(nearby.priceProduct.id);
+    });
+  });
+  var ch=$("#changePriceProduct");
+  if(ch) ch.addEventListener("click", function(){
+    var opts=state.list.map(function(i){return {id:i.product_id,name:i.name};});
+    if(state._basicsBasket) state._basicsBasket.items.forEach(function(it){
+      if(!opts.some(function(o){return o.id===it.product_id;}))
+        opts.push({id:it.product_id,name:it.name});
+    });
+    if(!opts.length){ openFind("name"); toast("دور على منتج وافتحه، وبعدين ارجع لقريب مني"); return; }
+    var idx=opts.findIndex(function(o){
+      return nearby.priceProduct && o.id===nearby.priceProduct.id; });
+    var next=opts[(idx+1)%opts.length];
+    nearby.priceProduct=next; nearby.priceRows=null; nearby.priceLoading=0;
+    ensurePriceProduct(); drawNearby();
+    toast("المنتج: "+next.name);
+  });
+  var gp=$("#pricePinsGps");
+  if(gp) gp.addEventListener("click", function(){
+    gp.disabled=true; gp.textContent="بنحدد موقعك…";
+    getGPS().then(function(g){ if(g) loadNearby(); else drawNearby(); });
+  });
+}
+
 function drawNearby(){
   var inner = "";
   if(nearby.gpsRestored){
     inner += '<div class="small mut" style="margin-bottom:8px;">دي نتائج آخر موقع معروف ليك. '+
       '<button class="btn" id="nearbyRefreshGps" style="min-height:40px;">حدّث موقعي</button></div>';
   }
+  inner += pricePinsHTML();
   inner += branchesSectionHTML();
   inner += '<h3 class="stitle" style="font-size:17px;margin-top:16px;">كل السوبر ماركت اللي حواليك على الخريطة</h3>';
   if(nearby.osmState==="loading"){
@@ -2217,6 +2922,7 @@ function drawNearby(){
   }
   renderNearbyBody(nearbyShell(inner));
   bindNearbyShell();
+  bindPricePins();
   var rb=$("#nearbyRetry"); if(rb) rb.addEventListener("click", loadNearby);
   document.querySelectorAll("[data-widen]").forEach(function(b){
     b.addEventListener("click", function(){
@@ -2382,13 +3088,17 @@ function renderList(){
   if(!state.list.length){
     itemsEl.innerHTML=""; emptyEl.style.display="block";
     $("#listTotals").innerHTML='<div class="small mut">ضيف أصناف عشان نحسب تكلفة القايمة في كل فرع مكتمل.</div>';
-    $("#splitBox").innerHTML=""; return;
+    $("#splitBox").innerHTML=""; var ls=$("#listSummary"); if(ls) ls.innerHTML="";
+    var sub0=$("#listSub"); if(sub0) sub0.textContent=""; return;
   }
   emptyEl.style.display="none";
+  var subEl=$("#listSub");
+  if(subEl) subEl.textContent=state.list.length+" منتج · الأسعار السارية النهاردة، كل سعر بمصدره وتاريخه";
   itemsEl.innerHTML=state.list.map(function(i,idx){
-    return '<div class="card row">'+prodImgHTML(i,"sm")+'<div class="grow" style="min-width:0;"><div class="b14">'+esc(i.name)+'</div><div id="listPrice-'+idx+'"></div></div>'+
-      '<div class="qty"><button data-dec="'+idx+'" aria-label="قلل">−</button><span class="n num">'+i.quantity+'</span><button data-inc="'+idx+'" aria-label="زود">+</button></div>'+
-      '<button class="btn ghost" data-del="'+idx+'">شيل</button></div>';
+    return '<div class="card list-card"><div class="top">'+prodImgHTML(i,"sm")+
+      '<div class="grow"><div class="b14">'+esc(i.name)+'</div><div id="listPrice-'+idx+'"></div></div></div>'+
+      '<div class="controls"><div class="qty"><button data-dec="'+idx+'" aria-label="قلل">−</button><span class="n num">'+i.quantity+'</span><button data-inc="'+idx+'" aria-label="زود">+</button></div>'+
+      '<button class="btn ghost" data-del="'+idx+'">شيل من القايمة</button></div></div>';
   }).join("");
   itemsEl.querySelectorAll("[data-inc]").forEach(function(b){ b.addEventListener("click",function(){ state.list[Number(b.dataset.inc)].quantity++; saveList(); renderList(); }); });
   itemsEl.querySelectorAll("[data-dec]").forEach(function(b){ b.addEventListener("click",function(){ var i=state.list[Number(b.dataset.dec)]; i.quantity=Math.max(1,i.quantity-1); saveList(); renderList(); }); });
@@ -2448,49 +3158,108 @@ function renderList(){
         var x=t.items[item.product_id];
         if(x){ covered++; cost+=Number(x.price)*Number(item.quantity); }
       });
-      return {branch_name:t.branch_name,chain_name:t.chain_name,
+      return {_key:k,branch_name:t.branch_name,chain_name:t.chain_name,
         source_type:t.source_type,is_chain_source:t.is_chain_source,
         covered:covered,total_items:state.list.length,
         is_complete:covered===state.list.length,total_cost:cost};
     }).sort(function(a,b){
-      return (b.is_complete-a.is_complete)||(a.total_cost-b.total_cost);
+      return (b.covered-a.covered)||(a.total_cost-b.total_cost);
     });
     if(!totalRows.length){
       $("#listTotals").innerHTML=emptyHTML("لسه مفيش أسعار منشورة سارية لأصناف قايمتك",
         "المقارنة بتظهر لما يبقى فيه سعر أونلاين أو نشرة أو رف ساري لأي صنف.");
       return;
     }
-    $("#listTotals").innerHTML='<div class="b16" style="margin-bottom:6px;">تكلفة القايمة حسب المصدر</div>'+
-      '<div class="small mut" style="margin-bottom:8px;">ادعاء التوفير للمصدر المكتمل بس. الناقص بيظهر بتغطيته من غير مقارنة. الأونلاين والنشرة متسميين بنوعهم ومش فروع شراء.</div>'+
-      totalRows.map(function(t){
-        var title=t.is_chain_source
-          ? esc(t.chain_name)+" — "+esc(SRC[t.source_type]?SRC[t.source_type].label:t.source_type)
-          : esc(t.chain_name)+" — "+esc(t.branch_name);
-        return '<div class="total-row"><div class="grow"><div class="b14">'+title+'</div>'+
-        '<div class="small mut">تغطية '+t.covered+'/'+t.total_items+
-        (t.is_complete?' · <span class="chip best">مكتمل</span>':"")+'</div></div>'+
-        '<div class="b16 num">'+fmt(t.total_cost)+' ج</div></div>';
-      }).join("");
-    /* أفضل تقسيمة على فرعين حقيقيين للمسجل (قايمته على السيرفر) */
-    if(state.user){
-      syncListToServer();
-      setTimeout(function(){
-        if(!state.serverListId) return;
-        Promise.all([rpc("list_best_pair",{p_list_id:state.serverListId}),
-                     rpc("list_best_pair_items",{p_list_id:state.serverListId})])
-        .then(function(r){
-          var pair=r[0]&&r[0][0], pairItems=r[1]||[];
-          if(pair && pairItems.length){
-            $("#splitBox").innerHTML='<div class="card"><div class="b16">أفضل تقسيمة على فرعين: <span class="num">'+fmt(pair.total_cost)+'</span> ج</div>'+
-              pairItems.map(function(i){
-                return '<div class="total-row"><div class="grow"><div class="b14">'+esc(i.product_name)+' × '+i.quantity+'</div>'+
-                '<div class="small mut">من '+esc(i.branch_name)+' · '+srcChip(i.source_type)+' '+dateAr(i.observed_at)+'</div></div>'+
-                '<div class="b14 num">'+fmt(i.line_cost)+' ج</div></div>';
-              }).join("")+'</div>';
-          }
-        }).catch(function(){});
-      },900);
+    var bestComplete=totalRows.filter(function(t){return t.is_complete;})[0];
+    $("#listTotals").innerHTML=totalRows.map(function(t){
+      var title=t.is_chain_source
+        ? esc(t.chain_name)
+        : esc(t.chain_name)+" — "+esc(t.branch_name);
+      var typeLab=t.is_chain_source?(SRC[t.source_type]?SRC[t.source_type].label:t.source_type):"سعر رف";
+      var missing=state.list.filter(function(item){
+        return !elig.some(function(x){
+          var pseudo=isPseudoBranchName(x.branch_name);
+          var key=x.branch_id+"|"+(pseudo?x.source_type:"shelf");
+          return key===t._key && x.product_id===item.product_id;
+        });
+      });
+      return '<div class="mk-basket-total'+(t===bestComplete?" best":"")+'"><span class="grow">'+
+        '<span class="b16">'+title+'</span>'+
+        '<div style="margin-top:4px;"><span class="mk-cover'+(t.is_complete?"":" part")+'">'+
+        (t.is_complete?"✓ ":"")+'موجود '+t.covered+' من '+t.total_items+'</span> '+
+        '<span class="small mut">'+esc(typeLab)+
+        (t===bestComplete?' · الأرخص في مكان واحد':"")+
+        (!t.is_complete&&missing.length?' · ناقص: '+esc(missing.map(function(m){return m.name;}).slice(0,2).join("، ")):"")+
+        '</span></div></span>'+
+        '<span class="pr"><span class="num">'+fmt(t.total_cost)+'</span> ج'+
+        (!t.is_complete?'<div class="small mut" style="font-weight:700;">+ منتج ناقص</div>':"")+
+        '</span></div>';
+    }).join("")+
+    '<div class="small mut">ادعاء التوفير للمصدر المكتمل بس. الأونلاين والنشرة متسميين بنوعهم ومش فروع شراء.</div>';
+    /* أحسن تقسيمة: أرخص مصدر لكل صنف، متجمعة بالمكان — للزائر والمسجل */
+    var parts={}, splitTotal=0, summaryRows=[];
+    state.list.forEach(function(item){
+      var mine=elig.filter(function(x){return x.product_id===item.product_id;})
+        .sort(function(a,b){return Number(a.price)-Number(b.price);});
+      if(!mine.length){ summaryRows.push({item:item,row:null}); return; }
+      var lo=mine[0], pseudo=isPseudoBranchName(lo.branch_name);
+      var key=pseudo?lo.chain_name+"|"+lo.source_type:lo.chain_name+" — "+lo.branch_name+"|shelf";
+      if(!parts[key]) parts[key]={title:pseudo?lo.chain_name:lo.chain_name+" — "+lo.branch_name,
+        source_type:pseudo?lo.source_type:"shelf",count:0,total:0};
+      parts[key].count+=Number(item.quantity);
+      parts[key].total+=Number(lo.price)*Number(item.quantity);
+      splitTotal+=Number(lo.price)*Number(item.quantity);
+      summaryRows.push({item:item,row:lo});
+    });
+    var partRows=Object.keys(parts).map(function(k){return parts[k];})
+      .sort(function(a,b){return b.total-a.total;});
+    var allCovered=summaryRows.every(function(x){return x.row;});
+    if(partRows.length>1 && allCovered){
+      var saving=bestComplete?bestComplete.total_cost-splitTotal:0;
+      $("#splitBox").innerHTML='<div class="mk-split">'+
+        '<div class="t">★ أحسن تقسيمة على '+partRows.length+' أماكن</div>'+
+        (saving>0
+          ? '<div class="save">هتوفر <span class="num">'+fmt(saving)+'</span> جنيه</div>'
+          : '<div class="save">أقل تجميعة ممكنة</div>')+
+        partRows.map(function(pt){
+          return '<div class="part"><span>'+pt.count+' منتجات من '+esc(pt.title)+
+            ' ('+(SRC[pt.source_type]?SRC[pt.source_type].label:pt.source_type)+')</span>'+
+            '<span class="num">'+fmt(pt.total)+' ج</span></div>';
+        }).join("")+
+        '<div class="grand"><span>الإجمالي'+(bestComplete&&saving>0?' بدل <span class="num">'+fmt(bestComplete.total_cost)+'</span> ج':"")+'</span>'+
+        '<span class="pr num">'+fmt(splitTotal)+' ج</span></div></div>';
+    } else {
+      $("#splitBox").innerHTML="";
     }
+    $("#listSummary").innerHTML='<div class="mk-items">'+summaryRows.map(function(x){
+      return '<div class="it"><b>'+esc(x.item.name)+(x.item.quantity>1?' × '+x.item.quantity:"")+'</b>'+
+        (x.row
+          ? '<span class="src">'+esc(x.row.chain_name)+' · <span class="num">'+fmt(x.row.price)+'</span> ج</span>'
+          : '<span class="src">لسه بلا سعر</span>')+'</div>';
+    }).join("")+'</div>'+
+    '<div class="small mut" style="margin:10px 0;">كل سعر بمصدره وتاريخه (رف / أونلاين / نشرة).</div>'+
+    '<button class="btn primary" id="makeShoppingList" style="height:54px;font-size:16px;">اعمل قايمة الشراء ←</button>';
+    var mkBtn=$("#makeShoppingList");
+    if(mkBtn) mkBtn.addEventListener("click", function(){
+      var lines=["قايمة الشراء من بكام:"];
+      partRows.forEach(function(pt){
+        lines.push("",pt.title+" ("+(SRC[pt.source_type]?SRC[pt.source_type].label:pt.source_type)+"):");
+        summaryRows.filter(function(x){
+          if(!x.row) return false;
+          var pseudo=isPseudoBranchName(x.row.branch_name);
+          var title=pseudo?x.row.chain_name:x.row.chain_name+" — "+x.row.branch_name;
+          return title===pt.title;
+        }).forEach(function(x){
+          lines.push("- "+x.item.name+" × "+x.item.quantity+" — "+fmt(x.row.price)+" ج");
+        });
+      });
+      lines.push("","الإجمالي: "+fmt(splitTotal)+" ج");
+      var txt=lines.join("\n");
+      if(navigator.share){ navigator.share({text:txt}).catch(function(){}); }
+      else if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ toast("اتنسخت قايمة الشراء ✅"); });
+      } else toast("قايمتك جاهزة تحت في الأصناف");
+    });
   }).catch(function(e){ $("#listTotals").innerHTML=errHTML(e); });
 }
 
