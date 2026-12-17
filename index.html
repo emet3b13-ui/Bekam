@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="بكام" />
 <link rel="icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" />
-<meta name="bekam-version" content="v19" />
+<meta name="bekam-version" content="v20" />
 <title>بكام — قارن الأسعار بمصدرها وتاريخها</title>
 <meta name="description" content="بكام: قارن أسعار السوبر ماركت في مصر — أونلاين ونشرة عروض وسعر رف، كل سعر بمصدره وتاريخه وسعر وحدته." />
 <meta property="og:title" content="بكام — قارن الأسعار بمصدرها وتاريخها" />
@@ -450,6 +450,57 @@ img{max-width:100%;}
 .sheet{position:absolute; right:0; left:0; bottom:0; background:var(--card); border-radius:20px 20px 0 0; padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px)); max-width:480px; margin:0 auto; max-height:82vh; overflow:auto;}
 .sheet .hd{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
 .sheet .hd b{font-size:16px; font-weight:900;}
+
+/* ===== v20: صفحة المنتج المعتمدة ===== */
+#scr-product{margin:-16px;}
+body.prod-mode nav.bottom{display:none;}
+body.prod-mode{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding)));}
+.psub{position:sticky; top:0; z-index:41; background:var(--bg); display:flex; align-items:center; gap:8px; padding:8px 16px; border-bottom:1px solid var(--line);}
+.psub .t{flex:1; text-align:center; font-size:15px; font-weight:900;}
+.psub .iconbtn{width:38px; height:38px; min-height:38px; border-radius:50%;}
+.phead{display:flex; align-items:flex-start; gap:12px; margin:16px 16px 12px;}
+.phead .g{flex:1; min-width:0;}
+.phead h2{font-size:17px; font-weight:900; margin:0 0 4px; line-height:1.45;}
+.phead .sub{font-size:12px; color:var(--mut); line-height:1.7;}
+.phead .pimg{width:76px; height:76px; border-radius:16px;}
+.pbest{position:relative; margin:0 16px; border:1px solid var(--line); background:var(--card); border-radius:18px; padding:14px 16px;}
+.pbest .lab{font-size:12.5px; font-weight:800; color:var(--green);}
+.pbest .price{display:flex; align-items:flex-end; gap:8px; margin-top:6px;}
+.pbest .price b{font-size:36px; font-weight:900; line-height:1;}
+.pbest .price span{font-size:12px; color:var(--mut); font-weight:700; margin-bottom:6px;}
+.pbest .gap{position:absolute; top:12px; left:14px; background:var(--chip-orange-bg); color:var(--orange); border-radius:10px; padding:5px 10px; text-align:center; font-weight:900; font-size:13px; line-height:1.3;}
+.pbest .gap i{display:block; font-size:10.5px; font-weight:700; opacity:.9; font-style:normal;}
+.pbest .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+.pchip{font-size:11.5px; font-weight:800; border-radius:999px; padding:6px 11px;}
+.pchip.src{background:var(--chip-orange-bg); color:var(--orange);}
+.pchip.valid{background:var(--chip); color:var(--mut);}
+.pladder{margin:0 16px; display:flex; flex-direction:column; gap:10px;}
+.prow{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; width:100%; text-align:right; color:var(--ink);}
+.prow.dim{opacity:.6;}
+.prow .p{text-align:left; flex:none;}
+.prow .p b{font-size:19px; font-weight:900; display:block; line-height:1.2;}
+.prow .p i{display:block; font-size:11px; color:var(--mut); font-style:normal; margin-top:2px;}
+.prow .g{flex:1; min-width:0;}
+.prow .nm{font-size:14px; font-weight:800; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.prow .sd{font-size:11.5px; color:var(--mut); display:block; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.prow .av{width:34px; height:34px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; flex:none; color:#fff; background:var(--green);}
+.prow .av.online{background:#3B2E8F;}
+.prow .av.grey{background:var(--mut);}
+.shelfbox{margin:16px 16px 0; border:1.5px dashed var(--green); background:var(--chip); border-radius:18px; padding:14px;}
+.shelfbox b{font-size:14px; font-weight:900;}
+.shelfbox p{margin:6px 0 12px; font-size:12.5px; color:var(--mut); line-height:1.7;}
+.shelfbox .btn{background:var(--fill); color:#fff; border-color:var(--fill);}
+.watch{margin:12px 16px 0; border:1px solid var(--line); background:var(--card); border-radius:18px; padding:12px 14px;}
+.watch .hd{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.watch .hd b{font-size:14px; font-weight:900;}
+.watch .hd span{font-size:11px; color:var(--mut); font-weight:700;}
+.watch .opts{display:flex; gap:8px; margin-top:10px;}
+.watch .opt{flex:1; height:44px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px;}
+.watch .opt.sel{border:1.5px solid var(--green); background:var(--chip); color:var(--green);}
+.prodfoot{position:fixed; bottom:0; left:0; right:0; z-index:60; background:var(--card); border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px)); display:none; gap:10px; max-width:480px; margin:0 auto;}
+body.prod-mode .prodfoot{display:flex;}
+.prodfoot .btn{flex:1;}
+.prodfoot .btn.primary{flex:1.3;}
 </style>
 </head>
 <body>
@@ -543,7 +594,18 @@ img{max-width:100%;}
   </div>
 </section>
 
-<section class="screen" id="scr-product"><div id="productBody"></div></section>
+<section class="screen" id="scr-product">
+  <div class="psub">
+    <button class="iconbtn" id="prodBack" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <span class="t">المنتج</span>
+    <button class="iconbtn" id="prodShare" aria-label="مشاركة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></button>
+  </div>
+  <div id="productBody"></div>
+  <div class="prodfoot">
+    <button class="btn" id="prodAddList">+ ضيف لقايمتي</button>
+    <button class="btn primary" id="prodShelf">سجّل سعر الرف</button>
+  </div>
+</section>
 
 <section class="screen" id="scr-shelf">
   <h2 class="stitle">سعر من الرف</h2>
@@ -687,7 +749,7 @@ img{max-width:100%;}
 
 <script>
 /* بكام — مربوط بقاعدة بيانات حقيقية. لا بيانات تجريبية. */
-var APP_VERSION="v19";
+var APP_VERSION="v20";
 var SB_URL = "https://dnlpioxmyqrezhsjkpxr.supabase.co";
 var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRubHBpb3hteXFyZXpoc2prcHhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxOTE5ODQsImV4cCI6MjExMjc2Nzk4NH0.mXBT2MKhDFIzDFPeJZwAOYbCb6xHq63EvXxONz4d0f8";
 
@@ -1216,6 +1278,7 @@ function go(name, opts){
   document.querySelectorAll("#bottomNav button").forEach(function(b){
     b.classList.toggle("sel", b.dataset.tab===name);
   });
+  document.body.classList.toggle("prod-mode", name==="product");
   window.scrollTo(0,0);
   if(name==="home") renderHome();
   if(name==="offers") renderOffers();
@@ -2326,7 +2389,142 @@ function prodListHTML(elig, rest){
   return html;
 }
 
-/* ===== المنتج ===== */
+/* ===== المنتج v20 — سلم الأسعار ===== */
+function srcShortLabel(t){
+  if(t==="flyer") return "نشرة عروض";
+  if(t==="chain_online") return "أونلاين";
+  if(t==="shelf"||t==="admin") return "سعر رف";
+  if(t==="offer") return "عرض معلن";
+  return (typeof SRC!=="undefined" && SRC[t]) ? SRC[t].label : t;
+}
+function pAv(x){
+  var ch=String(x.chain_name||"").trim();
+  var cls=(x.source_type==="chain_online")?"online":"";
+  return '<span class="av '+cls+'">'+esc(ch.charAt(0)||"?")+'</span>';
+}
+function pStatus(x){
+  var t=srcShortLabel(x.source_type);
+  if(x.source_type==="flyer" && x.valid_until) return t+" · سارية لحد "+dateAr(x.valid_until);
+  if(!priceCurrent(x)) return t+" · آخر سعر معروف";
+  return t+" · "+ageLabel(x.observed_at);
+}
+function ladderRow(x, dim){
+  var unit = x.unit_price!=null ? ('<span class="num">'+fmt(x.unit_price)+'</span> / '+unitLabel(x.unit_basis)) : '';
+  return '<div class="prow'+(dim?" dim":"")+'">'+pAv(x)+
+    '<span class="g"><span class="nm">'+esc(x.chain_name||priceTitle(x))+'</span>'+
+    '<span class="sd">'+esc(pStatus(x))+'</span></span>'+
+    '<span class="p"><b class="num">'+fmt(x.price)+'</b>'+(unit?'<i>'+unit+'</i>':'')+'</span></div>';
+}
+function watchHTML(p, elig){
+  var w=watchOf(p.id);
+  var sel=w ? (Number(w.threshold)>=1?"10":"any") : "";
+  return '<div class="watch"><div class="hd"><b>راقب السعر</b>'+
+    '<span>هنقولك أول ما ينزل — التنبيه جوه التطبيق</span></div>'+
+    '<div class="opts">'+
+      '<button class="opt'+(sel==="any"?" sel":"")+'" data-watch="any">'+(sel==="any"?"✓ ":"")+'أي نزول</button>'+
+      '<button class="opt'+(sel==="10"?" sel":"")+'" data-watch="10">'+(sel==="10"?"✓ ":"")+'نزل 10% أو أكتر</button>'+
+    '</div></div>';
+}
+function productPageHTML(p, elig, restRows, rows){
+  var nSrc=(rows||[]).length;
+  var best=elig[0]||null;
+  var maxP=elig.length?Math.max.apply(null,elig.map(function(x){return Number(x.price);})):null;
+  var gap=(best&&maxP&&maxP>Number(best.price))?((maxP-Number(best.price))/Number(best.price)*100):null;
+  var subParts=[];
+  if(p.size_value!=null) subParts.push(sizeLabel(p));
+  if(p.category) subParts.push(esc(catLabel(p.category)));
+  subParts.push(nSrc ? ('<span class="num">'+nSrc+'</span> '+(nSrc===1?"مصدر سعر":"مصادر سعر")) : "مفيش سعر منشور");
+  var html='<div class="phead"><span class="g"><h2>'+esc(p.name)+'</h2>'+
+    '<div class="sub">'+subParts.filter(Boolean).join(" · ")+'</div></span>'+
+    prodImgHTML(p,"lg")+'</div>';
+  if(best){
+    var srcChip=srcShortLabel(best.source_type)+" – "+(best.chain_name||"");
+    var validChip=(best.source_type==="flyer"&&best.valid_until)
+      ? "سارية لحد "+dateAr(best.valid_until)
+      : (priceCurrent(best)?("طازج · "+ageLabel(best.observed_at)):"آخر سعر معروف");
+    html+='<div class="pbest"><div class="lab">★ أرخص سعر النهاردة</div>'+
+      '<div class="price"><b class="num">'+fmt(best.price)+'</b><span>جنيه'+
+        (best.unit_price!=null?(' · ج / '+unitLabel(best.unit_basis)):'')+'</span></div>'+
+      '<div class="chips"><span class="pchip src">'+esc(srcChip)+'</span>'+
+      '<span class="pchip valid">'+esc(validChip)+'</span></div>'+
+      (gap!=null?('<div class="gap">الفرق<i><span class="num">'+fmt(gap)+'%</span></i></div>'):"")+
+      '</div>';
+  } else {
+    html+='<div class="pbest"><div class="lab">★ أرخص سعر النهاردة</div>'+
+      '<div class="price"><span style="margin:8px 0 0;font-size:13px;">مفيش سعر ساري للمنتج ده دلوقتي.</span></div></div>';
+  }
+  html+='<div class="secrow" style="margin:18px 16px 9px;"><b>الأسعار – من الأرخص</b>'+
+    '<span class="small mut" style="font-weight:800;">'+nSrc+' '+(nSrc===1?"مصدر":"مصادر")+'</span></div>';
+  if(elig.length||restRows.length){
+    html+='<div class="pladder">'+elig.map(function(x){return ladderRow(x,false);}).join("")+
+      restRows.map(function(x){return ladderRow(x,true);}).join("")+'</div>';
+  } else {
+    html+='<div class="pladder"><div class="card"><div class="small mut">لسه مفيش سعر منشور للمنتج ده. أول سعر يتأكد مرتين هيظهر هنا بمصدره وتاريخه.</div></div></div>';
+  }
+  var shelfRows=(rows||[]).filter(function(x){return x.source_type==="shelf"||x.source_type==="admin";});
+  var lastShelf=shelfRows.sort(function(a,b){return String(b.observed_at).localeCompare(String(a.observed_at));})[0];
+  html+='<div class="shelfbox"><b>السعر اللي على الرف؟</b><p>'+
+    (lastShelf
+      ? ('آخر سعر رف متسجل: <span class="num">'+fmt(lastShelf.price)+'</span> ج — '+esc(lastShelf.chain_name||"")+
+         ' · '+ageLabel(lastShelf.observed_at)+'. لو شايف سعر مختلف سجّله.')
+      : 'مفيش سعر رف متسجل للمنتج ده. سجّله من الفرع اللي انت فيه وخلّي المقارنة تبدأ.')+
+    '</p><button class="btn" id="shelfFromProd2">صوّر الرف وسجّل السعر</button></div>';
+  html+=watchHTML(p, elig);
+  html+='<div class="mk-hist" id="priceHistory" style="margin:16px 16px 0;">'+loadingHTML()+'</div>';
+  var reportRows=(rows||[]).filter(function(x){return x.branch_id && priceComplete(x);});
+  if(reportRows.length){
+    html+='<div style="margin:0 16px;"><h3 class="sec">بلّغ عن سعر غلط</h3><div class="stack">'+reportRows.map(function(x,ix){
+      return '<button class="btn" data-report="'+ix+'">بلّغ: '+esc(priceTitle(x))+' (<span class="num">'+fmt(x.price)+'</span> ج)</button>';
+    }).join("")+'</div><div id="reportNote"></div></div>';
+  }
+  html+='<div style="margin:0 16px;" id="dupCopies"></div>';
+  html+=relatedHTML("prod");
+  return html;
+}
+function wireProductPage(p, elig, restRows, rows){
+  var back=$("#prodBack");
+  if(back && !back._w){ back._w=1; back.addEventListener("click", function(){
+    if(history.length>1) history.back(); else go("home");
+  }); }
+  var sh=$("#prodShare");
+  if(sh && !sh._w){ sh._w=1; sh.addEventListener("click", function(){
+    var url=location.origin+location.pathname+"#/p/"+p.id;
+    if(navigator.share){ navigator.share({title:p.name,text:p.name+" على بكام",url:url}).catch(function(){}); }
+    else copyPlainText(url).then(function(ok){ toast(ok?"اتنسخ لينك المنتج":"مقدرناش ننسخ اللينك"); });
+  }); }
+  var add=$("#prodAddList");
+  if(add && !add._w){ add._w=1; add.addEventListener("click", function(){ addToList(p); toast("اتضاف للقايمة"); }); }
+  var sb=$("#prodShelf");
+  if(sb && !sb._w){ sb._w=1; sb.addEventListener("click", function(){
+    state.shelfProduct=p; state.shelfBarcode=p.barcode; go("shelf");
+  }); }
+  var sb2=$("#shelfFromProd2");
+  if(sb2) sb2.addEventListener("click", function(){
+    state.shelfProduct=p; state.shelfBarcode=p.barcode; go("shelf");
+  });
+  document.querySelectorAll("[data-watch]").forEach(function(b){
+    if(b._w) return; b._w=1;
+    b.addEventListener("click", function(){
+      var kind=b.dataset.watch, cur=watchOf(p.id);
+      var same=cur && ((kind==="10" && Number(cur.threshold)>=1) || (kind==="any" && Number(cur.threshold)<1));
+      if(same){
+        saveWatches(getWatches().filter(function(x){return x.pid!==p.id;}));
+        toast("اتلغت متابعة السعر");
+      } else {
+        var best=elig[0];
+        if(!best){ toast("مفيش سعر ساري نتابعه دلوقتي"); return; }
+        var ws=getWatches().filter(function(x){return x.pid!==p.id;});
+        ws.push({pid:p.id,name:p.name,base:Number(best.price),
+          threshold:(kind==="10"?10:0),at:new Date().toISOString()});
+        saveWatches(ws);
+        toast(kind==="10"?"هنتابع ونقولك لما ينزل 10% أو أكتر":"هنتابع أي نزول");
+      }
+      var y=window.scrollY;
+      openProduct(p.id,{fromHash:true});
+      setTimeout(function(){ window.scrollTo(0,y); }, 400);
+    });
+  });
+}
 function openProduct(pid, opts){
   opts=opts||{};
   go("product", {noHash:true});
@@ -2349,7 +2547,6 @@ function openProduct(pid, opts){
     state.product=p;
     var rows=r[3]||[], last=r[4]&&r[4][0];
     if(last && !last.category) last.category=p.category;
-    /* الأرخص يتحسب هنا: الأونلاين الأقدم من 72 ساعة برّه، مهما قال الخادم */
     var elig=rows.filter(priceEligible);
     var minP=elig.length?Math.min.apply(null,elig.map(function(x){return Number(x.price);})):null;
     rows.forEach(function(x){ x.is_cheapest = minP!=null && priceEligible(x) && Number(x.price)===minP; });
@@ -2362,44 +2559,16 @@ function openProduct(pid, opts){
          return x.branch_id===last.branch_id && x.observed_at===last.observed_at; }))
       restRows.push(last);
     state.prodRestRows=restRows;
-    var hasOnline=rows.some(isOnline);
-    var html='<div class="row" style="align-items:flex-start;margin-bottom:12px;">'+prodImgHTML(p,"lg")+
-      '<div class="grow" style="min-width:0;"><h2 class="stitle" style="margin:0 0 4px;">'+esc(p.name)+'</h2>'+
-      '<div class="small mut">'+(p.brand?'<bdi>'+esc(p.brand)+'</bdi> · ':'')+sizeLabel(p)+(p.category?' · '+esc(catLabel(p.category)):'')+(p.barcode?'<br>الباركود: <span class="num">'+esc(p.barcode)+'</span>':'')+'</div></div></div>';
-    html+='<div id="prodTop">'+prodTopHTML(elig, p)+'</div>';
-    html+='<div class="mk-hist" id="priceHistory">'+loadingHTML()+'</div>';
-    if(elig.length || restRows.length){
-      html+='<h3 class="sec">الأسعار حواليك — من الأرخص</h3>'+
-        '<div class="stack" id="prodPriceList">'+prodListHTML(elig,restRows)+'</div>';
-      html+='<div class="small mut" style="margin-top:8px;">كل سعر من مصدره لوحده — الأسعار المتعارضة مش بتتدمج ولا بتتوسط. سعر الرف طازج أول 14 يوم، وبيقدم لحد 30 يوم بعلامة «بيقدم»، وبعدها يبقى آخر سعر معروف برّه المقارنة.</div>';
-      if(hasOnline) html+='<div class="note-card" style="margin-top:8px;">السعر <b>الأونلاين</b> من موقع السلسلة وقت قراءته، وممكن يختلف عن <b>سعر الرف</b> جوه الفرع. كل واحد معروض لوحده بمصدره وتاريخه.</div>';
-    } else {
-      html+=emptyHTML("لسه مفيش سعر منشور للمنتج ده","أول سعر يتأكد مرتين هيظهر هنا بمصدره وتاريخه.");
-    }
-    html+='<div class="stack" style="margin-top:16px;">'+
-      '<button class="btn primary" id="addToList">+ ضيف لقايمتي</button>'+
-      '<button class="btn" id="shelfFromProd">سجّل سعر الرف اللي شايفه</button></div>';
-    var reportRows=rows.filter(function(x){return x.branch_id && priceComplete(x);});
-    if(reportRows.length){
-      html+='<h3 class="sec">بلّغ عن سعر غلط</h3><div class="stack">'+reportRows.map(function(x,i){
-        return '<button class="btn" data-report="'+i+'">بلّغ: '+esc(priceTitle(x))+' (<span class="num">'+fmt(x.price)+'</span> ج)</button>';
-      }).join("")+'</div><div id="reportNote"></div>';
-    }
-    html+='<div id="dupCopies"></div>';
-    html+=relatedHTML("prod");
-    $("#productBody").innerHTML=html;
-    wireProdTop(elig, p);
+    state.prodRows=rows;
+    $("#productBody").innerHTML=productPageHTML(p, elig, restRows, rows);
+    wireProductPage(p, elig, restRows, rows);
     fillPriceHistory(p.id);
     fillRelated([p],[p.id],"prod");
     fillDupCopies(p);
-    $("#addToList").addEventListener("click", function(){ addToList(p); toast("اتضاف للقايمة"); });
-    $("#shelfFromProd").addEventListener("click", function(){
-      state.shelfProduct=p; state.shelfBarcode=p.barcode; go("shelf");
-    });
     document.querySelectorAll("[data-report]").forEach(function(b){
       b.addEventListener("click", function(){
-        var row=rows.filter(function(x){return x.branch_id && priceComplete(x);})[Number(b.dataset.report)];
-        reportPrice(row, p);
+        var rr=rows.filter(function(x){return x.branch_id && priceComplete(x);})[Number(b.dataset.report)];
+        reportPrice(rr, p);
       });
     });
   }).catch(function(e){ $("#productBody").innerHTML=errHTML(e); });
@@ -2437,33 +2606,16 @@ function openProductGroup(ids){
     res.slice(0,ids.length).forEach(function(r){ rows=rows.concat(r[1]||[]); });
     if(!prods.length){ $("#productBody").innerHTML=emptyHTML("المنتج مش موجود",""); return; }
     var p=prods[0]; state.product=p;
-    var elig=rows.filter(priceEligible).sort(function(a,b){
-      return Number(a.price)-Number(b.price);
-    });
+    var elig=rows.filter(priceEligible).sort(function(a,b){ return Number(a.price)-Number(b.price); });
     var minP=elig.length?Number(elig[0].price):null;
     rows.forEach(function(x){ x.is_cheapest=minP!=null&&priceEligible(x)&&Number(x.price)===minP; });
     var restRows=rows.filter(function(x){return !priceEligible(x);});
-    state.prodRestRows=restRows;
-    var html='<div class="row" style="align-items:flex-start;margin-bottom:12px;">'+prodImgHTML(p,"lg")+
-      '<div class="grow" style="min-width:0;"><h2 class="stitle" style="margin:0 0 4px;">'+esc(p.name)+'</h2>'+
-      '<div class="small mut">'+(p.brand?'<bdi>'+esc(p.brand)+'</bdi> · ':'')+sizeLabel(p)+'</div>'+
-      '<span class="dup-badge">'+prods.length+' نسخ من نفس المنتج — كل الأسعار هنا</span></div></div>';
-    html+='<div id="prodTop">'+prodTopHTML(elig,p)+'</div>';
-    html+='<div class="mk-hist" id="priceHistory">'+loadingHTML()+'</div>';
-    html+='<h3 class="sec">الأسعار حواليك — من الأرخص</h3>'+
-      '<div class="stack" id="prodPriceList">'+prodListHTML(elig,restRows)+'</div>';
-    html+='<div class="stack" style="margin-top:16px;">'+
-      '<button class="btn primary" id="addToList">+ ضيف لقايمتي</button>'+
-      '<button class="btn" id="shelfFromProd">سجّل سعر الرف اللي شايفه</button></div>';
-    html+=relatedHTML("prod");
-    $("#productBody").innerHTML=html;
-    wireProdTop(elig,p);
+    state.prodRestRows=restRows; state.prodRows=rows;
+    $("#productBody").innerHTML='<div class="small mut" style="margin:0 16px 10px;">'+prods.length+' نسخ من نفس المنتج — كل الأسعار هنا.</div>'+
+      productPageHTML(p, elig, restRows, rows);
+    wireProductPage(p, elig, restRows, rows);
     fillPriceHistory(p.id);
     fillRelated([p],ids,"prod");
-    $("#addToList").addEventListener("click",function(){addToList(p);toast("اتضاف للقايمة");});
-    $("#shelfFromProd").addEventListener("click",function(){
-      state.shelfProduct=p; state.shelfBarcode=p.barcode; go("shelf");
-    });
   }).catch(function(e){ $("#productBody").innerHTML=errHTML(e); });
 }
 function reportPrice(row, product){
