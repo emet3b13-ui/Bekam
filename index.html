@@ -1623,10 +1623,16 @@ function watchOf(pid){ return getWatches().filter(function(w){return w.pid===pid
 
 /* أرخص سعر ساري دلوقتي لمنتج */
 function currentCheapest(pid){
-  return rest("prices?select=product_id,price,source_type,observed_at,valid_until,branch_id,branches(name,chains(name))"+
+  return rest("prices?select=product_id,price,unit_price,unit_basis,source_type,observed_at,valid_until,branch_id,branches(name,chains(name))"+
     "&status=eq.published&product_id=eq."+pid+"&order=price.asc&limit=50")
   .then(function(rows){
-    var elig=(rows||[]).filter(priceEligible).sort(function(a,b){return Number(a.price)-Number(b.price);});
+    var elig=(rows||[]).map(function(r){
+      var b=r.branches||{};
+      return {product_id:r.product_id,price:Number(r.price),unit_price:r.unit_price,
+        unit_basis:r.unit_basis,source_type:r.source_type,observed_at:r.observed_at,
+        valid_until:r.valid_until,branch_id:r.branch_id,branch_name:b.name||"",
+        chain_name:(b.chains&&b.chains.name)||""};
+    }).filter(priceEligible).sort(function(a,b){return a.price-b.price;});
     return elig[0]||null;
   }).catch(function(){ return null; });
 }
