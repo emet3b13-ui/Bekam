@@ -3649,12 +3649,15 @@ function renderAccount(){
       '<button data-theme-set="dark">غامق</button>'+
       '<button data-theme-set="system">حسب النظام</button></div></div>'+
       '<button class="mini-row" id="accLegal"><span class="grow"><span class="nm">الخصوصية والشروط</span><div class="small mut">بياناتك، النقاط، وحذف الحساب</div></span></button>'+
-      '<button class="btn" id="btnLogout">تسجيل الخروج</button></div>';
+      '<button class="btn" id="btnLogout">تسجيل الخروج</button>'+
+      '<button class="btn ghost" id="btnDeleteAccount" style="color:#b3261e;">حذف حسابي نهائيًا</button>'+
+      '<div id="deleteAccountBox"></div></div>';
     var b=state.branches.filter(function(x){return x.id===state.branchId;})[0];
     $("#accBranchName").textContent=b?branchLabel(b):"لسه مخترتش فرع";
     $("#accBranch").addEventListener("click", function(){ go("branches"); });
     wireThemeSeg();
     $("#accLegal").addEventListener("click", function(){ go("legal"); });
+    $("#btnDeleteAccount").addEventListener("click", function(){ showDeleteAccountBox(); });
     $("#btnLogout").addEventListener("click", function(){
       api("/auth/v1/logout",{method:"POST"}).catch(function(){}).then(function(){
         saveSession(null); state.profile=null; var ab=$("#adminBody"); if(ab) ab.innerHTML=""; renderAccount(); toast("خرجت من حسابك");
@@ -3668,6 +3671,56 @@ function renderAccount(){
         var c=$("#adminEntryCnt"); if(c&&n){ c.textContent=n; c.hidden=false; }
       }).catch(function(){});
     }
+  });
+}
+/* ===== حذف الحساب ===== */
+function showDeleteAccountBox(){
+  var box=$("#deleteAccountBox"); if(!box) return;
+  box.innerHTML='<div class="card stack" style="border:1px solid #f0c9c5;">'+
+    '<div class="b16" style="color:#b3261e;">حذف الحساب نهائيًا</div>'+
+    '<div class="small">ده بيتمسح نهائي ومفيش رجوع فيه:</div>'+
+    '<div class="small mut">• حسابك (الإيميل وبيانات الدخول)<br>'+
+    '• نقاطك ومستوى ثقتك<br>'+
+    '• قايمة الشراء المحفوظة على حسابك<br>'+
+    '• تأكيداتك وبلاغاتك</div>'+
+    '<div class="small mut">الأسعار اللي سجلتها بتفضل في التطبيق، لكن من غير اسمك ومش مرتبطة بحسابك.</div>'+
+    '<label class="small" style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;">'+
+    '<input type="checkbox" id="delAck" style="margin-top:3px;width:auto;min-height:auto;"> فاهم إن الحذف مفيش رجوع فيه</label>'+
+    '<button class="btn primary" id="delGo" disabled style="background:#b3261e;border-color:#b3261e;opacity:.6;">احذف حسابي نهائيًا</button>'+
+    '<button class="btn ghost" id="delCancel">إلغاء</button>'+
+    '<div id="delNote"></div></div>';
+  var ack=$("#delAck"), goBtn=$("#delGo");
+  ack.addEventListener("change", function(){
+    goBtn.disabled=!ack.checked;
+    goBtn.style.opacity=ack.checked?"1":".6";
+  });
+  $("#delCancel").addEventListener("click", function(){ box.innerHTML=""; });
+  goBtn.addEventListener("click", function(){ if(!goBtn.disabled) doDeleteAccount(); });
+}
+function doDeleteAccount(){
+  var goBtn=$("#delGo"), note=$("#delNote");
+  if(goBtn){ goBtn.disabled=true; goBtn.textContent="بنحذف…"; }
+  if(note) note.innerHTML="";
+  rpc("delete_my_account",{}).then(function(){
+    try{
+      localStorage.removeItem("bekam_session");
+      localStorage.removeItem("bekam_list");
+      localStorage.removeItem("bekam_branch");
+    }catch(e){}
+    saveSession(null);
+    state.user=null; state.profile=null; state.list=[]; state.serverListId=null;
+    var ab=$("#adminBody"); if(ab) ab.innerHTML="";
+    toast("اتحذف حسابك وكل بياناته من عندنا");
+    go("home");
+  }).catch(function(e){
+    var msg=String((e&&e.message)||"");
+    var missing=(e&&e.status===404)||/could not find the function|schema cache|does not exist/i.test(msg);
+    if(note){
+      note.innerHTML = missing
+        ? '<div class="err-note">الحذف الذاتي لسه مش مفعّل على السيرفر. ابعت طلب حذف من «الخصوصية والشروط» وهننفذه، أو جرّب تاني بعد ما يتفعّل.</div>'
+        : '<div class="err-note">'+esc(arabicError(e))+'</div>';
+    }
+    if(goBtn){ goBtn.disabled=false; goBtn.textContent="احذف حسابي نهائيًا"; goBtn.style.opacity="1"; }
   });
 }
 function currentThemePref(){
