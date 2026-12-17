@@ -607,9 +607,9 @@ body.pix-mode{background:#0A0F0D;}
 .pixacts .btn.primary{flex:1.4;}
 .pixreward{text-align:center; font-size:11.5px; color:var(--mut); margin-top:10px;}
 .pixreward b{background:var(--chip); color:var(--green); border-radius:8px; padding:2px 8px; font-weight:900; margin-left:4px;}
-.pfield{display:flex; align-items:center; gap:8px; margin-top:10px;}
-.pfield input{flex:1; height:54px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font-size:22px; font-weight:900; text-align:center; min-width:0;}
-.pfield .cur{font-size:13px; font-weight:800; color:var(--mut);}
+.pfield{position:relative; margin-top:10px;}
+.pfield input{width:100%; height:54px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font-size:22px; font-weight:900; text-align:center; padding:0 52px 0 12px;}
+.pfield .cur{position:absolute; top:50%; left:14px; transform:translateY(-50%); font-size:13px; font-weight:800; color:var(--mut); white-space:nowrap; pointer-events:none;}
 /* سلة بيتك الشهرية */
 .memhead{margin:14px 16px 10px;}
 .memhead h2{font-size:19px; font-weight:900; margin:0 0 4px;}
@@ -1805,8 +1805,8 @@ function openAlerts(){
       var chain=(x.row.branches&&x.row.branches.chains&&x.row.branches.chains.name)||"";
       return '<div class="card" style="margin-bottom:8px;">'+
         '<div class="b14">'+esc(x.w.name)+'</div>'+
-        '<div class="small mut" style="margin-top:2px;">راقبته على <span class="num">'+fmt(base)+'</span> ج · دلوقتي <span class="num">'+fmt(now)+'</span> ج'+
-        (chain?' · '+esc(chain):"")+'</div>'+
+        '<div class="small mut" style="margin-top:2px;">بدأت تراقبه '+esc(x.w.at?dateArText(x.w.at):"")+' وكان سعره <span class="num">'+fmt(base)+'</span> ج'+
+        '<br>دلوقتي <span class="num">'+fmt(now)+'</span> ج'+(chain?' · '+esc(chain):"")+'</div>'+
         '<div class="small" style="margin-top:6px;font-weight:800;color:'+(fired?"var(--green)":"var(--mut)")+';">'+
         (fired?("نزل <span class=\"num\">"+fmt(Math.abs(drop))+"%</span> — وصل لقاعدتك"):("لسه ما وصلش لقاعدة <span class=\"num\">"+Number(x.w.threshold||10)+"%</span>"))+'</div></div>';
     }).join("");
@@ -2022,6 +2022,28 @@ function pixSheetPrice(){
     var inp=$("#pixPrice"); if(inp) setTimeout(function(){ inp.focus(); },150);
   });
 }
+function opaqueId(){
+  try{
+    if(window.crypto && crypto.getRandomValues){
+      var a=new Uint8Array(16); crypto.getRandomValues(a);
+      return Array.prototype.map.call(a,function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
+    }
+  }catch(e){}
+  return String(Date.now())+Math.random().toString(16).slice(2,10);
+}
+/* الصورة بتتخزن باسم عشوائي — المسار نفسه مايحملش هوية صاحبها */
+function uploadStickerBlob(blob){
+  var path="p/"+opaqueId()+".jpg";
+  return api("/storage/v1/object/contribution-photos/"+path,{
+    method:"POST", body:blob, headers:{"Content-Type":"image/jpeg","x-upsert":"false"}
+  }).then(function(){ return path; }).catch(function(){
+    /* لو سياسة المخزن بتفرض فولدر بمعرّف صاحب الحساب، بنرجع للمسار القديم بدل ما نفقد الصورة */
+    var legacy=state.user.id+"/"+opaqueId()+".jpg";
+    return api("/storage/v1/object/contribution-photos/"+legacy,{
+      method:"POST", body:blob, headers:{"Content-Type":"image/jpeg","x-upsert":"false"}
+    }).then(function(){ return legacy; }).catch(function(){ return null; });
+  });
+}
 function pixSubmit(){
   var btn=$("#pixConfirm");
   var price=Number((($("#pixPrice")||{}).value||"").replace(/[^0-9.]/g,""));
@@ -2035,10 +2057,7 @@ function pixSubmit(){
     if(!gps) throw new Error(gpsErrorText());
     var b=state.branches.filter(function(x){return x.id===state.branchId;})[0];
     if(b && distM(gps,b)>100) throw new Error("انت على بُعد "+distM(gps,b)+" متر من الفرع، والتسجيل لازم يكون من جوه 100 متر.");
-    var up = pixBlob ? api("/storage/v1/object/contribution-photos/"+state.user.id+"/"+Date.now()+"-sticker.jpg",
-      {method:"POST", body:pixBlob, headers:{"Content-Type":"image/jpeg","x-upsert":"false"}}).then(function(){
-        return state.user.id+"/sticker-"+Date.now()+".jpg";
-      }).catch(function(){ return null; }) : Promise.resolve(null);
+    var up = pixBlob ? uploadStickerBlob(pixBlob) : Promise.resolve(null);
     return up.then(function(photoPath){
       if(pixProduct){
         return rpc("submit_price",{p_product_id:pixProduct.id,p_branch_id:state.branchId,
