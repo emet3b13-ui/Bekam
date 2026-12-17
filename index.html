@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="بكام" />
 <link rel="icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" />
-<meta name="bekam-version" content="v22" />
+<meta name="bekam-version" content="v23" />
 <title>بكام — قارن الأسعار بمصدرها وتاريخها</title>
 <meta name="description" content="بكام: قارن أسعار السوبر ماركت في مصر — أونلاين ونشرة عروض وسعر رف، كل سعر بمصدره وتاريخه وسعر وحدته." />
 <meta property="og:title" content="بكام — قارن الأسعار بمصدرها وتاريخها" />
@@ -573,6 +573,67 @@ body.scan-mode{background:#0A0F0D;}
 .scansheet .or::before, .scansheet .or::after{content:""; flex:1; height:1px; background:var(--line);}
 .scansheet .altrow{display:flex; gap:10px;}
 .scansheet .altrow .btn{flex:1; height:46px; font-size:13.5px;}
+
+/* ===== v23: صوّر سعر الرف + سلة بيتك الشهرية ===== */
+#scr-shelfpix, #scr-memory{margin:-16px;}
+body.pix-mode .hdr, body.pix-mode nav.bottom{display:none;}
+body.pix-mode{background:#0A0F0D;}
+.pixwrap{position:fixed; inset:0; background:#0A0F0D; color:#fff; display:flex; flex-direction:column; z-index:70;}
+.pixbar{display:flex; align-items:center; gap:8px; padding:10px 14px; padding-top:calc(10px + env(safe-area-inset-top,0px));}
+.pixbar .t{flex:1; text-align:center; font-size:15px; font-weight:900;}
+.pixbar .iconbtn{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.16); color:#fff; width:38px; height:38px; min-height:38px; border-radius:50%;}
+.pixcam{position:relative; flex:1; min-height:0; margin:6px 14px 0; border-radius:18px; overflow:hidden; background:#000; display:flex; align-items:center; justify-content:center;}
+.pixcam video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+.pixcam canvas{display:none;}
+.pixcam .corners{position:relative; width:88%; aspect-ratio:1.32/1; max-height:50vh;}
+.pixcam .corners i{position:absolute; width:30px; height:30px; border:3px solid #2E9E82; border-radius:8px;}
+.pixcam .corners i:nth-child(1){top:0; right:0; border-left:none; border-bottom:none; border-top-right-radius:14px;}
+.pixcam .corners i:nth-child(2){top:0; left:0; border-right:none; border-bottom:none; border-top-left-radius:14px;}
+.pixcam .corners i:nth-child(3){bottom:0; right:0; border-left:none; border-top:none; border-bottom-right-radius:14px;}
+.pixcam .corners i:nth-child(4){bottom:0; left:0; border-right:none; border-top:none; border-bottom-left-radius:14px;}
+.pixhint{position:absolute; bottom:16px; right:0; left:0; text-align:center; font-size:12.5px; color:rgba(255,255,255,.8);}
+.pixsheet{background:var(--card); color:var(--ink); border-radius:22px 22px 0 0; margin-top:12px; padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px)); max-height:66vh; overflow:auto;}
+.pixsheet .handle{width:44px; height:4px; border-radius:999px; background:var(--line); margin:0 auto 10px;}
+.pixsheet .found{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:900; color:var(--green);}
+.pixrow{display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:14px; padding:10px; margin-top:8px;}
+.pixrow .g{flex:1; min-width:0;}
+.pixrow .nm{font-size:13.5px; font-weight:900; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.pixrow .sd{font-size:11.5px; color:var(--mut);}
+.pixrow .bcode{width:44px; height:44px; border-radius:12px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; flex:none; color:var(--green);}
+.pixwarn{display:flex; gap:8px; background:var(--chip-orange-bg); border-radius:12px; padding:10px 12px; margin-top:10px; font-size:11.5px; line-height:1.7; color:var(--ink);}
+.pixwarn svg{width:16px; height:16px; flex:none; color:var(--orange); margin-top:2px;}
+.pixacts{display:flex; gap:10px; margin-top:12px;}
+.pixacts .btn{flex:1;}
+.pixacts .btn.primary{flex:1.4;}
+.pixreward{text-align:center; font-size:11.5px; color:var(--mut); margin-top:10px;}
+.pixreward b{background:var(--chip); color:var(--green); border-radius:8px; padding:2px 8px; font-weight:900; margin-left:4px;}
+.pfield{display:flex; align-items:center; gap:8px; margin-top:10px;}
+.pfield input{flex:1; height:54px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font-size:22px; font-weight:900; text-align:center; min-width:0;}
+.pfield .cur{font-size:13px; font-weight:800; color:var(--mut);}
+/* سلة بيتك الشهرية */
+.memhead{margin:14px 16px 10px;}
+.memhead h2{font-size:19px; font-weight:900; margin:0 0 4px;}
+.memhead .sub{font-size:12px; color:var(--mut);}
+.memcard{margin:0 16px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px;}
+.memtop{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+.memtop .lbl{font-size:12px; color:var(--mut); font-weight:800;}
+.memtop .v{font-size:34px; font-weight:900; line-height:1.1;}
+.memtop .badge{background:var(--chip-orange-bg); color:var(--orange); border-radius:999px; padding:5px 10px; font-size:11.5px; font-weight:900; white-space:nowrap;}
+.memchart{width:100%; height:118px; display:block; margin-top:6px;}
+.memx{display:flex; justify-content:space-between; font-size:10.5px; color:var(--mut); margin-top:2px;}
+.movers{display:flex; gap:8px; margin-top:12px;}
+.mover{flex:1; border:1px solid var(--line); border-radius:12px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11.5px; font-weight:800;}
+.mover .pc{font-weight:900;}
+.place{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; margin:0 16px;}
+.place .av{width:38px; height:38px; border-radius:11px; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; flex:none; background:var(--green);}
+.place .g{flex:1; min-width:0;}
+.place .nm{font-size:13.5px; font-weight:900; display:block;}
+.place .sd{font-size:11px; color:var(--mut);}
+.place .p{text-align:left; flex:none;}
+.place .p b{font-size:16px; font-weight:900; display:block;}
+.place .p i{font-size:10.5px; color:var(--mut); font-style:normal;}
+.memfoot{position:fixed; bottom:0; left:0; right:0; z-index:60; background:var(--bg); padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px)); max-width:480px; margin:0 auto;}
+body.mem-mode{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding)));}
 </style>
 </head>
 <body>
@@ -669,6 +730,28 @@ body.scan-mode{background:#0A0F0D;}
     <button class="btn" id="prodAddList">+ ضيف لقايمتي</button>
     <button class="btn primary" id="prodShelf">سجّل سعر الرف</button>
   </div>
+</section>
+
+<section class="screen" id="scr-shelfpix">
+  <div class="pixwrap">
+    <div class="pixbar">
+      <button class="iconbtn" id="pixClose" aria-label="اقفل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span class="t">صوّر سعر الرف</span>
+      <button class="iconbtn" id="pixHelp" aria-label="مساعدة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    </div>
+    <div class="pixcam" id="pixCam">
+      <video id="pixVideo" playsinline muted></video>
+      <canvas id="pixCanvas"></canvas>
+      <div class="corners"><i></i><i></i><i></i><i></i></div>
+      <div class="pixhint" id="pixHint">صوّر الاستيكر كله، بالاسم والسعر</div>
+    </div>
+    <div class="pixsheet" id="pixSheet"></div>
+  </div>
+</section>
+
+<section class="screen" id="scr-memory">
+  <div class="memhead"><h2>سلة بيتك الشهرية</h2><div class="sub" id="memSub"></div></div>
+  <div id="memoryBody"></div>
 </section>
 
 <section class="screen" id="scr-shelf">
@@ -822,7 +905,7 @@ body.scan-mode{background:#0A0F0D;}
 
 <script>
 /* بكام — مربوط بقاعدة بيانات حقيقية. لا بيانات تجريبية. */
-var APP_VERSION="v22";
+var APP_VERSION="v23";
 var SB_URL = "https://dnlpioxmyqrezhsjkpxr.supabase.co";
 var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRubHBpb3hteXFyZXpoc2prcHhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxOTE5ODQsImV4cCI6MjExMjc2Nzk4NH0.mXBT2MKhDFIzDFPeJZwAOYbCb6xHq63EvXxONz4d0f8";
 
@@ -1324,7 +1407,7 @@ function distM(a,b){
   return Math.round(2*R*Math.asin(Math.sqrt(s)));
 }
 
-var screens=["home","scan","manual","product","shelf","branches","nearby","store","offers","list","account","search","admin","legal"];
+var screens=["home","scan","manual","product","shelf","shelfpix","memory","branches","nearby","store","offers","list","account","search","admin","legal"];
 function setHash(h){
   try{
     if(location.hash===h) return;
@@ -1355,6 +1438,10 @@ function go(name, opts){
   document.body.classList.toggle("list-mode", name==="list");
   document.body.classList.toggle("scan-mode", name==="scan");
   if(name==="scan"){ scanSheetIdle(); setTimeout(startScanCamera,150); } else { stopCam(); }
+  document.body.classList.toggle("pix-mode", name==="shelfpix");
+  document.body.classList.toggle("mem-mode", name==="memory");
+  if(name==="shelfpix"){ pixSheetIdle(); setTimeout(startPixCamera,150); }
+  if(name==="memory"){ renderMemory(); }
   window.scrollTo(0,0);
   if(name==="home") renderHome();
   if(name==="offers") renderOffers();
@@ -1380,7 +1467,7 @@ var __ba=$("#btnAccount"); if(__ba) __ba.addEventListener("click", function(){ g
 $("#branchBar").addEventListener("click", function(){ go("branches"); });
 $("#bigScan").addEventListener("click", function(){ go("scan"); });
 $("#homeManual").addEventListener("click", function(){ openFind("name"); });
-$("#homeShelf").addEventListener("click", function(){ state.shelfBarcode=null; state.shelfProduct=null; go("shelf"); });
+$("#homeShelf").addEventListener("click", function(){ state.shelfBarcode=null; state.shelfProduct=null; go("shelfpix"); });
 $("#homeNearby").addEventListener("click", function(){ go("nearby"); });
 
 /* ===== تغطية صادقة: النص حسب البيانات الموجودة فعلاً ===== */
@@ -1833,6 +1920,284 @@ function scanFound(barcode){
     if(el) el.innerHTML='<div class="handle"></div><div class="small red">'+esc(arabicError(e))+'</div>';
   });
 }
+/* ===== v23: صوّر سعر الرف ===== */
+var pixStream=null, pixBlob=null, pixProduct=null, pixBarcode=null, pixBranchPrice=null;
+function pixSheetIdle(){
+  var el=$("#pixSheet"); if(!el) return;
+  el.innerHTML='<div class="handle"></div>'+
+    '<div class="b16">صوّر استيكر الرف</div>'+
+    '<div class="small mut" style="margin-top:4px;line-height:1.7;">صورة واحدة بتدي اسم المنتج والسعر والفرع. الصورة بتتحفظ مقصوصة على الاستيكر بس — من غير بيانات موقع ولا أشخاص.</div>'+
+    '<div class="pixacts"><button class="btn primary" id="pixShoot">صوّر الاستيكر</button></div>';
+  var b=$("#pixShoot"); if(b) b.addEventListener("click", pixCapture);
+}
+function startPixCamera(){
+  if(pixStream) return;
+  var hint=$("#pixHint");
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    if(hint) hint.textContent="الكاميرا مش متاحة في المتصفح ده — سجّل السعر بالكتابة من «سجّل سعر من الرف».";
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(st){
+    pixStream=st; var v=$("#pixVideo"); if(!v) return; v.srcObject=st; v.play();
+  }).catch(function(){ if(hint) hint.textContent="اسمح بالكاميرا من المتصفح عشان تصوّر الاستيكر."; });
+}
+function stopPixCamera(){ if(pixStream){ pixStream.getTracks().forEach(function(t){t.stop();}); pixStream=null; } }
+function pixCapture(){
+  var v=$("#pixVideo"), cam=$("#pixCam");
+  if(!v || !v.videoWidth){ toast("الكاميرا لسه بتفتح… جرّب بعد ثانية"); return; }
+  var rect=cam.getBoundingClientRect();
+  var frame=cam.querySelector(".corners").getBoundingClientRect();
+  var vw=v.videoWidth, vh=v.videoHeight;
+  var scale=Math.max(rect.width/vw, rect.height/vh);
+  var offX=(vw*scale-rect.width)/2, offY=(vh*scale-rect.height)/2;
+  var fx=(frame.left-rect.left+offX)/scale, fy=(frame.top-rect.top+offY)/scale;
+  var fw=Math.min(frame.width/scale, vw-fx), fh=Math.min(frame.height/scale, vh-fy);
+  fx=Math.max(0,Math.min(vw-2,fx)); fy=Math.max(0,Math.min(vh-2,fy));
+  var c=document.createElement("canvas");
+  c.width=Math.max(2,Math.round(fw)); c.height=Math.max(2,Math.round(fh));
+  c.getContext("2d").drawImage(v, fx, fy, c.width, c.height, 0, 0, c.width, c.height);
+  c.toBlob(function(blob){
+    pixBlob=blob;
+    if(window.BarcodeDetector){
+      try{
+        new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128"]}).detect(c)
+          .then(function(codes){ pixAfterShot(codes&&codes.length?codes[0].rawValue:null); })
+          .catch(function(){ pixAfterShot(null); });
+        return;
+      }catch(e){}
+    }
+    pixAfterShot(null);
+  }, "image/jpeg", 0.82);
+}
+function pixAfterShot(barcode){
+  pixBarcode=barcode; pixProduct=null; pixBranchPrice=null;
+  var el=$("#pixSheet");
+  if(!barcode){
+    if(el) el.innerHTML='<div class="handle"></div><div class="found">✓ اتصورت</div>'+
+      '<div class="small mut" style="margin-top:6px;line-height:1.7;">مقدرناش نقرا باركود من الصورة. اكتب السعر واختار المنتج بالاسم أو بالباركود، والصورة هتتحفظ كدليل.</div>'+
+      '<div class="pixacts"><button class="btn primary" id="pixPickProd">اختار المنتج</button>'+
+      '<button class="btn" id="pixRetake">صوّر تاني</button></div>';
+    var p1=$("#pixPickProd"); if(p1) p1.addEventListener("click", function(){ stopPixCamera(); openFind("barcode"); });
+    var p2=$("#pixRetake"); if(p2) p2.addEventListener("click", pixSheetIdle);
+    return;
+  }
+  if(el) el.innerHTML='<div class="handle"></div><div class="small mut">بندوّر على المنتج…</div>';
+  restImg("products?select=id,name,brand,size_value,size_unit,barcode,category,image_url&barcode=eq."+encodeURIComponent(barcode),
+          "products?select=id,name,brand,size_value,size_unit,barcode,category&barcode=eq."+encodeURIComponent(barcode))
+  .then(function(prods){
+    pixProduct=(prods||[])[0]||null;
+    pixSheetPrice();
+  }).catch(function(){ pixSheetPrice(); });
+}
+function pixSheetPrice(){
+  var el=$("#pixSheet"); if(!el) return;
+  var p=pixProduct;
+  var bid=state.branchId||null;
+  var load=bid?rest("prices?select=price,observed_at&status=eq.published&product_id=eq."+(p?p.id:"00000000-0000-0000-0000-000000000000")+"&branch_id=eq."+bid+"&order=observed_at.desc&limit=5").catch(function(){return [];}):Promise.resolve([]);
+  load.then(function(rows){
+    var today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+    var todays=(rows||[]).filter(function(r){ return new Date(r.observed_at).toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"})===today; })[0];
+    pixBranchPrice=todays||null;
+    el.innerHTML='<div class="handle"></div>'+
+      '<div class="found">✓ اتعرفنا على المنتج</div>'+
+      '<div class="pixrow">'+
+        '<span class="g"><span class="nm">'+esc(p?p.name:("باركود "+pixBarcode))+'</span>'+
+        '<span class="sd">'+(p?[sizeLabel(p),esc(catLabel(p.category||""))].filter(Boolean).join(" · "):"منتج جديد — هيتضاف للمراجعة")+'</span></span>'+
+        '<span class="bcode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg></span>'+
+      '</div>'+
+      '<div class="pfield"><input id="pixPrice" inputmode="decimal" placeholder="السعر على الاستيكر" value=""><span class="cur">جنيه</span></div>'+
+      (pixBranchPrice?('<div class="pixwarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>'+
+        '<span>في سعر تاني متسجل للفرع ده النهاردة (<span class="num">'+fmt(pixBranchPrice.price)+'</span> ج). لو الاستيكر اللي في إيدك هو اللي على الرف دلوقتي، أكّد وهناخد الجديد.</span></div>'):"")+
+      '<div class="pixacts"><button class="btn" id="pixEdit">عدّل</button>'+
+      '<button class="btn primary" id="pixConfirm">أكّد السعر</button></div>'+
+      '<div class="pixreward" id="pixReward"><b>نقاط</b>سعرك بيساعد اللي بعدك في نفس الفرع</div>';
+    var ed=$("#pixEdit"); if(ed) ed.addEventListener("click", function(){ stopPixCamera(); state.shelfProduct=p; state.shelfBarcode=pixBarcode; go("shelf"); });
+    var cf=$("#pixConfirm"); if(cf) cf.addEventListener("click", pixSubmit);
+    var inp=$("#pixPrice"); if(inp) setTimeout(function(){ inp.focus(); },150);
+  });
+}
+function pixSubmit(){
+  var btn=$("#pixConfirm");
+  var price=Number((($("#pixPrice")||{}).value||"").replace(/[^0-9.]/g,""));
+  if(!price||price<=0){ toast("اكتب السعر اللي على الاستيكر"); return; }
+  if(!state.user){ toast("لازم تسجّل دخولك عشان تساهم بسعر"); go("account"); return; }
+  if(!state.user.email_confirmed_at){ toast("أكّد بريدك الإلكتروني الأول"); return; }
+  if(!state.branchId){ toast("اختار فرعك الأول من الهيدر"); return; }
+  if(!pixProduct && !pixBarcode){ toast("محتاجين المنتج"); return; }
+  if(btn){ btn.disabled=true; btn.textContent="بنحفظ…"; }
+  getGPS().then(function(gps){
+    if(!gps) throw new Error(gpsErrorText());
+    var b=state.branches.filter(function(x){return x.id===state.branchId;})[0];
+    if(b && distM(gps,b)>100) throw new Error("انت على بُعد "+distM(gps,b)+" متر من الفرع، والتسجيل لازم يكون من جوه 100 متر.");
+    var up = pixBlob ? api("/storage/v1/object/contribution-photos/"+state.user.id+"/"+Date.now()+"-sticker.jpg",
+      {method:"POST", body:pixBlob, headers:{"Content-Type":"image/jpeg","x-upsert":"false"}}).then(function(){
+        return state.user.id+"/sticker-"+Date.now()+".jpg";
+      }).catch(function(){ return null; }) : Promise.resolve(null);
+    return up.then(function(photoPath){
+      if(pixProduct){
+        return rpc("submit_price",{p_product_id:pixProduct.id,p_branch_id:state.branchId,
+          p_price:price,p_lat:gps.lat,p_lng:gps.lng,p_photo_path:photoPath});
+      }
+      return rpc("submit_price_by_barcode",{p_barcode:pixBarcode,p_name:(pixProduct&&pixProduct.name)||"منتج من صورة الرف",
+        p_brand:null,p_size_value:null,p_size_unit:null,p_category:null,
+        p_branch_id:state.branchId,p_price:price,p_lat:gps.lat,p_lng:gps.lng,p_photo_path:photoPath});
+    });
+  }).then(function(row){
+    var r=Array.isArray(row)?row[0]:row;
+    stopPixCamera();
+    var el=$("#pixSheet");
+    if(el) el.innerHTML='<div class="handle"></div><div class="found">✓ اتسجل</div>'+
+      '<div class="b16" style="margin-top:6px;"><span class="num">'+fmt(price)+'</span> جنيه</div>'+
+      '<div class="small mut" style="margin-top:6px;line-height:1.7;">'+
+      (r&&r.status==="under_review"?"السعر راح «قيد المراجعة» ومش هيتنشر قبل قبول المشرف.":"السعر مستني تأكيدين من شخصين مختلفين، وبعدها بيظهر للناس في الفرع ده.")+
+      '</div><div class="pixacts"><button class="btn primary" id="pixDone">تمام</button></div>';
+    var d=$("#pixDone"); if(d) d.addEventListener("click", function(){ go("home"); });
+  }).catch(function(e){
+    toast(arabicError(e));
+    if(btn){ btn.disabled=false; btn.textContent="أكّد السعر"; }
+  });
+}
+$("#pixClose").addEventListener("click", function(){ stopPixCamera(); go("home"); });
+$("#pixHelp").addEventListener("click", function(){
+  openSheet('<div class="hd"><b>صور الاستيكر إزاي</b><button class="iconbtn" onclick="closeSheet()" aria-label="اقفل">✕</button></div>'+
+    '<div class="small mut" style="line-height:1.9;">- صوّر الاستيكر كله جوه الإطار: الاسم والسعر والباركود.<br>- خلي الضوء على الاستيكر مش على العبوة.<br>- الصورة بتتحفظ مقصوصة على الإطار بس، من غير بيانات موقع ولا وشوش.<br>- اسمك مش بيظهر لحد — اللي بيتحفظ السعر والفرع والصورة.</div>');
+});
+
+/* ===== v23: سلة بيتك الشهرية ===== */
+function monthKeyCairo(iso){
+  var d=new Date(iso);
+  return d.toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"}).slice(0,7);
+}
+var MONTH_AR={"01":"يناير","02":"فبراير","03":"مارس","04":"أبريل","05":"مايو","06":"يونيو","07":"يوليو","08":"أغسطس","09":"سبتمبر","10":"أكتوبر","11":"نوفمبر","12":"ديسمبر"};
+function renderMemory(){
+  var el=$("#memoryBody"); if(!el) return;
+  var n=state.list.length;
+  var sub=$("#memSub"); if(sub) sub.textContent = n ? (n+" منتج أساسي · بتتابعهم من قايمتك") : "لسه مفيش منتجات في قايمتك";
+  if(!n){
+    el.innerHTML='<div class="card empty" style="margin:0 16px;"><div class="b16">القايمة فاضية</div>'+
+      '<div class="small mut">ضيف أصنافك في القايمة، وهنحسبلك سلة بيتك شهر بشهر.</div>'+
+      '<button class="btn primary" data-go="list">افتح القايمة</button></div>';
+    var g=el.querySelector("[data-go]"); if(g) g.addEventListener("click", function(){ go("list"); });
+    return;
+  }
+  el.innerHTML=loadingHTML();
+  var ids=state.list.map(function(i){return i.product_id;});
+  Promise.all([
+    rest("prices?select=product_id,price,source_type,observed_at,valid_until,branch_id,branches(name,chains(name))"+
+      "&status=eq.published&product_id=in.("+ids.join(",")+")&order=observed_at.asc&limit=5000"),
+    rest("products?select=id,category&id=in.("+ids.join(",")+")").catch(function(){return [];})
+  ]).then(function(res){
+    var rows=(res[0]||[]).map(function(r){
+      var b=r.branches||{};
+      return {product_id:r.product_id,price:Number(r.price),source_type:r.source_type,
+        observed_at:r.observed_at,valid_until:r.valid_until,branch_id:r.branch_id,
+        branch_name:b.name||"",chain_name:(b.chains&&b.chains.name)||""};
+    }).filter(priceEligible);
+    var cats={}; (res[1]||[]).forEach(function(p){ cats[p.id]=p.category||""; });
+    /* إجمالي كل شهر = أرخص سعر متاح لكل صنف في الشهر ده */
+    var months={};
+    rows.forEach(function(r){
+      var mk=monthKeyCairo(r.observed_at);
+      if(!months[mk]) months[mk]={items:{},total:0};
+      var cur=months[mk].items[r.product_id];
+      if(!cur||r.price<cur.price) months[mk].items[r.product_id]=r;
+    });
+    var keys=Object.keys(months).sort();
+    keys.forEach(function(k){
+      var m=months[k]; m.total=0; m.count=0;
+      Object.keys(m.items).forEach(function(pid){ m.total+=m.items[pid].price; m.count++; });
+    });
+    var last=keys[keys.length-1], prev=keys[keys.length-2];
+    var curTotal=last?months[last].total:0;
+    var pct=null;
+    if(prev && months[prev].total>0){
+      var same=0, samePrev=0;
+      Object.keys(months[last].items).forEach(function(pid){
+        if(months[prev].items[pid]){ same+=months[last].items[pid].price; samePrev+=months[prev].items[pid].price; }
+      });
+      if(samePrev>0) pct=(same-samePrev)/samePrev*100;
+    }
+    /* المؤثرات: تغير متوسط سعر كل فئة بين الشهرين */
+    var movers=[];
+    if(prev){
+      var byCat={};
+      Object.keys(months[last].items).forEach(function(pid){
+        if(!months[prev].items[pid]) return;
+        var c=cats[pid]||"أخرى";
+        if(!byCat[c]) byCat[c]={now:0,before:0};
+        byCat[c].now+=months[last].items[pid].price;
+        byCat[c].before+=months[prev].items[pid].price;
+      });
+      Object.keys(byCat).forEach(function(c){
+        var o=byCat[c];
+        if(o.before<=0) return;
+        movers.push({cat:catLabel(c)||c,pct:(o.now-o.before)/o.before*100});
+      });
+      movers.sort(function(a,b){return Math.abs(b.pct)-Math.abs(a.pct);});
+    }
+    /* أرخص مكان للسلة الشهر ده */
+    var byBranch={};
+    rows.filter(function(r){ return monthKeyCairo(r.observed_at)===last; }).forEach(function(r){
+      var pseudo=isPseudoBranchName(r.branch_name);
+      var key=r.branch_id+"|"+(pseudo?r.source_type:"shelf");
+      if(!byBranch[key]) byBranch[key]={title:pseudo?r.chain_name:(r.chain_name+" — "+r.branch_name),items:{},lastAt:r.observed_at};
+      var cur=byBranch[key].items[r.product_id];
+      if(!cur||r.price<cur.price) byBranch[key].items[r.product_id]=r;
+      if(String(r.observed_at)>String(byBranch[key].lastAt)) byBranch[key].lastAt=r.observed_at;
+    });
+    var places=Object.keys(byBranch).map(function(k){
+      var b=byBranch[k], cov=0, cost=0;
+      state.list.forEach(function(it){ var x=b.items[it.product_id]; if(x){cov++; cost+=x.price;} });
+      return {title:b.title,covered:cov,total:cost,items:n,lastAt:b.lastAt};
+    }).sort(function(a,b){ return (b.covered-a.covered)||(a.total-b.total); });
+    var best=places[0];
+    var monthLabel=last?(MONTH_AR[last.slice(5,7)]||last):"";
+    var chart='';
+    if(keys.length>1){
+      var pts=keys.slice(-6).map(function(k){return months[k].total;});
+      var W=340,H=110,pad=10;
+      var mn=Math.min.apply(null,pts), mx=Math.max.apply(null,pts);
+      if(mx===mn){ mx+=1; mn-=1; }
+      var co=pts.map(function(v,i){
+        return [pad+i*(W-2*pad)/(pts.length-1), pad+(mx-v)/(mx-mn)*(H-2*pad-10)];
+      });
+      var line=co.map(function(c){return c[0].toFixed(1)+","+c[1].toFixed(1);}).join(" ");
+      var area="M"+co[0][0].toFixed(1)+","+(H-4)+" L"+line.split(" ").join(" L")+" L"+co[co.length-1][0].toFixed(1)+","+(H-4)+" Z";
+      chart='<svg class="memchart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+
+        '<path d="'+area+'" fill="rgba(11,107,87,.10)" stroke="none"/>'+
+        '<polyline points="'+line+'" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linejoin="round"/>'+
+        co.map(function(c){return '<circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="3" fill="var(--green)"/>';}).join("")+
+      '</svg><div class="memx">'+keys.slice(-6).map(function(k){return '<span>'+esc(MONTH_AR[k.slice(5,7)]||k)+'</span>';}).join("")+'</div>';
+    }
+    var moversHTML = movers.length ? '<div class="movers">'+movers.slice(0,3).map(function(m){
+      var up=m.pct>=0;
+      return '<div class="mover"><span>'+esc(m.cat)+'</span><span class="pc num" style="color:'+(up?"var(--orange)":"var(--green)")+'">'+(up?"+":"−")+fmt(Math.abs(m.pct))+'%</span></div>';
+    }).join("")+'</div>' : "";
+    var placesHTML = places.slice(0,3).map(function(p,ix){
+      var diff = best && ix>0 ? p.total-best.total : null;
+      return '<div class="place" style="margin-top:8px;">'+
+        '<span class="av">'+esc(String(p.title).trim().replace(/^ال/,"").charAt(0)||"?")+'</span>'+
+        '<span class="g"><span class="nm">'+esc(p.title)+'</span>'+
+        '<span class="sd"><span class="num">'+p.covered+'</span> من <span class="num">'+p.items+'</span> · '+
+        (p.covered===p.items?"سلة كاملة":"ناقص "+missingLabel(p.items-p.covered))+'</span></span>'+
+        '<span class="p"><b class="num">'+fmt(p.total)+'</b><i>'+(diff!=null?("+"+fmt(diff)+" ج"):"أرخص مكان")+'</i></span></div>';
+    }).join("");
+    el.innerHTML='<div class="memcard"><div class="memtop"><span><span class="lbl">الشهر ده</span>'+
+      '<div class="v num">'+fmt(curTotal)+' <span style="font-size:16px;font-weight:800;">ج</span></div></span>'+
+      (pct!=null?('<span class="badge num">'+(pct>=0?"▲ ":"▼ ")+fmt(Math.abs(pct))+'% عن الشهر اللي فات</span>'):'')+
+      '</div>'+chart+moversHTML+'</div>'+
+      (keys.length<2?('<div class="small mut" style="margin:10px 16px 0;line-height:1.7;">المؤشر عبر الشهور بيظهر لما يبقى عندنا رصد لشهرين على الأقل — عندنا رصد لـ <span class="num">'+keys.length+'</span> شهر لحد دلوقتي.</div>'):"")+
+      '<div class="secrow"><b>أرخص مكان لسلة الشهر</b><button id="memAllPlaces">كل المحلات</button></div>'+
+      placesHTML+
+      '<div class="card" style="margin:16px 16px 0;"><div class="b14">إيه اللي بيحرك في سلتك؟</div>'+
+      '<div class="small mut" style="margin-top:6px;line-height:1.8;">'+
+      (movers.length?('أكتر حاجة اتحركت: '+esc(movers[0].cat)+' ('+(movers[0].pct>=0?"+":"−")+fmt(Math.abs(movers[0].pct))+'%). الأرقام محسوبة من أرخص سعر مسجل لكل صنف في قايمتك، مش من إعلانات المحلات.'):'محتاجين شهرين رصد على الأقل عشان نقولك إيه اللي حرّك سلتك.')+
+      '</div></div>'+
+      '<div class="small mut" style="margin:10px 16px 0;line-height:1.7;">الإجمالي محسوب من <span class="num">'+rows.filter(function(r){return monthKeyCairo(r.observed_at)===last;}).length+'</span> سعر مسجل الشهر ده على أصناف قايمتك — مش من إعلانات المحلات.</div>';
+    var all=$("#memAllPlaces"); if(all) all.addEventListener("click", function(){ go("list"); });
+  }).catch(function(e){ el.innerHTML=errHTML(e); });
+}
+
 $("#scanClose").addEventListener("click", function(){ stopCam(); go("home"); });
 $("#scanHint").addEventListener("click", function(){
   openSheet('<div class="hd"><b>نصايح المسح</b><button class="iconbtn" onclick="closeSheet()" aria-label="اقفل">✕</button></div>'+
@@ -4036,6 +4401,11 @@ function loadProfile(){
 function trustLabel(t){ return t==="verified"?"موثّق":t==="trusted"?"موثوق":"جديد"; }
 function renderAccount(){
   var el=$("#accountBody");
+  var memBtn=document.getElementById("memEntry");
+  if(!memBtn){
+    el.insertAdjacentHTML("beforebegin", '<button class="listcard" id="memEntry" style="margin:0 0 12px;"><span class="g"><b>سلة بيتك الشهرية</b><span class="s">المؤشر عبر الشهور وأرخص مكان للسلة</span></span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 2 4-6"/></svg></span></button>');
+    document.getElementById("memEntry").addEventListener("click", function(){ go("memory"); });
+  }
   if(!state.user){
     el.innerHTML='<div class="card stack">'+
       (state.sessionExpired ? '<div class="err-note">انتهت جلستك، سجّل دخولك تاني</div>' : '')+
