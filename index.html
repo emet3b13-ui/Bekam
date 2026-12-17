@@ -2008,9 +2008,9 @@ function pixSheetPrice(){
       '<div class="pfield"><input id="pixPrice" inputmode="decimal" placeholder="السعر على الاستيكر" value=""><span class="cur">جنيه</span></div>'+
       (pixBranchPrice?('<div class="pixwarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>'+
         '<span>في سعر تاني متسجل للفرع ده النهاردة (<span class="num">'+fmt(pixBranchPrice.price)+'</span> ج). لو الاستيكر اللي في إيدك هو اللي على الرف دلوقتي، أكّد وهناخد الجديد.</span></div>'):"")+
-      '<div class="pixacts"><button class="btn" id="pixEdit">عدّل</button>'+
-      '<button class="btn primary" id="pixConfirm">أكّد السعر</button></div>'+
-      '<div class="pixreward" id="pixReward"><b>نقاط</b>سعرك بيساعد اللي بعدك في نفس الفرع</div>';
+      '<div class="pixacts"><button class="btn primary" id="pixConfirm">أكّد السعر</button>'+
+      '<button class="btn" id="pixEdit">عدّل</button></div>'+
+      '<div class="pixreward" id="pixReward"><b>+ نقاط</b>سعرك بيساعد اللي بعدك في نفس الفرع</div>';
     var ed=$("#pixEdit"); if(ed) ed.addEventListener("click", function(){ stopPixCamera(); state.shelfProduct=p; state.shelfBarcode=pixBarcode; go("shelf"); });
     var cf=$("#pixConfirm"); if(cf) cf.addEventListener("click", pixSubmit);
     var inp=$("#pixPrice"); if(inp) setTimeout(function(){ inp.focus(); },150);
@@ -2194,8 +2194,10 @@ function renderMemory(){
       '<div class="small mut" style="margin-top:6px;line-height:1.8;">'+
       (movers.length?('أكتر حاجة اتحركت: '+esc(movers[0].cat)+' ('+(movers[0].pct>=0?"+":"−")+fmt(Math.abs(movers[0].pct))+'%). الأرقام محسوبة من أرخص سعر مسجل لكل صنف في قايمتك، مش من إعلانات المحلات.'):'محتاجين شهرين رصد على الأقل عشان نقولك إيه اللي حرّك سلتك.')+
       '</div></div>'+
-      '<div class="small mut" style="margin:10px 16px 0;line-height:1.7;">الإجمالي محسوب من <span class="num">'+rows.filter(function(r){return monthKeyCairo(r.observed_at)===last;}).length+'</span> سعر مسجل الشهر ده على أصناف قايمتك — مش من إعلانات المحلات.</div>';
+      '<div class="small mut" style="margin:10px 16px 0;line-height:1.7;">الإجمالي محسوب من <span class="num">'+rows.filter(function(r){return monthKeyCairo(r.observed_at)===last;}).length+'</span> سعر مسجل الشهر ده على أصناف قايمتك — مش من إعلانات المحلات.</div>'+
+      '<div style="margin:16px 16px 0;"><button class="btn primary" id="memFull" style="height:52px;">شوف سلة الشهر كاملة</button></div>';
     var all=$("#memAllPlaces"); if(all) all.addEventListener("click", function(){ go("list"); });
+    var mf=$("#memFull"); if(mf) mf.addEventListener("click", function(){ go("list"); });
   }).catch(function(e){ el.innerHTML=errHTML(e); });
 }
 
