@@ -414,6 +414,7 @@ img{max-width:100%;}
     <button data-home-chip="drops">نزل سعره</button>
   </div>
   <div id="homeHero"></div>
+  <div class="small mut" id="homePriceNote" style="margin:6px 2px 12px;line-height:1.6;">الأسعار اللي هنا أسعار أونلاين أو نشرات عروض، مش أسعار الرف في الفرع، ومش محسوب فيها رسوم التوصيل.</div>
   <h3 class="sec" id="homeCatsTitle" style="margin-top:4px;">أساسيات البيت</h3>
   <div class="mk-cats" id="homeCats"></div>
   <h3 class="sec" id="homeDropsTitle">نزل سعره النهاردة</h3>
@@ -552,6 +553,7 @@ img{max-width:100%;}
   <div class="stack" id="listTotals"></div>
   <div id="splitBox"></div>
   <div id="listSummary"></div>
+  <div id="sharePanel"></div>
   <h3 class="sec">الأصناف والكميات</h3>
   <div class="stack" id="listItems"></div>
   <div id="listEmpty" style="display:none;">
@@ -969,6 +971,7 @@ function dateAr(iso){
 }
 function ageDays(iso){ return Math.floor((Date.now()-new Date(iso).getTime())/86400000); }
 function unitLabel(basis){ return basis==="kg"?"كجم":basis==="l"?"لتر":basis==="piece"?"قطعة":basis||""; }
+
 var CAT_AR={
   "Promotions":"عروض وخصومات",
   "food for kids":"أكل أطفال",
@@ -1014,6 +1017,7 @@ function catLabel(key){
   if(parts.length>1 && CAT_AR[parts[0]]) return CAT_AR[parts[0]];
   return leaf.replace(/-/g," ");
 }
+
 
 /* قاعدة الحذف: سعر ناقص فرع/تاريخ/مصدر/سعر وحدة لا يظهر كرقم أبداً */
 function priceComplete(p){
@@ -1117,7 +1121,27 @@ function distM(a,b){
 }
 
 var screens=["home","scan","manual","product","shelf","branches","nearby","store","offers","list","account","search","admin","legal"];
-function go(name){
+function setHash(h){
+  try{
+    if(location.hash===h) return;
+    history.pushState({bekam:h}, "", h);
+  }catch(e){}
+}
+function routeHash(){
+  var h=String(location.hash||"").replace(/^#/,"");
+  if(h.indexOf("/p/")===0){
+    var pid=h.slice(3);
+    if(pid){ openProduct(pid,{fromHash:true}); return true; }
+  }
+  var nm=h.replace(/^\//,"");
+  if(!nm || nm==="home"){ go("home",{noHash:true}); return true; }
+  if(screens.indexOf(nm)>=0){ go(nm,{noHash:true}); return true; }
+  return false;
+}
+window.addEventListener("popstate", function(){ routeHash(); });
+window.addEventListener("hashchange", function(){ routeHash(); });
+function go(name, opts){
+  opts=opts||{};
   currentScreen = name;
   screens.forEach(function(s){ $("#scr-"+s).classList.toggle("on", s===name); });
   document.querySelectorAll("#bottomNav button").forEach(function(b){
@@ -1132,6 +1156,7 @@ function go(name){
   if(name==="nearby") renderNearby();
   if(name==="shelf") renderShelf();
   if(name==="admin") renderAdmin();
+  if(!opts.noHash) setHash(name==="home"?"#/":"#/"+name);
 }
 document.querySelectorAll("#bottomNav button").forEach(function(b){
   b.addEventListener("click", function(){ go(b.dataset.tab); });
@@ -1695,15 +1720,29 @@ function relevanceInfo(q, p){
   return {tier:worst,pos:worstPos};
 }
 function relevanceTier(q, p){ return relevanceInfo(q,p).tier; }
+/* سعر الوحدة للمقارنة: الكيلو واللتر في مجموعة، والقطعة لوحدها */
+function unitSortGroup(p){
+  var b=p&&p._best;
+  if(!b || b.unit_price==null || !b.unit_basis) return 2;
+  return b.unit_basis==="piece" ? 1 : 0;
+}
+function unitSortPrice(p){
+  var b=p&&p._best;
+  if(!b || b.unit_price==null || !b.unit_basis) return 1e9;
+  return Number(b.unit_price);
+}
 function rankSearchRows(q, rows){
   return rows.map(function(p,i){
       var info=relevanceInfo(q,p);
       return {p:p,i:i,tier:info.tier,pos:info.pos};
     })
     .sort(function(a,b){
+      /* الترتيب: صلة الاسم الأول، وبعدها سعر الوحدة (مش سعر العلبة) */
       return a.tier-b.tier
-        || ((a.p._best?0:1)-(b.p._best?0:1))
         || a.pos-b.pos
+        || ((a.p._best?0:1)-(b.p._best?0:1))
+        || (unitSortGroup(a.p)-unitSortGroup(b.p))
+        || (unitSortPrice(a.p)-unitSortPrice(b.p))
         || ((a.p._rank==null?9:a.p._rank)-(b.p._rank==null?9:b.p._rank))
         || a.i-b.i;
     }).map(function(x){ return x.p; });
@@ -1771,6 +1810,9 @@ function resultRowHTML(p, best, dupN){
     '>'+prodImgHTML(p,"sm")+
     '<span class="grow"><span class="nm"><bdi>'+esc(p.name)+'</bdi></span>'+
     (sub?'<span class="small mut sub">'+sub+'</span>':"")+priceLine+
+    (best&&best.unit_price!=null&&best.unit_basis
+      ?'<span class="unit-line" style="display:block;margin-top:2px;">سعر الوحدة: <span class="num">'+fmt(best.unit_price)+'</span> ج / '+unitLabel(best.unit_basis)+'</span>'
+      :"")+
     (dupN>1?'<span class="dup-badge">'+dupN+' نسخ من نفس المنتج</span>':"")+
     '</span></button>';
 }
@@ -1864,7 +1906,7 @@ function bindNameSearch(input, resultsEl){
       ? '<div class="card"><div class="small mut">اكتب حرفين على الأقل…</div></div>' : "";
       return; }
     resultsEl.innerHTML=loadingHTML();
-    searchProducts(q,60).catch(function(e){
+    searchProducts(q,100).catch(function(e){
       /* تدهور رشيق: لو البحث الأساسي وقع، جرّب الاقتراحات قبل الخطأ */
       return rpcRetry("search_suggestions",{p_query:q}).then(function(sug){
         if(!sug || !sug.length) throw e;
@@ -1923,7 +1965,12 @@ function bindNameSearch(input, resultsEl){
       }
       var priced=rows.filter(function(p){return p._best;});
       var unpriced=rows.filter(function(p){return !p._best;});
-      resultsEl.innerHTML='<div class="mk-count">لقينا '+rows.length+' نتيجة'+
+      /* الخادم بيرجع أول 100 نتيجة بالكتير: لو وصلنا للسقف منقولش إنه الإجمالي */
+      var searchCapped=rows.length>=100;
+      var countTxt=searchCapped
+        ? 'لقينا '+rows.length+' من أصل أكتر من '+rows.length+' نتيجة'
+        : 'لقينا '+rows.length+' نتيجة';
+      resultsEl.innerHTML='<div class="mk-count">'+countTxt+
         (priced.length?' · '+priced.length+' بسعر ساري':'')+
         (unpriced.length?' · '+unpriced.length+' لسه بلا سعر':'')+'</div>';
       var main=document.createElement("div"); main.className="stack";
@@ -2182,8 +2229,10 @@ function prodListHTML(elig, rest){
 }
 
 /* ===== المنتج ===== */
-function openProduct(pid){
-  go("product");
+function openProduct(pid, opts){
+  opts=opts||{};
+  go("product", {noHash:true});
+  if(!opts.fromHash) setHash("#/p/"+pid);
   $("#productBody").innerHTML=loadingHTML();
   Promise.all([
     loadBranches().catch(function(){}),
@@ -2275,7 +2324,8 @@ function fillDupCopies(p){
 /* صفحة واحدة للنسخ المكررة: كل الأسعار من كل النسخ */
 function openProductGroup(ids){
   if(!ids || ids.length<2){ if(ids&&ids[0]) openProduct(ids[0]); return; }
-  go("product");
+  go("product", {noHash:true});
+  setHash("#/p/"+ids[0]);
   $("#productBody").innerHTML=loadingHTML();
   Promise.all(ids.map(function(id){
     return Promise.all([
@@ -3314,12 +3364,51 @@ function renderList(){
       });
       lines.push("","الإجمالي: "+fmt(splitTotal)+" ج");
       var txt=lines.join("\n");
-      if(navigator.share){ navigator.share({text:txt}).catch(function(){}); }
-      else if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(txt).then(function(){ toast("اتنسخت قايمة الشراء ✅"); });
-      } else toast("قايمتك جاهزة تحت في الأصناف");
+      showSharePanel(txt);
     });
   }).catch(function(e){ $("#listTotals").innerHTML=errHTML(e); });
+}
+
+function copyPlainText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(txt).then(function(){ return true; }, function(){ return legacyCopy(txt); });
+  }
+  return Promise.resolve(legacyCopy(txt));
+}
+function legacyCopy(txt){
+  try{
+    var ta=document.createElement("textarea");
+    ta.value=txt; ta.setAttribute("readonly","");
+    ta.style.position="fixed"; ta.style.top="-1000px";
+    document.body.appendChild(ta); ta.select();
+    var ok=document.execCommand("copy");
+    document.body.removeChild(ta);
+    return !!ok;
+  }catch(e){ return false; }
+}
+function showSharePanel(txt){
+  var panel=$("#sharePanel"); if(!panel) return;
+  panel.innerHTML='<div class="card stack" style="margin-top:12px;">'+
+    '<div class="b16">قايمة الشراء جاهزة</div>'+
+    '<div class="small mut">انسخها أو ابعتها على واتساب زي ما هي.</div>'+
+    '<textarea id="shareTxt" readonly style="width:100%;min-height:170px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:13.5px;line-height:1.8;font-family:inherit;"></textarea>'+
+    '<button class="btn primary" id="shareWa">ابعت القايمة على واتساب</button>'+
+    '<button class="btn" id="shareCopy">انسخ القايمة</button>'+
+    '<button class="btn ghost" id="shareClose">اقفل</button></div>';
+  var ta=$("#shareTxt"); if(ta) ta.value=txt;
+  panel.scrollIntoView({behavior:"smooth",block:"center"});
+  $("#shareWa").addEventListener("click", function(){
+    var url="https://wa.me/?text="+encodeURIComponent(txt);
+    var w=window.open(url,"_blank");
+    if(!w) window.location.href=url;
+  });
+  $("#shareCopy").addEventListener("click", function(){
+    copyPlainText(txt).then(function(ok){
+      toast(ok?"اتنسخت قايمة الشراء ✅":"مقدرناش ننسخ — علّم على النص وانسخه بإيدك");
+      if(ok && ta){ ta.focus(); ta.select(); }
+    });
+  });
+  $("#shareClose").addEventListener("click", function(){ panel.innerHTML=""; });
 }
 
 /* ===== سعر الرف ===== */
@@ -4745,7 +4834,7 @@ function loadAdminMerge(){
 scheduleRefresh();
 ensureFreshSession().then(function(){
   loadBranches().then(function(){ syncBranchBar(); }).catch(function(){});
-  loadProfile().then(loadServerList).then(function(){ renderHome(); });
+  loadProfile().then(loadServerList).then(function(){ renderHome(); if(location.hash) routeHash(); });
   loadCoverage();
 });
 
