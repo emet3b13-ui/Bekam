@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="بكام" />
 <link rel="icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" />
-<meta name="bekam-version" content="v21" />
+<meta name="bekam-version" content="v22" />
 <title>بكام — قارن الأسعار بمصدرها وتاريخها</title>
 <meta name="description" content="بكام: قارن أسعار السوبر ماركت في مصر — أونلاين ونشرة عروض وسعر رف، كل سعر بمصدره وتاريخه وسعر وحدته." />
 <meta property="og:title" content="بكام — قارن الأسعار بمصدرها وتاريخها" />
@@ -504,7 +504,7 @@ body.prod-mode .prodfoot{display:flex;}
 
 /* ===== v21: صفحة القايمة المعتمدة ===== */
 #scr-list{margin:-16px;}
-body.list-mode nav.bottom{display:none;}
+body.list-mode nav.bottom, body.list-mode .hdr{display:none;}
 body.list-mode{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding)));}
 body.prod-mode .hdr{display:none;}
 .lhead{margin:14px 16px 12px; display:flex; align-items:flex-end; justify-content:space-between; gap:10px;}
@@ -537,6 +537,42 @@ body.prod-mode .hdr{display:none;}
 body.list-mode .listfoot{display:flex;}
 .listfoot .btn{flex:1;}
 .listfoot .btn.primary{flex:1.5;}
+
+/* ===== v22: شاشة المسح المعتمدة ===== */
+#scr-scan{margin:-16px;}
+body.scan-mode .hdr, body.scan-mode nav.bottom{display:none;}
+body.scan-mode{background:#0A0F0D;}
+.scanwrap{position:fixed; inset:0; background:#0A0F0D; color:#fff; display:flex; flex-direction:column; z-index:70;}
+.scanbar{display:flex; align-items:center; gap:8px; padding:10px 14px; padding-top:calc(10px + env(safe-area-inset-top,0px));}
+.scanbar .t{flex:1; text-align:center; font-size:15px; font-weight:900;}
+.scanbar .iconbtn{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.16); color:#fff; width:38px; height:38px; min-height:38px; border-radius:50%;}
+.camarea{position:relative; flex:1; min-height:0; margin:6px 14px 0; border-radius:18px; overflow:hidden; background:#000; display:flex; align-items:center; justify-content:center;}
+.camarea video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+.camarea .corners{position:relative; width:78%; aspect-ratio:1.55/1; max-height:46vh;}
+.camarea .corners i{position:absolute; width:26px; height:26px; border:3px solid #2E9E82; border-radius:6px;}
+.camarea .corners i:nth-child(1){top:0; right:0; border-left:none; border-bottom:none; border-top-right-radius:12px;}
+.camarea .corners i:nth-child(2){top:0; left:0; border-right:none; border-bottom:none; border-top-left-radius:12px;}
+.camarea .corners i:nth-child(3){bottom:0; right:0; border-left:none; border-top:none; border-bottom-right-radius:12px;}
+.camarea .corners i:nth-child(4){bottom:0; left:0; border-right:none; border-top:none; border-bottom-left-radius:12px;}
+.camarea .scanline{position:absolute; left:12%; right:12%; height:2px; background:linear-gradient(90deg,transparent,#2E9E82,transparent); animation:scanmove2 2.2s ease-in-out infinite alternate;}
+@keyframes scanmove2{from{top:32%;} to{top:66%;}}
+@media (prefers-reduced-motion: reduce){ .camarea .scanline{animation:none; top:50%;} }
+.scanhint{position:absolute; bottom:14px; right:0; left:0; text-align:center; font-size:12px; color:rgba(255,255,255,.72);}
+.scansheet{background:var(--card); color:var(--ink); border-radius:22px 22px 0 0; margin-top:14px; padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px)); max-height:62vh; overflow:auto;}
+.scansheet .handle{width:44px; height:4px; border-radius:999px; background:var(--line); margin:0 auto 10px;}
+.scansheet .found{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:900; color:var(--green);}
+.scansheet .prow2{display:flex; align-items:center; gap:10px; margin-top:8px;}
+.scansheet .prow2 .g{flex:1; min-width:0;}
+.scansheet .prow2 .nm{font-size:14px; font-weight:900; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.scansheet .prow2 .sd{font-size:11.5px; color:var(--mut);}
+.scansheet .pline{font-size:12.5px; margin-top:8px; color:var(--ink);}
+.scansheet .acts{display:flex; gap:10px; margin-top:12px;}
+.scansheet .acts .btn{flex:1;}
+.scansheet .acts .btn.primary{flex:1.2;}
+.scansheet .or{display:flex; align-items:center; gap:10px; margin:14px 0 10px; color:var(--mut); font-size:12px;}
+.scansheet .or::before, .scansheet .or::after{content:""; flex:1; height:1px; background:var(--line);}
+.scansheet .altrow{display:flex; gap:10px;}
+.scansheet .altrow .btn{flex:1; height:46px; font-size:13.5px;}
 </style>
 </head>
 <body>
@@ -581,26 +617,18 @@ body.list-mode .listfoot{display:flex;}
 </section>
 
 <section class="screen" id="scr-scan">
-  <h2 class="stitle">امسح الباركود</h2>
-  <div id="camArea">
-    <div class="cam">
-      <video id="camVideo" playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
-      <div class="frame"><div class="scanline"></div></div>
-      <div class="hint" id="camHint">حط الباركود جوه الإطار…</div>
+  <div class="scanwrap">
+    <div class="scanbar">
+      <button class="iconbtn" id="scanClose" aria-label="اقفل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span class="t">امسح الباركود</span>
+      <button class="iconbtn" id="scanHint" aria-label="مساعدة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2h5.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
     </div>
-    <div class="stack" style="margin-top:12px;">
-      <button class="btn primary" id="btnStartCam">شغّل الكاميرا</button>
-      <button class="btn" id="btnNameFromScan">ابحث باسم المنتج</button>
-      <button class="btn" id="btnManualFromScan">اكتب الباركود</button>
-      <button class="btn" id="btnShelfCard">سجّل سعر من الرف</button>
+    <div class="camarea">
+      <video id="camVideo" playsinline muted></video>
+      <div class="corners"><i></i><i></i><i></i><i></i><div class="scanline"></div></div>
+      <div class="scanhint" id="camHint">حط الباركود جوه المربع</div>
     </div>
-  </div>
-  <div id="camDenied" class="cam-denied" style="display:none;">
-    <div class="card stack" style="align-items:center; text-align:center;">
-      <div class="b16">الكاميرا مش متاحة</div>
-      <div class="small mut">تقدر تكتب رقم الباركود بنفسك وهيظهرلك نفس النتيجة.</div>
-      <button class="btn primary" id="btnDeniedManual">الإدخال اليدوي</button>
-    </div>
+    <div class="scansheet" id="scanSheet"></div>
   </div>
 </section>
 
@@ -794,7 +822,7 @@ body.list-mode .listfoot{display:flex;}
 
 <script>
 /* بكام — مربوط بقاعدة بيانات حقيقية. لا بيانات تجريبية. */
-var APP_VERSION="v21";
+var APP_VERSION="v22";
 var SB_URL = "https://dnlpioxmyqrezhsjkpxr.supabase.co";
 var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRubHBpb3hteXFyZXpoc2prcHhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxOTE5ODQsImV4cCI6MjExMjc2Nzk4NH0.mXBT2MKhDFIzDFPeJZwAOYbCb6xHq63EvXxONz4d0f8";
 
@@ -1325,6 +1353,8 @@ function go(name, opts){
   });
   document.body.classList.toggle("prod-mode", name==="product");
   document.body.classList.toggle("list-mode", name==="list");
+  document.body.classList.toggle("scan-mode", name==="scan");
+  if(name==="scan"){ scanSheetIdle(); setTimeout(startScanCamera,150); } else { stopCam(); }
   window.scrollTo(0,0);
   if(name==="home") renderHome();
   if(name==="offers") renderOffers();
@@ -1697,24 +1727,118 @@ function openAlerts(){
 var camStream=null, camTimer=null;
 function stopCam(){ if(camTimer) clearInterval(camTimer); camTimer=null;
   if(camStream){ camStream.getTracks().forEach(function(t){t.stop();}); camStream=null; } }
-$("#btnStartCam").addEventListener("click", function(){
+function startScanCamera(){
+  var note=$("#camHint");
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.BarcodeDetector){
-    $("#camArea").style.display="none"; $("#camDenied").style.display="block"; return;
+    if(note) note.textContent="المسح المباشر مش متاح في المتصفح ده — اكتب الباركود أو دوّر بالاسم تحت.";
+    return;
   }
+  if(camStream){ return; }
   navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(stream){
-    camStream=stream; var v=$("#camVideo"); v.srcObject=stream; v.play();
+    camStream=stream; var v=$("#camVideo"); if(!v) return;
+    v.srcObject=stream; v.play();
     var det=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128"]});
     camTimer=setInterval(function(){
       det.detect(v).then(function(codes){
-        if(codes && codes.length){ stopCam(); lookupBarcode(codes[0].rawValue); }
+        if(codes && codes.length){ stopCam(); scanFound(codes[0].rawValue); }
       }).catch(function(){});
     },400);
-  }).catch(function(){ $("#camArea").style.display="none"; $("#camDenied").style.display="block"; });
+  }).catch(function(){
+    if(note) note.textContent="الكاميرا مش متاحة — اسمح بالكاميرا من المتصفح، أو اكتب الباركود تحت.";
+  });
+}
+function scanSheetIdle(){
+  var el=$("#scanSheet"); if(!el) return;
+  el.innerHTML='<div class="handle"></div>'+
+    '<div class="b16">امسح الباركود على العبوة</div>'+
+    '<div class="small mut" style="margin-top:4px;line-height:1.7;">الكاميرا شغالة. أول ما نقرا الباركود هنوريك المنتج وسعره وأرخص مكان فوراً.</div>'+
+    '<div class="acts"><button class="btn primary" id="scanStartBtn">شغّل الكاميرا</button></div>'+
+    '<div class="or">أو</div>'+
+    '<div class="altrow"><button class="btn" id="scanByName">دوّر بالاسم</button>'+
+    '<button class="btn" id="scanByCode">اكتب الباركود</button></div>';
+  var st=$("#scanStartBtn"); if(st) st.addEventListener("click", startScanCamera);
+  var bn=$("#scanByName"); if(bn) bn.addEventListener("click", function(){ stopCam(); openFind("name"); });
+  var bc=$("#scanByCode"); if(bc) bc.addEventListener("click", function(){ stopCam(); openFind("barcode"); });
+}
+function scanSheetProduct(p, rows){
+  var el=$("#scanSheet"); if(!el) return;
+  var elig=(rows||[]).filter(priceEligible).sort(function(a,b){return Number(a.price)-Number(b.price);});
+  var lo=elig[0], second=elig[1];
+  var priceLine = lo
+    ? ('أرخص <span class="num">'+fmt(lo.price)+'</span> ج في '+esc(lo.chain_name||"")+' ('+esc(srcShortLabel(lo.source_type))+')'+
+       (second?(' · '+esc(second.chain_name||"")+' <span class="num">'+fmt(second.price)+'</span> ج'):''))
+    : 'لسه مفيش سعر منشور للمنتج ده — سجّل سعره من الرف.';
+  var nSrc=(rows||[]).length;
+  el.innerHTML='<div class="handle"></div>'+
+    '<div class="found">✓ اتعرفنا عليه</div>'+
+    '<div class="prow2">'+prodImgHTML(p,"sm")+
+      '<span class="g"><span class="nm">'+esc(p.name)+'</span>'+
+      '<span class="sd">'+[sizeLabel(p),(p.category?esc(catLabel(p.category)):""),(nSrc?(nSrc+" "+(nSrc===1?"مصدر سعر":"مصادر سعر")):"")].filter(Boolean).join(" · ")+'</span></span></div>'+
+    '<div class="pline">'+priceLine+'</div>'+
+    '<div class="acts"><button class="btn primary" id="scanCompare">قارن الأسعار</button>'+
+    '<button class="btn" id="scanShelfBtn">سجّل سعر الرف</button></div>'+
+    '<div class="or">أو</div>'+
+    '<div class="altrow"><button class="btn" id="scanByName">دوّر بالاسم</button>'+
+    '<button class="btn" id="scanByCode">اكتب الباركود</button></div>';
+  var cmp=$("#scanCompare"); if(cmp) cmp.addEventListener("click", function(){ stopCam(); openProduct(p.id); });
+  var sh=$("#scanShelfBtn"); if(sh) sh.addEventListener("click", function(){
+    stopCam(); state.shelfProduct=p; state.shelfBarcode=p.barcode; go("shelf");
+  });
+  var bn=$("#scanByName"); if(bn) bn.addEventListener("click", function(){ stopCam(); openFind("name"); });
+  var bc=$("#scanByCode"); if(bc) bc.addEventListener("click", function(){ stopCam(); openFind("barcode"); });
+}
+function scanFound(barcode){
+  barcode=digitsOnly(barcode);
+  var el=$("#scanSheet");
+  if(!validBarcodeFormat(barcode)){
+    if(el) el.innerHTML='<div class="handle"></div><div class="b16">الرقم مش مظبوط</div>'+
+      '<div class="small mut">الباركود بيكون 8 أو 12 أو 13 رقم. جرّب تاني.</div>'+
+      '<div class="acts"><button class="btn" id="scanAgain">امسح تاني</button></div>';
+    var ag=$("#scanAgain"); if(ag) ag.addEventListener("click", startScanCamera);
+    return;
+  }
+  if(el) el.innerHTML='<div class="handle"></div><div class="small mut">بندوّر على المنتج…</div>';
+  restImg("products?select=id,name,brand,size_value,size_unit,barcode,status,category,image_url&barcode=eq."+encodeURIComponent(barcode),
+          "products?select=id,name,brand,size_value,size_unit,barcode,status,category&barcode=eq."+encodeURIComponent(barcode))
+  .then(function(prods){
+    var p=(prods||[])[0];
+    if(!p || p.status!=="approved"){
+      if(el) el.innerHTML='<div class="handle"></div>'+
+        '<div class="b16">'+(p?"المنتج ده لسه قيد المراجعة":"الباركود ده مش عندنا لسه")+'</div>'+
+        '<div class="small mut" style="margin-top:4px;line-height:1.7;">'+
+        (p?"سعره مش هيظهر في المقارنة قبل اعتماده.":"سجّل سعره من الرف واكتب اسمه، أو دوّر بالاسم.")+'</div>'+
+        '<div class="acts"><button class="btn primary" id="scanShelfNew">سجّل سعر الرف</button>'+
+        '<button class="btn" id="scanByName2">دوّر بالاسم</button></div>';
+      var s1=$("#scanShelfNew"); if(s1) s1.addEventListener("click", function(){
+        stopCam(); state.shelfBarcode=barcode; state.shelfProduct=null; go("shelf");
+      });
+      var s2=$("#scanByName2"); if(s2) s2.addEventListener("click", function(){ stopCam(); openFind("name"); });
+      return;
+    }
+    state.recent=[{barcode:barcode,name:p.name,brand:p.brand,id:p.id,image_url:p.image_url||null}]
+      .concat(state.recent.filter(function(r){return r.barcode!==barcode;}));
+    try{ localStorage.setItem("bekam_recent", JSON.stringify(state.recent.slice(0,10))); }catch(e){}
+    rest("prices?select=price,unit_price,unit_basis,source_type,observed_at,valid_until,branch_id,branches(name,chains(name))"+
+         "&status=eq.published&product_id=eq."+p.id+"&order=price.asc&limit=50")
+    .then(function(rows){
+      var norm=(rows||[]).map(function(r){
+        var b=r.branches||{};
+        return {price:r.price,unit_price:r.unit_price,unit_basis:r.unit_basis,
+          source_type:r.source_type,observed_at:r.observed_at,valid_until:r.valid_until,
+          branch_id:r.branch_id,branch_name:b.name||"",chain_name:(b.chains&&b.chains.name)||""};
+      });
+      scanSheetProduct(p, norm);
+    }).catch(function(){ scanSheetProduct(p, []); });
+  }).catch(function(e){
+    if(el) el.innerHTML='<div class="handle"></div><div class="small red">'+esc(arabicError(e))+'</div>';
+  });
+}
+$("#scanClose").addEventListener("click", function(){ stopCam(); go("home"); });
+$("#scanHint").addEventListener("click", function(){
+  openSheet('<div class="hd"><b>نصايح المسح</b><button class="iconbtn" onclick="closeSheet()" aria-label="اقفل">✕</button></div>'+
+    '<div class="small mut" style="line-height:1.9;">- قرّب الموبايل 15–20 سم من الباركود.<br>- خلي الباركود جوه المربع وفي نص الشاشة.<br>- لو الخطوط لامعة، حرّك الموبايل شوية أو بعد الضوء عن العبوة.<br>- الباركود اللي مش مقروء: اكتب الرقم اللي تحت الخطوط.</div>');
 });
-$("#btnManualFromScan").addEventListener("click", function(){ stopCam(); openFind("barcode"); });
-$("#btnNameFromScan").addEventListener("click", function(){ stopCam(); openFind("name"); });
-$("#btnDeniedManual").addEventListener("click", function(){ go("manual"); });
-$("#btnShelfCard").addEventListener("click", function(){ stopCam(); state.shelfBarcode=null; state.shelfProduct=null; go("shelf"); });
+
 $("#btnManualShelf").addEventListener("click", function(){ state.shelfBarcode=null; state.shelfProduct=null; go("shelf"); });
 $("#btnManualGo").addEventListener("click", function(){
   var v=$("#manualInput").value.trim();
