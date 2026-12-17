@@ -385,7 +385,7 @@ img{max-width:100%;}
 <div class="wrap">
 <header class="top">
   <div class="hbar">
-    <div class="titles">
+    <div class="titles" id="homeBtn" role="button" tabindex="0" aria-label="الرئيسية" style="cursor:pointer;">
       <div class="appname">بكام</div>
       <div class="appsub" id="appSub">قارن الأسعار، بمصدرها وتاريخها</div>
     </div>
@@ -616,7 +616,7 @@ img{max-width:100%;}
 </div>
 
 <nav class="bottom" id="bottomNav">
-  <button data-tab="home" class="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 8v8M10.5 8v8M14 8v8M17.5 8v8"/></svg><span>امسح</span></button>
+  <button data-tab="scan" class="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 8v8M10.5 8v8M14 8v8M17.5 8v8"/></svg><span>امسح</span></button>
   <button data-tab="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/></svg><span>العروض</span></button>
   <button data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>القايمة</span></button>
   <button data-tab="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>حسابي</span></button>
@@ -631,6 +631,13 @@ var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJl
 function $(s){ return document.querySelector(s); }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
 function fmt(n){ return Number(n).toFixed(2); }
+function missingLabel(n){
+  n=Number(n)||0;
+  if(n===1) return "منتج واحد ناقص";
+  if(n===2) return "منتجين ناقصين";
+  if(n>=3&&n<=10) return n+" منتجات ناقصة";
+  return n+" منتج ناقص";
+}
 function toast(msg){ var t=$("#toast"); t.textContent=msg; t.classList.add("on"); setTimeout(function(){t.classList.remove("on");},3200); }
 
 var session = null;
@@ -962,6 +969,51 @@ function dateAr(iso){
 }
 function ageDays(iso){ return Math.floor((Date.now()-new Date(iso).getTime())/86400000); }
 function unitLabel(basis){ return basis==="kg"?"كجم":basis==="l"?"لتر":basis==="piece"?"قطعة":basis||""; }
+var CAT_AR={
+  "Promotions":"عروض وخصومات",
+  "food for kids":"أكل أطفال",
+  "bakery-bread":"مخبوزات","bakery-bread/bread":"مخبوزات","bakery-bread/other-bakeries":"مخبوزات أخرى",
+  "bakery-bread/sandwiches":"ساندويتشات","bakery-bread/toast":"توست",
+  "beverages":"مشروبات","beverages/coffee":"قهوة","beverages/herbal-hot-drinks":"مشروبات ساخنة وأعشاب",
+  "beverages/juices":"عصائر","beverages/soft-drinks":"مشروبات غازية","beverages/tea":"شاي","beverages/water":"مياه",
+  "cheese-dairy-eggs-cold-cuts":"ألبان وأجبان وبيض","cheese-dairy-eggs-cold-cuts/butter":"زبدة",
+  "cheese-dairy-eggs-cold-cuts/cheese":"أجبان","cheese-dairy-eggs-cold-cuts/cream":"كريمة",
+  "cheese-dairy-eggs-cold-cuts/eggs":"بيض","cheese-dairy-eggs-cold-cuts/fresh-cheese":"جبنة طازة",
+  "cheese-dairy-eggs-cold-cuts/milk":"لبن","cheese-dairy-eggs-cold-cuts/milk/rayeb":"لبن رايب",
+  "cheese-dairy-eggs-cold-cuts/yogurt":"زبادي",
+  "frozen-food":"مجمّدات","frozen-food/dessert":"حلويات مجمدة","frozen-food/frozen-beef":"لحوم مجمدة",
+  "frozen-food/frozen-chicken":"فراخ مجمدة","frozen-food/frozen-seafood":"أسماك مجمدة",
+  "frozen-food/frozen-vegetables":"خضار مجمد","frozen-food/potatoes":"بطاطس مجمدة",
+  "frozen-food/ready-meals":"وجبات مجهزة",
+  "fruits-vegetables":"خضار وفاكهة","fruits-vegetables/dates":"بلح","fruits-vegetables/fruits":"فواكه",
+  "fruits-vegetables/organic":"أورجانيك","fruits-vegetables/vegetables":"خضار",
+  "grocer-fresh":"طازج","grocer-fresh/fresh-pickles":"طرشي طازج","grocer-fresh/fresh-spices":"توابل طازة",
+  "grocer-fresh/nuts":"مكسرات",
+  "grocery":"بقالة","grocery/breakfast-nuts-seeds":"فطار ومكسرات وبذور","grocery/butter":"زبدة",
+  "grocery/butter-oil-ghee":"زيوت وسمن","grocery/canned-food":"معلبات",
+  "grocery/canned-food/canned-vegetables":"خضار معلبة",
+  "grocery/herbs-spices-breadcrumbs":"بهارات وأعشاب وبقسماط","grocery/honey-spreads":"عسل ومربى",
+  "grocery/jams-honey-spreads":"مربى وعسل","grocery/olives-pickles":"زيتون ومخللات",
+  "grocery/pulse-grains":"بقوليات وحبوب","grocery/rice-pasta-noodles":"أرز ومكرونة ونودلز",
+  "grocery/sauces-salad-dressings-side-tables":"صوصات وسلطات","grocery/sauces-salad-dressings-side-tables/vinegar":"خل",
+  "grocery/soups":"شوربة","grocery/suger-baking-essentials":"سكر ومستلزمات حلويات",
+  "meat-poultry":"لحوم ودواجن","meat-poultry/meat":"لحوم","meat-poultry/poultry-chicken":"فراخ ودواجن",
+  "seafood-fish":"أسماك","seafood-fish/shell-fish":"جمبري ومحار","seafood-fish/wet-fish":"أسماك طازة",
+  "sweets-snacks":"حلويات وسناكس","sweets-snacks/biscuits":"بسكويت","sweets-snacks/cakes":"كيك",
+  "sweets-snacks/candy-gum":"حلويات وأستيكة","sweets-snacks/chips-crackers-popcorn":"شيبسي ومقرمشات",
+  "sweets-snacks/chocolate":"شوكولاتة","sweets-snacks/healthy-snacks":"سناكس صحية",
+  "sweets-snacks/ice-cream":"آيس كريم","sweets-snacks/nuts":"مكسرات","sweets-snacks/nuts-seeds":"مكسرات وبذور"
+};
+function catLabel(key){
+  if(!key) return "";
+  var k=String(key).trim();
+  if(CAT_AR[k]) return CAT_AR[k];
+  var parts=k.split("/");
+  var leaf=parts[parts.length-1];
+  if(CAT_AR[leaf]) return CAT_AR[leaf];
+  if(parts.length>1 && CAT_AR[parts[0]]) return CAT_AR[parts[0]];
+  return leaf.replace(/-/g," ");
+}
 
 /* قاعدة الحذف: سعر ناقص فرع/تاريخ/مصدر/سعر وحدة لا يظهر كرقم أبداً */
 function priceComplete(p){
@@ -1069,7 +1121,7 @@ function go(name){
   currentScreen = name;
   screens.forEach(function(s){ $("#scr-"+s).classList.toggle("on", s===name); });
   document.querySelectorAll("#bottomNav button").forEach(function(b){
-    b.classList.toggle("sel", b.dataset.tab===name || (name==="scan"&&b.dataset.tab==="home"));
+    b.classList.toggle("sel", b.dataset.tab===name);
   });
   window.scrollTo(0,0);
   if(name==="home") renderHome();
@@ -1082,10 +1134,15 @@ function go(name){
   if(name==="admin") renderAdmin();
 }
 document.querySelectorAll("#bottomNav button").forEach(function(b){
-  b.addEventListener("click", function(){ go(b.dataset.tab==="home"?"home":b.dataset.tab); });
+  b.addEventListener("click", function(){ go(b.dataset.tab); });
 });
 document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ go(b.dataset.go); }); });
 $("#btnSearch").addEventListener("click", function(){ openFind("name"); });
+var homeBtnEl=$("#homeBtn");
+if(homeBtnEl){
+  homeBtnEl.addEventListener("click", function(){ go("home"); });
+  homeBtnEl.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go("home"); } });
+}
 $("#btnAccount").addEventListener("click", function(){ go("account"); });
 $("#branchBar").addEventListener("click", function(){ go("branches"); });
 $("#bigScan").addEventListener("click", function(){ go("scan"); });
@@ -2053,10 +2110,12 @@ function fillPriceHistory(pid){
     if(max===min){ max+=1; min-=1; }
     var W=340,H=110,pad=14;
     var coords=pts.map(function(x,i){
-      var px=W-pad-(pts.length===1?0:i*(W-2*pad)/(pts.length-1));
+      var px=pad+(pts.length===1?(W-2*pad)/2:i*(W-2*pad)/(pts.length-1));
       var py=pad+(max-x.price)/(max-min)*(H-2*pad-14);
       return [px,py];
     });
+    /* التسميات جوه حدود الرسم مهما كان اتجاه المحور */
+    function labX(i){ return Math.max(pad+24, Math.min(W-pad-24, coords[i][0])); }
     var line=coords.map(function(c){return c[0].toFixed(1)+","+c[1].toFixed(1);}).join(" ");
     el.innerHTML=head+'<div class="d">'+deltaTxt+'</div>'+
       '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="رسم تاريخ السعر">'+
@@ -2067,8 +2126,8 @@ function fillPriceHistory(pid){
       coords.map(function(c){
         return '<circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="3.5" fill="var(--green)"/>';
       }).join("")+
-      '<text x="'+coords[0][0]+'" y="'+(coords[0][1]-8)+'" text-anchor="middle" font-size="11" font-weight="800" fill="var(--mut)">'+fmt(first)+' ج</text>'+
-      '<text x="'+coords[coords.length-1][0]+'" y="'+(coords[coords.length-1][1]-8)+'" text-anchor="middle" font-size="11" font-weight="800" fill="var(--mut)">'+fmt(last)+' ج</text>'+
+      '<text x="'+labX(0)+'" y="'+(coords[0][1]-8)+'" text-anchor="middle" font-size="11" font-weight="800" fill="var(--mut)">'+fmt(first)+' ج</text>'+
+      '<text x="'+labX(coords.length-1)+'" y="'+(coords[coords.length-1][1]-8)+'" text-anchor="middle" font-size="11" font-weight="800" fill="var(--mut)">'+fmt(last)+' ج</text>'+
       '</svg>'+
       '<div class="axis"><span>النهاردة</span><span>من '+dateAr(pts[0].day)+'</span></div>'+
       '<div class="small mut" style="margin-top:4px;">أرخص سعر مرصود كل يوم من كل المصادر، بمصدره وتاريخه في القائمة تحت.</div>';
@@ -2159,7 +2218,7 @@ function openProduct(pid){
     var hasOnline=rows.some(isOnline);
     var html='<div class="row" style="align-items:flex-start;margin-bottom:12px;">'+prodImgHTML(p,"lg")+
       '<div class="grow" style="min-width:0;"><h2 class="stitle" style="margin:0 0 4px;">'+esc(p.name)+'</h2>'+
-      '<div class="small mut">'+(p.brand?'<bdi>'+esc(p.brand)+'</bdi> · ':'')+sizeLabel(p)+(p.category?' · '+esc(p.category):'')+(p.barcode?'<br>الباركود: <span class="num">'+esc(p.barcode)+'</span>':'')+'</div></div></div>';
+      '<div class="small mut">'+(p.brand?'<bdi>'+esc(p.brand)+'</bdi> · ':'')+sizeLabel(p)+(p.category?' · '+esc(catLabel(p.category)):'')+(p.barcode?'<br>الباركود: <span class="num">'+esc(p.barcode)+'</span>':'')+'</div></div></div>';
     html+='<div id="prodTop">'+prodTopHTML(elig, p)+'</div>';
     html+='<div class="mk-hist" id="priceHistory">'+loadingHTML()+'</div>';
     if(elig.length || restRows.length){
@@ -3192,7 +3251,7 @@ function renderList(){
         (!t.is_complete&&missing.length?' · ناقص: '+esc(missing.map(function(m){return m.name;}).slice(0,2).join("، ")):"")+
         '</span></div></span>'+
         '<span class="pr"><span class="num">'+fmt(t.total_cost)+'</span> ج'+
-        (!t.is_complete?'<div class="small mut" style="font-weight:700;">+ منتج ناقص</div>':"")+
+        (!t.is_complete?'<div class="small mut" style="font-weight:700;">+ '+missingLabel(missing.length)+'</div>':"")+
         '</span></div>';
     }).join("")+
     '<div class="small mut">ادعاء التوفير للمصدر المكتمل بس. الأونلاين والنشرة متسميين بنوعهم ومش فروع شراء.</div>';
