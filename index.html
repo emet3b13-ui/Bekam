@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="بكام" />
 <link rel="icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png" />
-<meta name="bekam-version" content="v23" />
+<meta name="bekam-version" content="v25" />
 <title>بكام — قارن الأسعار بمصدرها وتاريخها</title>
 <meta name="description" content="بكام: قارن أسعار السوبر ماركت في مصر — أونلاين ونشرة عروض وسعر رف، كل سعر بمصدره وتاريخه وسعر وحدته." />
 <meta property="og:title" content="بكام — قارن الأسعار بمصدرها وتاريخها" />
@@ -1045,7 +1045,7 @@ html[data-theme="dark"] .trustcard{background:#3A1E2E;border-color:#5C2152;color
 
 <script>
 /* بكام — مربوط بقاعدة بيانات حقيقية. لا بيانات تجريبية. */
-var APP_VERSION="v24";
+var APP_VERSION="v25";
 var SB_URL = "https://dnlpioxmyqrezhsjkpxr.supabase.co";
 var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRubHBpb3hteXFyZXpoc2prcHhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxOTE5ODQsImV4cCI6MjExMjc2Nzk4NH0.mXBT2MKhDFIzDFPeJZwAOYbCb6xHq63EvXxONz4d0f8";
 
@@ -6416,82 +6416,80 @@ function renderTrips(){
   });
 }
 
-/* ---------- نزلت النهارده: رصدين حقيقيين بس ---------- */
+/* ---------- نزلت النهارده / الأسبوع ده: رصدين حقيقيين بس ----------
+   التاريخ محجوب عن الزائر بـRLS (الحالي بس)، فالإدخال اليومي بيحسب
+   النزولات من القاعدة ويكتب drops.json. تاريخ النزول = أول رصد للسعر
+   الحالي (published_at، ما بيتحركش مع التجديد): النهارده يعني النهارده
+   بتوقيت القاهرة، والأقدم يروح «نزلت الأسبوع ده» بتاريخه الحقيقي. */
 function fetchDrops(){
   if(state._drops) return state._drops;
-  var today=cairoDateStr(new Date());
-  var sel="prices?select=product_id,price,unit_price,unit_basis,source_type,observed_at,valid_until,branch_id,branches(name,chains(name)),products(name,brand,image_url)&status=eq.published";
-  state._drops=Promise.all([
-    fetchPricedRows(),
-    rest(sel+"&observed_at=lt."+today+"T00:00:00%2B02:00&order=observed_at.desc&limit=1000&offset=0"),
-    rest(sel+"&observed_at=lt."+today+"T00:00:00%2B02:00&order=observed_at.desc&limit=1000&offset=1000")
-  ]).then(function(res){
-    var cur=res[0].filter(priceEligible);
-    var old=(res[1]||[]).concat(res[2]||[]).map(function(r){
-      var b=r.branches||{},pr=r.products||{};
-      return {product_id:r.product_id,price:r.price,unit_price:r.unit_price,
-        unit_basis:r.unit_basis,source_type:r.source_type,observed_at:r.observed_at,
-        valid_until:r.valid_until,branch_name:b.name||"",
-        chain_name:(b.chains&&b.chains.name)||"",product_name:pr.name||"",
-        brand:pr.brand||"",image_url:pr.image_url||null};
-    }).filter(priceComplete);
-    function key(r){ return r.product_id+"|"+r.chain_name+"|"+r.source_type; }
-    var latest={};
-    cur.slice().sort(function(a,b){return String(a.observed_at)<String(b.observed_at)?-1:1;})
-      .forEach(function(r){ latest[key(r)]=r; });
-    var prev={};
-    old.slice().sort(function(a,b){return String(a.observed_at)<String(b.observed_at)?-1:1;})
-      .forEach(function(r){
-        var curRow=latest[key(r)];
-        if(curRow && Number(r.price)!==Number(curRow.price)) prev[key(r)]=r;
-      });
-    var drops=[];
-    Object.keys(latest).forEach(function(k){
-      var now=latest[k],before=prev[k];
-      if(before && Number(now.price)<Number(before.price)){
-        drops.push({now:now,before:before,delta:Number(before.price)-Number(now.price)});
-      }
+  state._drops=fetch("drops.json?v="+cairoDateStr(new Date()),{cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("drops "+r.status); return r.json(); })
+    .then(function(d){
+      var today=cairoDateStr(new Date());
+      var drops=(d.drops||[]).filter(function(x){
+        return x && x.price!=null && x.prev_price!=null &&
+          Number(x.price)<Number(x.prev_price) && x.chain_name &&
+          x.unit_price!=null && x.unit_basis && x.dropped_at;
+      }).map(function(x){
+        x.age_days=cairoAgeDays(x.dropped_at);
+        x.delta=Number(x.prev_price)-Number(x.price);
+        return x;
+      }).filter(function(x){ return x.age_days>=0 && x.age_days<=7; });
+      drops.sort(function(a,b){ return a.age_days-b.age_days || b.delta-a.delta; });
+      return {today:drops.filter(function(x){return x.age_days===0;}),
+              week:drops.filter(function(x){return x.age_days>0;}),
+              generated_at:d.generated_at||null, stale:d.today_cairo!==today};
     });
-    drops.sort(function(a,b){return b.delta-a.delta;});
-    return drops;
-  });
   return state._drops;
+}
+function dropCardHTML(d){
+  return '<button class="grow-card" data-pid="'+d.product_id+'">'+
+    '<span class="g"><span class="nm">'+esc(d.product_name)+'</span>'+
+    '<span class="sd" style="white-space:normal;line-height:1.7;">كان <span class="num">'+fmt(d.prev_price)+'</span> ج · '+dateAr(d.prev_observed_at)+
+    '<br>نزل لـ<span class="num">'+fmt(d.price)+'</span> ج · '+esc(d.chain_name)+' · '+srcLabel(d.source_type)+
+    ' · نزل '+dateAr(d.dropped_at)+
+    ' · سعر الوحدة <span class="num">'+fmt(d.unit_price)+'</span> ج/'+unitLabel(d.unit_basis)+'</span></span>'+
+    prodImgHTML({id:d.product_id,name:d.product_name,image_url:d.image_url},"sm")+
+    '<span class="dropbadge">↓ <span class="num">'+fmt(d.delta)+'</span> ج</span></button>';
 }
 function renderDrops(elId){
   var el=document.getElementById(elId); if(!el) return;
   el.innerHTML='<div class="small mut" style="margin:0 16px;">بنراجع الرصدات…</div>';
-  fetchDrops().then(function(drops){
+  fetchDrops().then(function(res){
+    var all=res.today.concat(res.week);
     var chains={};
-    drops.forEach(function(d){ chains[d.now.chain_name]=1; });
+    all.forEach(function(d){ chains[d.chain_name]=1; });
     var filter=state._dropFilter||"الكل";
-    var shown=drops.filter(function(d){return filter==="الكل"||d.now.chain_name===filter;});
+    function shown(list){ return list.filter(function(d){
+      return filter==="الكل"||d.chain_name===filter; }); }
     var chips=['الكل'].concat(Object.keys(chains)).map(function(c){
       return '<button class="prefchip'+(c===filter?" sel":"")+'" data-drop-filter="'+esc(c)+'">'+esc(c)+'</button>';
     }).join("");
-    if(!drops.length){
-      el.innerHTML='<div class="card" style="margin:0 16px;"><div class="b14">لسه مفيش نزول موثّق برصدين</div>'+
-        '<div class="small mut" style="margin-top:4px;line-height:1.8;">النزول عندنا لازم يبقى سعر قديم وسعر جديد، كل واحد بمصدره وتاريخه. أول ما يظهر رصد أرخص من اللي قبله هنعرضه هنا بالفرق.</div>'+
-        '<button class="btn primary" id="'+elId+'Offers" style="margin-top:10px;">شوف عروض النشرات السارية</button></div>';
-      var b=document.getElementById(elId+"Offers");
-      if(b) b.addEventListener("click",function(){go("offers");});
-      return;
+    var html="";
+    if(all.length) html+='<div class="chipsrow" style="margin:0 16px 10px;">'+chips+'</div>';
+    var t=shown(res.today), w=shown(res.week);
+    if(t.length){
+      html+='<div class="stack" style="margin:0 16px;">'+t.slice(0,6).map(dropCardHTML).join("")+'</div>';
+    }else{
+      html+='<div class="card" style="margin:0 16px;"><div class="b14">لسه مفيش نزول موثّق النهارده</div>'+
+        '<div class="small mut" style="margin-top:4px;line-height:1.8;">النزول عندنا لازم يبقى سعر قديم وسعر جديد اترصد أول مرة النهارده، كل واحد بمصدره وتاريخه. أول ما يظهر هنعرضه هنا بالفرق.</div></div>';
     }
-    el.innerHTML='<div class="chipsrow" style="margin:0 16px 10px;">'+chips+'</div>'+
-      '<div class="stack" style="margin:0 16px;">'+shown.slice(0,6).map(function(d){
-        var r=d.now;
-        return '<button class="grow-card" data-pid="'+r.product_id+'">'+
-          '<span class="g"><span class="nm">'+esc(r.product_name)+'</span>'+
-          '<span class="sd">كان <span class="num">'+fmt(d.before.price)+'</span> ج · '+dateAr(d.before.observed_at)+
-          '<br>دلوقتي <span class="num">'+fmt(r.price)+'</span> ج · '+esc(r.chain_name)+' · '+srcLabel(r.source_type)+' · '+dateAr(r.observed_at)+
-          ' · سعر الوحدة <span class="num">'+fmt(r.unit_price)+'</span> ج/'+unitLabel(r.unit_basis)+'</span></span>'+
-          prodImgHTML({id:r.product_id,name:r.product_name,image_url:r.image_url},"sm")+
-          '<span class="dropbadge">↓ <span class="num">'+fmt(d.delta)+'</span> ج</span></button>';
-      }).join("")+'</div>';
-    el.querySelectorAll("[data-drop-filter]").forEach(function(b){
-      b.addEventListener("click",function(){ state._dropFilter=b.dataset.dropFilter; renderDrops(elId); });
+    if(w.length){
+      html+='<div class="secrow"><b>نزلت الأسبوع ده</b></div>'+
+        '<div class="stack" style="margin:0 16px;">'+w.slice(0,6).map(dropCardHTML).join("")+'</div>';
+    }
+    if(!all.length){
+      html+='<button class="btn primary" id="'+elId+'Offers" style="margin:10px 16px 0;">شوف عروض النشرات السارية</button>';
+    }
+    el.innerHTML=html;
+    var b=document.getElementById(elId+"Offers");
+    if(b) b.addEventListener("click",function(){go("offers");});
+    el.querySelectorAll("[data-drop-filter]").forEach(function(btn){
+      btn.addEventListener("click",function(){ state._dropFilter=btn.dataset.dropFilter; renderDrops(elId); });
     });
-    el.querySelectorAll("[data-pid]").forEach(function(b){
-      b.addEventListener("click",function(){ openProduct(b.dataset.pid); });
+    el.querySelectorAll("[data-pid]").forEach(function(btn){
+      btn.addEventListener("click",function(){ openProduct(btn.dataset.pid); });
     });
     hydrateImages(el);
   }).catch(function(e){
