@@ -7,8 +7,8 @@
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#F7F6F2",
-  "theme_color": "#0B6B57",
+  "background_color": "#FFF7ED",
+  "theme_color": "#4A1942",
   "icons": [
     {
       "src": "https://dnlpioxmyqrezhsjkpxr.supabase.co/storage/v1/object/public/bekam-icons/icon-192.png",
